@@ -148,6 +148,20 @@
         "type": "FeatureCollection",
         "features": []
       }
+    },
+    "hunt-route-line": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
+    "hunt-route-stops": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
     }
   },
   "layers": [
@@ -1119,6 +1133,72 @@
           1.0,
           0.96
         ]
+      }
+    },
+    {
+      "id": "hunt-route-line",
+      "type": "line",
+      "source": "hunt-route-line",
+      "layout": {
+        "visibility": "visible",
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ff6b8b",
+        "line-width": 3.0,
+        "line-dasharray": [
+          3,
+          2.2
+        ],
+        "line-opacity": 0.94
+      }
+    },
+    {
+      "id": "hunt-route-stop-circle",
+      "type": "circle",
+      "source": "hunt-route-stops",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "circle-radius": 11,
+        "circle-color": [
+          "case",
+          [
+            "boolean",
+            [
+              "get",
+              "active"
+            ],
+            false
+          ],
+          "#3cd6c0",
+          "#ff6b8b"
+        ],
+        "circle-stroke-width": 2.2,
+        "circle-stroke-color": "#0a0f14"
+      }
+    },
+    {
+      "id": "hunt-route-stop-num",
+      "type": "symbol",
+      "source": "hunt-route-stops",
+      "layout": {
+        "visibility": "visible",
+        "text-field": [
+          "get",
+          "num"
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": 11,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      "paint": {
+        "text-color": "#071018"
       }
     }
   ]

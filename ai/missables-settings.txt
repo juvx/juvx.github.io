@@ -1,0 +1,90 @@
+# Replay Missables, PS5 Pro Aim Preset & Garage
+Source: https://juvx.github.io/missables/
+
+## Section: /missables/
+02 / BEFORE YOU ADVANCESlow Replay Missables & Points of No Return.Catch the deadlines.
+GTA VI has no mission replay. Keep a dedicated manual save at the start and end of every chapter so you never lose a one-time quest, weapon, or car.
+Full-game coverage
+COMPLETE SLOW REPLAY MISSABLES · ALL 5 CHAPTERS
+Every Missable Mission, Weapon & Car Before Each Point of No Return
+Stage & Point of No Return | Missable Missions / Secrets | Missable Weapons, Cars & Collectibles
+Chapter 1Save before Tourist Trap | Shirley’s 2 errands (Rum & Scooter → Penumbra), Balcony Meditation, Mandy’s Pipework, Clock Out. | Donnie’s H&L .38 (red Blista trunk in Don Gone), Donnie & Brian fences close, Key Lento house 5 magazines, wallet/Checking lost at Ch 1 transition!
+Chapter 2Save before Checking Out | Gellhorn’s Missing Tourists (finish in Ch 2 to avoid Ch 3 softlock!), Capri Cops (By Invitation Only, opens Ch 2+), Wyman unlock check. | CPD Moreland 850 (police SUV trunk in Capri Cops), Kingfishers Laird 350 (don’t flee Manatee Motel before looting), Motel cards (Vicki, Victor, Bryson) & 2 magazines, Arthur Morgan’s hat (yard sale), pay Linda early for Lucia’s necklace.
+Chapter 3Save before The Cartel Heist | Race Against Yago (hourglass), Dubious Provenance (Halifax appraisal callback), No Paws Clause (don’t let cops down Chase). | 1010 Cheetah + custom garage (5 murals before mid-Ch 3!), Vanessa’s Pink Growler (92665 before leaving Bayside), Monty’s 1922 (The Missing Link photo room), Gil’s Kalinga .50 (Safe Word), Furry DW-9, 2 Bayside apartment magazines.
+Chapter 4Save before Power Play & Finale | Bad Driver! (Felipe) before Power Play, Shayna’s call (hourglass, Lucia near Hamlet), The Audacity (cash out DCTY before stunt!). | Francisco’s LMG 6 (airport ground fight in VCIA Takedown before boarding getaway van), Felipe’s ’80 Impaler (if spared), Ultimate Shitzu Squalo check (disputed cutoff).
+Chapter 5Choose Postpone at Abe’s office | Pick Postpone at Protective Custody to make a clean pre-finale manual save before The End of the Road. | Raul’s 1922 Pistol (free-roam Raul’s hideout at Ch 5 start), Doggie Bag ship storage cash (Snap Gun), Ultimate ’95 Cheetah (Pegassi Residences B1).
+When the pickup call appears, take it first. The exact timer is unknown. Another optional job has a confirmed story cutoff. See the Chapter 4 order and cutoff →
+The chapter-exit routine
+Keep a manual save before advancing.Use a separate slot at each chapter’s beginning and end. The walkthrough reports no mission replay; an autosave alone is a poor backup.
+Inspect hourglass missions first.Read the condition on the map. Some expire through story progression; “time-sensitive” does not establish a universal real-time countdown.
+Check the current home and claim messages.Collect accessible cards, check reward messages and review purple exploration markers before committing.
+Use the matching chapter panel.It separates permanent losses, profitable optional unlocks and opportunities whose cutoff remains uncertain.
+Mission replay / time-sensitive tasksHourglass conditions / chapter checks
+What needs attention, when?
+Stage | Spoiler-light priority
+Chapter 2 · archive | Motel cards; $15,000 in BuckMe Checking; Wyman unlock check. Open checklist.
+Chapter 3 · archive | A limited-time race, two apartment pickups, jewelry tools and high-end vehicle deliveries. Open chapter.
+Chapter 4 · you are here | A timed pickup, a reported investment window, a disputed boat cutoff, and a valuable optional bank unlock. Open chapter.
+Chapter 5 | Review optional rewards and manual saves before the final stretch. Open chapter.
+Post-story | Continue permanent money routes; keep cheat sessions separate from saved progression. Open chapter.
+A profitable quest is not automatically missable. Confirmed timing, disputed timing and ordinary progression locks have different labels throughout this guide.
+Resolve the timed pickup while the invitation is active.Finish the optional Millport job before its story cutoff.Check the bonus boat and mission-only gear you want.If you earned coins in the stunt chain, cash out during its finale.Keep a separate manual save before advancing.0 of 5 chapter-exit checks complete
+Earlier chapter checkmarks are archived. Entering Chapter 4 does not mark any individual reward or mission complete.
+
+## Section: /settings/
+06 / YOUR PS5 PRO PRESETComfort before speed.
+These are my starting recommendations for you, not a measured universal optimum. The menu options are documented; the lower sensitivity values are tailored to your console experience.
+Personal starting preset
+Menu route: Options → Settings. Use the Gameplay tab for assists and button behavior, Controller for sensitivity and triggers, and Camera / Display / UI for visibility. Rockstar documents these as separate tabs.
+Official settings guide
+A. The biggest improvements
+Setting / tab | Use this | Why it fits you
+Targeting · Gameplay | Lock-On | Lets the game acquire a nearby valid enemy.
+Aim Assist Strength · Gameplay | 5 / 5 | Start with the strongest assistance. Reduce to 4 only if it pulls you away from your intended target.
+Lock-On Time · Gameplay | Longest available | Keep assistance engaged longer. This option appears with Lock-On.
+Lock-On Target Switch · Gameplay | On | Use a small right-stick flick to move between targets.
+Accessible Combat · Gameplay | On | Makes firefights more forgiving. Push Square reports no trophy penalty for this assist.
+Reduced Vehicle Damage · Gameplay | On | More room for mistakes in chases and crashes.
+Shooting Assist / Drive-By Assist | Both On | Keep the additional shooting help.
+Quick Draw / Holster in Vehicle | On / Automatic | Fewer steps to ready or put away your weapon.
+Option references: BeebomLock-On optionsDifficulty assists / trophies
+B. Steadier sticks
+Controller tab. Values below are a deliberately calmer personal baseline.
+Setting | Start at
+Horizontal / vertical look | 7 / 6
+Horizontal / vertical aim | 4 / 3
+Look / aim acceleration | 7 / 5
+Aim Response Curve | Precision
+Left / right stick deadzone | 2 / 2, then drift-test
+Look inversion | Default
+Take your thumbs off the sticks for ten seconds. If the camera or character moves, raise only that stick’s deadzone one step at a time. A deadzone of zero is not automatically better.
+Practice on a stationary object. Overshooting? Lower the relevant aim axis one step. Too slow to reach it? Raise one step. Keep look speed independent from aiming speed.
+Response curve / calibrationDeadzone and acceleration references
+C. Easier on your hands
+Gameplay → Accessibility unless noted otherwise.
+Setting | Start at
+Aiming / Interact / Loadout | Press
+Tap Assist | 4×
+Hold Assist / Hold Delay | 2× / Off
+Simplified Mini Games | On
+Fishing | Hold
+Run & Sprint | Toggle / Press (non-hold option)
+Movement / combat speed | Jog / Fast Walk
+Stand & Sprint | Off
+Controller tab: set Vibration & Haptics Strength to 0; Adaptive Triggers Resistance and Vibration Off; Adaptive Speed Limiter Off if it still adds resistance.
+Press-to-aim means you tap once to aim and again to lower the weapon. If that feels confusing, switch just Aiming back to Hold. Keep the other comfort changes.
+Press / tap optionsRockstar: assists, triggers and simplified inputsMovement / DualSense options
+D. A cleaner picture and clearer cues
+Setting | Use this | Purpose
+Weapon Sway / Camera Shake · Camera → Comfort | Off / Off | Reduce distracting motion during aim.
+Camera Bob · Camera → Comfort | 0 | Calmer movement.
+Motion Blur Strength · Display | 0 initially | Try 1 if 30-fps movement looks too juddery to you.
+Persistent Center Dot · UI → Reticle | On | Keep an obvious center reference.
+Threat Indicators / Damage Region Highlights · UI | On / On | Make attacks from off-screen easier to notice.
+UI text / subtitle size | Large / Large | Readable from the couch without leaning in.
+PS5 Pro display output | 4K; SDR | Keep your SDR preference. Use the display’s game / low-latency mode.
+Camera / UI menu referenceVisual settings guide
+PS5 Pro reality check:Rockstar’s published target is 30 fps, with Pro image-quality improvements including PSSR and ray-traced shadows. A 120-Hz screen or VRR setting does not turn that into 60-fps gameplay. There is no verified 60-fps mode to recommend in this research pass.
+Rockstar technical statement
+PS5 system-level trigger settingsFrom the PS5 home screen, go to Settings → Accessories → Controller (General). Set vibration and trigger-effect intensity to Off if you want the same low-resistance behavior across games. The in-game switches above let you tailor GTA VI separately.
+Sony controller settings routeSony accessibility overview

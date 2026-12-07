@@ -274,6 +274,9 @@
   const area = one('#fm-area');
   const filterPanel = one('#fm-more-filters');
   const filterToggle = one('#fm-filter-toggle');
+  const layersPanel = one('#fm-quick-row');
+  const layersToggle = one('#fm-layers-toggle');
+  const routeBar = one('#fm-route-bar');
   const resultList = one('#fm-results') || one('#fm-matches');
   const detailHost = one('#fm-detail-host');
   const nearby = one('#fm-nearby');
@@ -297,6 +300,8 @@
   const basemap = one('.fm-basemap');
   const nightSource = basemap?.getAttribute('src');
   const daySource = basemap?.dataset.daySrc;
+  const resolveAny = id => records.get(id) || interiorRecords.get(id) || campRecords.get(id) || null;
+  let routeIds = Array.isArray(state.route) ? state.route.filter(id => typeof id === 'string').slice(0, 8) : [];
 
   // Hide vector layer toggles when no detail layer URLs exist (e.g. standalone file:// guide).
   const hasDetailLayers = Boolean(map.dataset.roadsSrc || map.dataset.buildingsSrc || map.dataset.surfacesSrc || map.dataset.interiorsSrc || map.dataset.campsSrc);
@@ -357,7 +362,8 @@
         camps: layerCamps ? layerCamps.checked : true,
         namedBuildings: layerNamedBuildings ? layerNamedBuildings.checked : false,
         surfaces: layerSurfaces ? layerSurfaces.checked : true
-      }
+      },
+      route: routeIds
     };
   }
   function writeLocalProgress() {
@@ -506,7 +512,10 @@
     if (layerCamps && !layerCamps.checked) parts.push('Camps off');
     if (layerNamedBuildings?.checked) parts.push('Named buildings on');
     const summary = one('#fm-filter-summary');
-    if (summary) summary.textContent = parts.length ? parts.join(' · ') : 'All categories · All chapters & secrets unlocked · Found pins faded';
+    if (summary) {
+      summary.dataset.default = String(parts.length === 0);
+      summary.textContent = parts.length ? parts.join(' · ') : 'All categories · All chapters & secrets unlocked · Found pins faded';
+    }
   }
 
   function populateAreas() {
@@ -689,10 +698,21 @@
     favoriteButton.dataset.mapAction = 'favorite';
     favoriteButton.setAttribute('aria-pressed', String(favorites.has(place.id)));
 
+    const inRoute = routeIds.includes(place.id);
+    const routeBtn = button(inRoute ? 'In route ✓' : '+ Route', event => {
+      toggleRouteStop(place);
+      if (event.detail === 0) restoreTrackerFocus(place.id, 'route');
+    });
+    routeBtn.dataset.mapAction = 'route';
+    routeBtn.setAttribute('aria-pressed', String(inRoute));
+
+    const nextBtn = button('Next unfound →', () => jumpNextNearest(place));
+    nextBtn.dataset.mapAction = 'next';
+
     const sharePlaceBtn = button('Copy link', () => shareCurrentView(place));
     sharePlaceBtn.dataset.mapAction = 'share';
 
-    actions.append(foundButton, favoriteButton, sharePlaceBtn);
+    actions.append(foundButton, favoriteButton, routeBtn, nextBtn, sharePlaceBtn);
     const label = element('label', 'My note', 'fm-note-label');
     const note = element('textarea');
     note.rows = 2; note.maxLength = 2000;
@@ -930,6 +950,8 @@
     renderDetail(place);
     updateGlSelection(place);
     syncSvgCampSelection();
+    renderRouteBar();
+    syncRouteLayers();
     const selected = one('#fm-selected');
     if (selected) {
       selected.hidden = !place;
@@ -1321,12 +1343,261 @@
       gCamps.append(poly);
     });
     frag.append(gCamps);
+    frag.append(mk('g', 'fm-v-route'));
 
     svgVectors.replaceChildren(frag);
     svgBuilt = true;
     syncSvgCampSelection();
     syncSvgZoomClasses();
     syncDetailVisibility();
+    syncRouteLayers();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Region Jump, Next Nearest Unfound & Multi-Stop Hunting Route (up to 8 stops)
+  // ---------------------------------------------------------------------------
+  function currentAnchorXY(fromPlace = active) {
+    if (fromPlace && hasPosition(fromPlace)) return [fromPlace.x, fromPlace.y];
+    if (glReady && glMap) {
+      const c = glMap.getCenter();
+      return lngLatToXy(c.lng, c.lat);
+    }
+    if (view.clientWidth && scale) {
+      return [(view.clientWidth / 2 - tx) / scale, (view.clientHeight / 2 - ty) / scale];
+    }
+    return [fitCenter.x, fitCenter.y];
+  }
+
+  function unfoundPool(preferCamps = false) {
+    const campsPresetActive = Array.from(categories.values()).every(c => selectedCategories.has(c.id) === presetTests.camps(c));
+    if ((preferCamps || campsPresetActive) && (!layerCamps || layerCamps.checked) && detailData.camps.length) {
+      const openCamps = detailData.camps.filter(c => hasPosition(c) && !found.has(c.id));
+      if (openCamps.length) return openCamps;
+    }
+    return visible.filter(p => hasPosition(p) && !found.has(p.id));
+  }
+
+  const recentNextIds = [];
+
+  function jumpNextNearest(fromPlace = active) {
+    const [ax, ay] = currentAnchorXY(fromPlace);
+    const skipCampId = fromPlace ? memberToCamp.get(fromPlace.id)?.id : null;
+    if (fromPlace && !recentNextIds.includes(fromPlace.id)) {
+      recentNextIds.push(fromPlace.id);
+      if (recentNextIds.length > 16) recentNextIds.shift();
+    }
+    const basePool = unfoundPool(!!fromPlace?.isCamp).filter(p => {
+      if (p.id === fromPlace?.id || p.id === skipCampId) return false;
+      if (fromPlace && ((p.x - ax) ** 2 + (p.y - ay) ** 2) < 1e-8) return false;
+      return true;
+    });
+    const freshPool = basePool.filter(p => !recentNextIds.includes(p.id));
+    const pool = freshPool.length ? freshPool : basePool;
+    if (!freshPool.length) recentNextIds.length = 0;
+    const status = one('#fm-status');
+    if (!pool.length) {
+      if (status) status.textContent = 'No remaining unfound places match your current filters.';
+      return null;
+    }
+    let best = null, bestD2 = Infinity;
+    for (let i = 0; i < pool.length; i++) {
+      const p = pool[i];
+      const d2 = (p.x - ax) ** 2 + (p.y - ay) ** 2;
+      if (d2 < bestD2) { bestD2 = d2; best = p; }
+    }
+    if (best) {
+      recentNextIds.push(best.id);
+      if (recentNextIds.length > 16) recentNextIds.shift();
+      select(best, {history: true, focusMap: true});
+      const units = Math.round(Math.sqrt(bestD2) * 1024);
+      if (status) status.textContent = 'Next nearest unfound: ' + displayName(best) + ' (~' + units + ' map units away)';
+    }
+    return best;
+  }
+
+  function resolvedRouteStops() {
+    return routeIds.map(resolveAny).filter(p => p && hasPosition(p));
+  }
+
+  function syncRouteLayers() {
+    const stops = resolvedRouteStops();
+    if (glReady && glMap && glStyleLoaded) {
+      const lineSrc = glMap.getSource('hunt-route-line');
+      const stopSrc = glMap.getSource('hunt-route-stops');
+      if (lineSrc) {
+        lineSrc.setData({
+          type: 'FeatureCollection',
+          features: stops.length >= 2 ? [{
+            type: 'Feature',
+            geometry: {type: 'LineString', coordinates: stops.map(p => xyToLngLat(p.x, p.y))},
+            properties: {}
+          }] : []
+        });
+      }
+      if (stopSrc) {
+        stopSrc.setData({
+          type: 'FeatureCollection',
+          features: stops.map((p, idx) => ({
+            type: 'Feature',
+            id: 300001 + idx,
+            geometry: {type: 'Point', coordinates: xyToLngLat(p.x, p.y)},
+            properties: {stopId: p.id, num: String(idx + 1), active: active?.id === p.id}
+          }))
+        });
+      }
+    }
+    if (svgVectors) {
+      const gRoute = svgVectors.querySelector('.fm-v-route');
+      if (gRoute) {
+        const ns = 'http://www.w3.org/2000/svg';
+        gRoute.replaceChildren();
+        if (stops.length >= 2) {
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', stops.map((p, i) => (i ? 'L' : 'M') + (p.x * 1024).toFixed(1) + ',' + (p.y * 1024).toFixed(1)).join(''));
+          gRoute.append(path);
+        }
+        stops.forEach((p, idx) => {
+          const cx = (p.x * 1024).toFixed(1);
+          const cy = (p.y * 1024).toFixed(1);
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('cx', cx);
+          c.setAttribute('cy', cy);
+          c.setAttribute('r', '4.2');
+          if (active?.id === p.id) c.setAttribute('class', 'fm-route-active');
+          gRoute.append(c);
+          const t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', cx);
+          t.setAttribute('y', cy);
+          t.setAttribute('font-size', '5');
+          t.textContent = String(idx + 1);
+          gRoute.append(t);
+        });
+      }
+    }
+  }
+
+  function renderRouteBar() {
+    if (!routeBar) return;
+    const stops = resolvedRouteStops();
+    if (!stops.length) {
+      routeBar.hidden = true;
+      routeBar.replaceChildren();
+      return;
+    }
+    routeBar.hidden = false;
+    routeBar.replaceChildren();
+    const head = element('div', undefined, 'fm-route-head');
+    const cleared = stops.filter(p => found.has(p.id)).length;
+    head.append(element('span', 'Hunting route · ' + cleared + '/' + stops.length + ' cleared'));
+    const actions = element('div', undefined, 'fm-route-actions');
+    const advanceBtn = button('Clear & next ✓', () => {
+      const current = stops.find(p => p.id === active?.id) || stops.find(p => !found.has(p.id));
+      if (current && !found.has(current.id)) {
+        found.add(current.id);
+        persistProgress(current.id);
+      }
+      const nextStop = stops.find(p => !found.has(p.id) && p.id !== current?.id);
+      if (nextStop) {
+        applyFilters(nextStop, {skipPersist: true, focusMap: true});
+      } else {
+        applyFilters(current || active, {skipPersist: true});
+        if (one('#fm-status')) one('#fm-status').textContent = 'Hunting route complete! Every stop is marked found.';
+      }
+      renderRouteBar();
+      syncRouteLayers();
+    }, 'fm-route-advance');
+    const clearBtn = button('Clear', () => {
+      routeIds = [];
+      persistPrefs();
+      renderRouteBar();
+      syncRouteLayers();
+      if (active) renderDetail(active);
+    }, 'fm-route-clear');
+    actions.append(advanceBtn, clearBtn);
+    head.append(actions);
+    const list = element('div', undefined, 'fm-route-stops');
+    stops.forEach((p, idx) => {
+      const chip = button('', () => select(p, {history: true, focusMap: true}), 'fm-route-stop' + (found.has(p.id) ? ' fm-found' : ''));
+      if (active?.id === p.id) chip.setAttribute('aria-current', 'step');
+      chip.append(element('span', found.has(p.id) ? '✓' : String(idx + 1), 'fm-route-num'), element('span', displayName(p)));
+      list.append(chip);
+    });
+    routeBar.append(head, list);
+  }
+
+  function toggleRouteStop(place) {
+    if (!place || !hasPosition(place)) return;
+    const idx = routeIds.indexOf(place.id);
+    if (idx >= 0) {
+      routeIds.splice(idx, 1);
+    } else {
+      if (routeIds.length >= 8) routeIds.shift();
+      routeIds.push(place.id);
+    }
+    persistPrefs();
+    renderDetail(place);
+    renderRouteBar();
+    syncRouteLayers();
+  }
+
+  function buildAutoRoute(maxStops = 5) {
+    const remaining = unfoundPool(!!active?.isCamp).slice();
+    const status = one('#fm-status');
+    if (!remaining.length) {
+      if (status) status.textContent = 'No unfound targets available in the current filter for auto-route.';
+      return;
+    }
+    let [cx, cy] = currentAnchorXY(active);
+    const picked = [];
+    while (picked.length < maxStops && remaining.length) {
+      let bestIdx = 0, bestD2 = Infinity;
+      for (let i = 0; i < remaining.length; i++) {
+        const d2 = (remaining[i].x - cx) ** 2 + (remaining[i].y - cy) ** 2;
+        if (d2 < bestD2) { bestD2 = d2; bestIdx = i; }
+      }
+      const next = remaining.splice(bestIdx, 1)[0];
+      picked.push(next);
+      cx = next.x; cy = next.y;
+    }
+    routeIds = picked.map(p => p.id);
+    persistPrefs();
+    select(picked[0], {history: true, focusMap: picked.length < 2});
+    renderRouteBar();
+    syncRouteLayers();
+    if (picked.length >= 2 && glReady && glMap) {
+      const coords = picked.map(p => xyToLngLat(p.x, p.y));
+      let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      coords.forEach(([lng, lat]) => {
+        if (lng < minLng) minLng = lng;
+        if (lng > maxLng) maxLng = lng;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      });
+      const padLng = Math.max(0.25, (maxLng - minLng) * 0.2);
+      const padLat = Math.max(0.25, (maxLat - minLat) * 0.2);
+      glMap.fitBounds([[minLng - padLng, minLat - padLat], [maxLng + padLng, maxLat + padLat]], {
+        padding: 72, maxZoom: 6.4, duration: reducedMotion.matches ? 0 : 420
+      });
+    }
+    if (layersPanel && layersToggle && layersPanel.dataset.open === 'true') {
+      layersPanel.dataset.open = 'false';
+      layersToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (status) status.textContent = 'Built ' + picked.length + '-stop nearest hunting route starting at ' + displayName(picked[0]) + '.';
+  }
+
+  function jumpToRegion(x, y, z, labelText) {
+    if (glReady && glMap) {
+      glMap.easeTo({center: xyToLngLat(x, y), zoom: z, duration: reducedMotion.matches ? 0 : 320});
+    } else {
+      const targetScale = Math.max(minScale, Math.min(minScale * maximumZoom, minScale * Math.pow(2, Math.max(0, z - 2.2))));
+      moveTo(targetScale, view.clientWidth / 2 - x * targetScale, view.clientHeight / 2 - y * targetScale, true);
+    }
+    if (one('#fm-status')) one('#fm-status').textContent = 'Jumped to ' + labelText;
+    if (layersPanel && layersToggle && layersPanel.dataset.open === 'true') {
+      layersPanel.dataset.open = 'false';
+      layersToggle.setAttribute('aria-expanded', 'false');
+    }
   }
 
   function syncSvgZoomClasses() {
@@ -1451,6 +1722,8 @@
     if (!glReady) buildSvgVectors();
     syncGlDetailSources();
     syncDetailVisibility();
+    syncRouteLayers();
+    renderRouteBar();
     renderResults();
     // Re-check deep link if it targeted an interior-* or camp-* item
     const qsPlace = new URLSearchParams(location.search).get('place') || '';
@@ -1567,10 +1840,15 @@
 
       // Unified hit-test click handler across main pins, clusters, interiors, and enemy camps
       // (prevents co-located interiors from silently overwriting main pins).
-      const interactiveLayers = () => ['pins-unclustered', 'clusters-circle', 'interiors-unclustered', 'interiors-clusters', 'detail-camps-labels', 'detail-camps-outline', 'detail-camps-fill'].filter(id => glMap.getLayer(id));
+      const interactiveLayers = () => ['hunt-route-stop-circle', 'pins-unclustered', 'clusters-circle', 'interiors-unclustered', 'interiors-clusters', 'detail-camps-labels', 'detail-camps-outline', 'detail-camps-fill'].filter(id => glMap.getLayer(id));
       glMap.on('click', async event => {
         const hits = glMap.queryRenderedFeatures(event.point, {layers: interactiveLayers()});
         if (!hits.length) return;
+        const routeHit = hits.find(f => f.layer.id === 'hunt-route-stop-circle');
+        if (routeHit) {
+          const stop = resolveAny(routeHit.properties.stopId);
+          if (stop) { select(stop, {history: true}); return; }
+        }
         const pinHits = [];
         const seenPins = new Set();
         const intHits = [];
@@ -1675,6 +1953,8 @@
 
       syncGlDetailSources();
       syncDetailVisibility();
+      syncRouteLayers();
+      renderRouteBar();
 
       glMap.on('zoomend', () => {
         if (one('#fm-out')) one('#fm-out').disabled = glMap.getZoom() <= glMap.getMinZoom() + 0.05;
@@ -2187,14 +2467,42 @@
 
   one('#fm-in')?.addEventListener('click', () => zoomAt(1.65));
   one('#fm-out')?.addEventListener('click', () => zoomAt(1 / 1.65));
-  one('#fm-fit')?.addEventListener('click', () => { if (nearby) nearby.hidden = true; fit(true); });
+  one('#fm-fit')?.addEventListener('click', () => {
+    if (nearby) nearby.hidden = true;
+    map.querySelectorAll('.fm-region-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    fit(true);
+  });
+  one('#fm-next-nearest')?.addEventListener('click', () => jumpNextNearest(active));
+  one('#fm-auto-route')?.addEventListener('click', () => buildAutoRoute(5));
   one('#fm-share-view')?.addEventListener('click', () => shareCurrentView(active));
+
+  map.querySelectorAll('[data-region-x]').forEach(btn => btn.addEventListener('click', () => {
+    const rx = Number(btn.dataset.regionX), ry = Number(btn.dataset.regionY), rz = Number(btn.dataset.regionZ) || 4.6;
+    if (!Number.isFinite(rx) || !Number.isFinite(ry)) return;
+    map.querySelectorAll('[data-region-x]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    jumpToRegion(rx, ry, rz, btn.textContent.trim());
+  }));
+
+  if (layersToggle && layersPanel) layersToggle.addEventListener('click', () => {
+    const open = layersToggle.getAttribute('aria-expanded') !== 'true';
+    layersToggle.setAttribute('aria-expanded', String(open));
+    layersPanel.dataset.open = String(open);
+    if (open && filterPanel && filterToggle) {
+      filterPanel.dataset.open = 'false';
+      filterToggle.setAttribute('aria-expanded', 'false');
+      filterToggle.textContent = 'Filters';
+    }
+  });
 
   if (filterToggle) filterToggle.addEventListener('click', () => {
     const open = filterToggle.getAttribute('aria-expanded') !== 'true';
     filterToggle.setAttribute('aria-expanded', String(open));
     filterToggle.textContent = open ? 'Close filters' : 'Filters';
     if (filterPanel) filterPanel.dataset.open = String(open);
+    if (open && layersPanel && layersToggle) {
+      layersPanel.dataset.open = 'false';
+      layersToggle.setAttribute('aria-expanded', 'false');
+    }
   });
   function filterCategories() {
     const needle = normalize(one('#fm-filter-search')?.value);

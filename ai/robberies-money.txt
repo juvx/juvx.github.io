@@ -1,0 +1,90 @@
+# Robberies, Bank Vaults & Money Routes
+Source: https://juvx.github.io/robberies/
+
+## Section: /robberies/
+STORY MODE · PS5 DEFAULT CONTROLSNonlethal robberies
+For a run without touching anyone, start at Richardson Jewelry with the Snap Gun. For an easy first register, try One Stop Liquor. The videos below open at the relevant step.
+▶ Richardson walkthrough · 2:20▶ No shots fired · 16:38Plan my first stick-upI accidentally killed someone
+November 30 · stealth runs. Rockstar fixed unwanted stars appearing without witnesses, inconsistent alarm and CCTV behavior, and stores reopening at the wrong times after robberies. An earlier failed run is worth retrying from a separate save. The notes establish no criminal-profile reset. Rockstar’s November 30 notes
+L2Aim / interactTap to aim with your Press preset. Tap again to lower the weapon.□ / △Read the promptUse the button beside Threaten or Cash. Square can become melee when the dialogue prompt disappears.R2Fire when armedRest your finger on the controller shell during dialogue. Aiming at the clerk is enough.
+StoreJewelryBankProfile recovery
+IF A JOB WENT WRONGCan I get back to Professional?
+Yes, from Hardened, Violent, or Psycho. If you see one of those three ratings after an accidental kill, you can keep this save and work back toward Professional. If your character already shows Irredeemable, the game treats that tier as permanent on that timeline. Load a manual save from before the change to reverse it.
+Check who needs the recovery. Hold D-pad Right for a quick look. For the written rating, press Options → Jason & Lucia → Criminal Profile. Each character has a rating, and the game says their actions can influence one another while together.
+If you want that specific kill undone, load a save that predates it. If you want to keep the rest of your progress, continue on the affected character and finish clean objectives. Losing wanted stars ends a pursuit. Your longer-term profile is listed separately.
+Give yourself feedback. Turn on Settings → UI → HUD Notifications → Criminal Profile. Watch for Non-Lethal and Clean Getaway on eligible activities. You can recover without knowing a hidden point count.
+Pick a repeat you already know. VICE recommends a familiar Illegal Operation for both bonuses. For a gentler start, do the quiet Richardson route below or use the Praise, then Pet or Feed interactions on stray dogs and cats (Pet Snacks are sold at grocery stores and gas stations). Recheck the affected character between jobs.
+Player-tested alternative. One player reported Psycho → Professional in roughly 45 minutes across smash-and-grabs by taking one item per visit and stacking clean HUD bonuses. Other players report slower progress. There is no verified target number of robberies or guaranteed time for your save.
+What the game actually credited
+Arekkz describes earning the Controlled bonus after Richardson with no shots fired. Check the HUD notification after leaving, then check the portrait of the character you used. The same creator reports that cracks in the Psycho icon warn that the permanent tier is approaching.
+▶ Profile warning · 2:04▶ Turn on HUD feedback · 2:43▶ Small jewelry jobs for recovery · 11:01The in-game Help screen lists all five profiles. Screenshot: Rockstar Games via AllThings.How.
+In-game profile Help screensVICE recovery walkthrough · contains ending spoilersPlayer’s 45-minute reportCommunity timing reportsYouTube · ZoneX HUD setting
+FIRST PRACTICE · REGISTER ONLYStore stick-up without firing
+Try One Stop Liquor in Ocean Beach. Its GTA map card shows Low security. Use Map → Food & Drink → Liquor Stores and select the Ocean Beach entry. Make a manual save in another slot while you’re in free roam.
+One Stop Liquor in Ocean Beach. Set your waypoint at the circled bottle icon. The map card lists Low security. Screenshot: PowerPyx.
+On foot, equip an ordinary sidearm in the weapon wheel. With the clerk in front of you, tap L2 on your preset. Check the target label says Staff Member.
+Wait for the register animation. If needed, use the face button beside Threaten while that label is visible. Threatening through dialogue is compatible with Professional. If aim jumps to a customer, lower it and reacquire the clerk.
+When cash appears on the counter, lower aim, move to the pickup and use △ Cash as prompted. For this practice run, leave with the register money. A regular shop stick-up can count without the optional back-room safe.
+If an NPC resists or the alarm starts: let the optional loot go. Leave in-game or reload your practice save for another try. You never need a warning shot to operate the register.
+Two more low-security registers
+Both pause-map cards show Low. A clerk will see a register stick-up. If your goal is the undetected trophy, pick Richardson instead. The videos here explain the interaction across shops.
+One Stop Liquor · Key LentoSelect the Key Lento entry under Food & Drink → Liquor Stores. The in-game estimate is $100–$1,000. For a forgiving first attempt, stop after the counter pickup and see which HUD bonuses appear.
+Key Lento. The bottle icon is on the narrow coastal strip. · PowerPyx▶ Liquor store controls · 11:38Open the liquor-store maps
+Uncle Jack’s Liquor · TequestaChoose the Tequesta branch on the bottle filter. Its map estimate is $500–$2,000. Tap L2 to release your aim before collecting the counter prompt. If Square no longer has a dialogue label, leave it alone.
+Tequesta. The bottle icon is inland of the bridge approach. · PowerPyx▶ Liquor store controls · 11:38▶ Low-security shop explainerOpen the Tequesta locator
+PS5 register and pickup walkthroughOcean Beach location and mapYouTube · store walkthrough
+CHAPTER 3 ONWARD · QUIET QUEST ROUTEJewelry stores with Yasmani’s Snap Gun
+Already have the Snap Gun? Start at Richardson if its job is available. The mission safe can be reached without confronting the shop floor. If you still need the tool, start with Casa de Empeño after Boobie Time.
+Best first no-contact route
+At Richardson, select △ Use Snap Gun when the entry prompt appears. Use R2 only inside its minigame. Use the on-screen security prompt, take the ring from the quest safe (6815), then leave via the same game route. The display cases are optional. ConCon reports the Sneakthief trophy after stepping outside. Arekkz separately describes finishing here with zero shots. An alarm on the earlier Casa job can still lead to the Snap Gun.
+
+[Truncated for fast AI fetch — full HTML page available on the site.]
+
+## Section: /money/
+03 / MONEY YOU CAN KEEPYour Chapter 4 money plan
+Keep the story fee spendable. Use familiar buyers for a low-combat route while later jobs unlock.
+Ranked for your situation
+November 30 · BuckMe and stash bags. Rockstar fixed blocked account interest and a bug that prevented picking up bags after handling a burst dye pack. Your $2 million result and trunk stow/retrieve reset were reported before this patch. You separately saw $1.2 million pending in Checking. To test the new build, record your available and pending balances, try one bag at your usual buyer, and compare the two balances again after settlement before filling the van. Rockstar’s November 30 notes Evening retest: the displayed value still increased. Start from existing loot if the factory is empty. Insider Gaming’s November 30 retest
+December 1 · Checking balance. The latest player report describes queued payments. Verify the amount you can spend through the BuckMe available balance. Rockstar account-upgrade guidance
+Nonlethal stores, jewelry & banks →Keep $75,000 in Checking
+After Party Hard, the story requires a $75,000 payment. Use savings only for money you can leave there. For a quiet session, sell jewelry to Yasmani if unlocked. When the concierge job opens, choose the two showroom cars before spending on another build. Large vaults require a tutorial and later paid tips.
+Open the Chapter 4 plan for prerequisites, rewards and sources →High-upside option · crouched stash bag
+Vlad made $2 million using this method in Chapter 4. Try it when you want a large payout. Earnings per batch and time required vary across reports.
+See the steps and payout reportsOne creator stopped at $118,800 per bag and reported a $1,239,600 van sale. Switch bags when gains stall. If Checking is full, look for a pending payment. November 27 run description
+Earlier routes and buyer unlocks
+Priority | Method | Return / availability | My verdict
+Just arrived | Advance the opening Vice City missions | Tools and buyers have separate unlocks. | Do not grind the old Chapter 2 route for hours.
+Lower combat | Standard-tracker cars → Pay ’n’ Spray | Early Chapter 3 selling unlock; guide reports around $4,000+ for a good car. | Use the sale prompt when it becomes available.
+Best normal unlock | Yasmani’s jewelry jobs | After Boobie Time. Guide range: $10,000–$25,000 per store; actual loot varies. | Collect the Snap Gun after your first delivery.
+Optional exploit | Apollo goods → Tyrone | Buyer unlock: Here, Kitty Kitty. New videos disagree on per-bag payouts. | Verify a single bag’s offer and credited cash before filling a van.
+Later in Act 3 | Randy’s high-end vehicle list | After the Key Cloner mission. Guide reports $30,000+ for some pristine deliveries. | Condition and tracker pressure matter.
+Still later | Small banks → large vaults | Small banks after Credit Check; major vaults near the end of Chapter 4. | Not an opening-Act-3 money route.
+Money figures: PowerPyxGTA BOOM hands-on testVICE Chapter 2 safes
+The quiet jewelry route
+Wait for Yasmani’s jobs after Boobie Time.Do Casa de Empeno first; code 1680.
+Deliver the requested item immediately.Collect the Snap Gun instead of clearing all three shops first.
+Use the rear door at the next stores.Disarm security and erase footage where possible. Richardson: 6815; Donovan Banks & Co.: 0104.
+Leaving with just the objective item is the calmer option. Extra display cases increase your exposure. GTA BOOM’s November 25 written guide independently reports completing all three safes without the tool and matches the codes here. Its recording does not document the early single-item hand-in; PowerPyx remains the primary source for that shortcut. If you prefer fewer trips and can handle more exposure, the guide’s tested alternative is to force the later rear doors and hand all three items in together. GTA BOOM · written hands-on walkthrough.
+Mission walkthrough
+Sell to the right person
+Tyrone is in La Perle, unlocked by Here, Kitty Kitty. Yasmani is in Little Cuba, unlocked by Boobie Time. Check each fence’s map information and offer before selling.
+New creator reports use Tyrone for warehouse narcotics. Jewelry goes into Yasmani’s job chain. Bag contents, valuation and credited cash are separate numbers.
+Buyer locations and prerequisites
+New warehouse method and evidence →
+Keep spending money in checking. PowerPyx reports that Family Savings cannot be withdrawn, even after the story. Contributions raise account limits, but they are not a liquid cash reserve. Check the next required threshold before transferring your money. Ordinary purchases can draw from checking even with $0 in your pocket.
+Banking tipsSavings thresholds
+For your hands: choose a car you can drive comfortably, keep Reduced Vehicle Damage on, refill armor before robberies, and use the quieter exit once the objective is secured. The best route is the one you can finish reliably.Earlier money routes: Moses and the original Apollo first haulHistorical Chapter 2 guidance. In Act 3, compare current buyers and newly unlocked routes first.
+Chapter 2 · normal gameplayMoses: the simple cash loop
+Finish “Take a Vehicle to Moses.”This unlocks his vehicle business and the associated early theft tools.
+Walk out to the main road in Port Gellhorn.Choose a car away from the garage. Cars taken immediately beside his business can be rejected.
+Check that it has no tracker.Use the vehicle information / WAiNK inspection available on your save. A valuable-looking tracked car is not an eligible early sale.
+Deliver it in good condition.Accept the displayed offer. A roughly two-minute garage cooldown is reported; use the gap to find your next car.
+Repeat only until you have a comfortable buffer.My suggested everyday buffer is $10,000–$15,000 after essential purchases. Separately, the Chapter 2 exit mission requires $15,000 in BuckMe Checking; check the chapter checklist before spending it.
+Some guides also report a daily sale limit. If the garage refuses more cars after the short cooldown, do another activity or advance time; do not assume the game is broken.
+Route / cooldownTracker restrictionDaily-limit report
+First clear · loot to sellApollo: a bigger opening haul
+Look east of Hamlet, in South Vice-Dale County. The map landmark is three rectangular pools beside the highway; the red warehouse sits southeast of them. Enter through the grey side door by the trailer.
+Search the central area, offices, safe and both teddy-bear vans.
+Use your own vehicle’s storage when your carried bags are full.
+
+[Truncated for fast AI fetch — full HTML page available on the site.]
