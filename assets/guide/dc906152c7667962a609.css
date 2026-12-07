@@ -1,0 +1,23 @@
+
+/* Apple WebKit polish: iPhone, iPad (portrait, landscape, Split View), Home Screen web app and macOS Safari. Keep after the other guide styles. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}
+a,button,summary,label,select,[role=button]{-webkit-tap-highlight-color:rgba(60,214,192,.16)}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+.edge-poststory summary{list-style:none}
+.edge-poststory summary::-webkit-details-marker{display:none}
+.section{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+/* Home Screen app (black-translucent status bar): clear the status bar and keep a solid strip behind it */
+.site-top,body>.topbar{padding-top:env(safe-area-inset-top,0px)}
+nav,.site-nav{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;z-index:2147483000;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0a0f14;pointer-events:none}
+/* Touch: 44px targets and no focus zoom (Safari zooms the page for fields under 16px) */
+@media(pointer:coarse),(any-pointer:coarse),(max-width:1024px){
+  .mini-copy,.mini-check,.tbl-check,.chip-link,.chip-copy,a.pill,.site-nav a,.map-page .site-nav a{min-height:44px}
+  body.atlas-layout summary{min-height:44px;box-sizing:border-box}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{font-size:max(16px,1em)!important}
+}
+@supports(-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{font-size:max(16px,1em)!important}}
+@media print{body{padding-left:0;padding-right:0}body::before{display:none}}
