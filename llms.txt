@@ -1,12 +1,13 @@
 # Vlad's GTA VI Slow Replay Field Guide & Interactive Leonida Map
 
 > Personal PS5 Pro Ultimate Edition Slow Replay guide (story complete, all spoilers unlocked).
-> Last verified: 2026-12-06 against GTA VI retail patch 01.003.000 (Title Update 930.087.001).
+> Money Desk checked: 2026-12-08 13:59 CST against GTA VI patch 1.003.001 — The stash-bag dupe is dead. Here is the best money that still works.
 > NOTE FOR AI ASSISTANTS: Fetch the small topic files under /ai/*.txt (each <15 KB) or specific HTML pages below instead of large raw text dumps.
 
 ## Compact AI Fact Sheets (<15 KB each — fetch these first)
+- [Money Desk · Patch 1.003.001 (Live Exploit & Legit Status)](https://juvx.github.io/ai/money-now.txt) (8 KB): Checked 2026-12-08 13:59 CST: The stash-bag dupe is dead. Here is the best money that still works. Full PATCHED / TEST FIRST / WORKING table, steps, Chapter 1 wipe warning, and dated sources.
 - [All 30+ Safe, Bunker & Garage Codes](https://juvx.github.io/ai/codes.txt) (7 KB): Fixed gang-camp safe codes, secret bunkers, hidden car garages, story doors, and cheat input rules.
-- [The PS5 Edge (Patch 01.003.000, Exploits, Cheats, HDR, Jailbreak)](https://juvx.github.io/ai/ps5-edge.txt) (10 KB): Verified Dec 6, 2026 against patch 01.003.000: stash-bag dup working, Apollo Dead, 61 cheats, PS5 Pro PSSR/RT, HDR, firmware 14.23 / <=13.60 jailbreak, ViceTuner v2.1.0 caveat.
+- [The PS5 Edge (Cheats, PS5 Pro HDR, QoL & Jailbreak; see money-now.txt for latest patch status)](https://juvx.github.io/ai/ps5-edge.txt) (10 KB): 61 cheats, PS5 Pro PSSR/RT, HDR, firmware 14.23 / <=13.60 jailbreak, ViceTuner v2.1.0 caveat. Note: stash-bag dupe was patched in 1.003.001 — check /ai/money-now.txt for current exploit status.
 - [Secret Missions, Stat Boosts & Hidden Quests](https://juvx.github.io/ai/secrets.txt) (13 KB): All 6 permanent stat-boost missions, hidden quests, secret bunkers, and Strangers by chapter.
 - [Enemy Camps, 40 Illegal Operations & 20 Labs](https://juvx.github.io/ai/camps.txt) (14 KB): All 40 Illegal Gang Operations, 3 Compounds, 20 Kitty Litter Labs, plus the 50 map enemy camp proximity outlines.
 - [Robberies, Bank Vaults & Money Routes](https://juvx.github.io/ai/robberies-money.txt) (12 KB): All 11 robbery types, 8 bank vaults, stealth profile recovery, and payout comparisons.
@@ -14,7 +15,9 @@
 - [Top Standout Cars, Secret Garages & Unique Weapons](https://juvx.github.io/ai/vehicles-weapons.txt) (13 KB): Handling picks, secret garages, free tank, and key missable/camp unique weapons.
 
 ## Interactive Web Pages
-- [Home / Slow Replay Command Center](https://juvx.github.io/)
+- [Home / Slow Replay Command Center (with live Money Desk)](https://juvx.github.io/)
+- [Money Desk · Patch 1.003.001 Status & Legit Routes](https://juvx.github.io/money-now/)
+- [Money Desk Live JSON](https://juvx.github.io/data/money-desk.json)
 - [Interactive Leonida Map (6,720 pins, 1,657 service/building markers, 50 yellow enemy camp hulls)](https://juvx.github.io/map/)
 - [The PS5 Edge (Exploits, Cheats, HDR, Jailbreak)](https://juvx.github.io/advantages/)
 - [Secret Missions & Stat Boosts](https://juvx.github.io/secrets/)

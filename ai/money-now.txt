@@ -1,0 +1,63 @@
+# Money Desk · Patch 1.003.001 (Live Exploit & Legit Status)
+Source: https://juvx.github.io/money-now/
+
+MONEY DESK · PATCH 1.003.001 · LIVE STATUSMoney desk · patch 1.003.001.
+The stash-bag dupe is dead. Here is the best money that still works.
+Checked 2026-12-08 13:59 CST · patch 1.003.001Patch 1.003.001 (1.0.3.1) landed today. Verified by VICE, Insider Gaming, GTA BOOM, IGN, ComicBook and RetroBroker: the stash-bag dupe is gone. No new duplication exploit is publicly confirmed yet — the patch is hours old. Story mode, no online yet, no bans reported. Save before any exploit. Rockstar Report version tracker (checked 2026-12-08).Chapter 1 wipe warning: Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1. Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.PATCHEDStash-bag dupe, Thrax phone, garage first-person, Apollo loop — Verified dead on 1.003.001 (Apollo dead since 1.003.000). Sources: VICE (2026-12-08) · Insider Gaming (2026-12-08) · RetroBroker (2026-12-08)
+TEST FIRSTCar dupe (two garages + Scooter Bros) — Worked through 1.003.000, not retested; if it works, clone a high-value car and sell at Pay 'N' Spray, mind the daily sell limit. Unverified post-1.003.001 Sources: RetroBroker (2026-12-03, pre-patch)
+WORKINGBest legit path by chapter — Vaults Ch 4 ($65k–$205k), back-door jewelry Ch 3 (~$20k), cars to Moses Ch 2+ (3–5 min), Pete air drops Ch 4 ($10k–$20k). Sources: iGeeksBlog (2026-12-04) · GTABase (2026-11-20) · Polygon (2026-11-19)
+Patch status table
+State | Method | Chapter | Payout / Speed | Status & Notes | Verified / Source
+PATCHED | Stash-bag crouch duplication | Any (patched) | Dead on 1.003.001 | Picking up a dropped stash bag while crouched no longer raises its value. | Date: 2026-12-08VICE (2026-12-08 11:10) · Insider Gaming (2026-12-08) · GTA BOOM (2026-12-08) · IGN (2026-12-08)
+PATCHED | Andrew Node blue Truffade Thrax phone wall-breach | Any (patched) | Dead on 1.003.001 | VICE reports the phone wall-breach for the blue Truffade Thrax is explicitly fixed. | Date: 2026-12-08VICE (2026-12-08 11:10)
+PATCHED | Garage first-person camera | Any (patched) | Dead on 1.003.001 | Silently patched in 1.003.001 per RetroBroker hands-on testing. | Date: 2026-12-08RetroBroker patch status (2026-12-08)
+PATCHED | Apollo Aggregates warehouse loop | Any (patched) | Dead since 1.003.000 | Dead since patch 1.003.000 and still closed in GTA BOOM's retest. | Date: 2026-12-08GTA BOOM (2026-12-08)
+PATCHED | Unlimited Zombix in a mission | Mission (patched) | Dead since 1.003.000 | Fixed in patch 1.003.000 release notes. | Date: 2026-12-08Rockstar Report tracker (checked 2026-12-08)
+TEST FIRST | Car duplication via two garages + Scooter BrosUnverified on 1.003.001 — test on manual save | Chapter 2+ | High-value car resale (daily sell limit) | Worked through 1.003.000 and is not listed in 1.003.001 notes; not publicly retested post-patch. Requires two garages, two registered vehicles, and the target car in Garage 1. Sell-limits and one-of-a-kind cars (Royal Ruby Emerus) follow the same method. | Date: 2026-12-03RetroBroker car dupe (2026-12-03, pre-patch)
+WORKING | Large bank vaults | Chapter 4 endgame | $65,000–$205,000 each | Unlock the optional mission "That's Where The Money Is…" after Yasmani's jobs. Eight vaults, a few minutes each, heavy police — bring a fast getaway. | Date: 2026-12-04iGeeksBlog (2026-12-04) · GTABase (2026-11-20)
+WORKING | Back-door jewelry stores | Chapter 3+ | ~$20,000 each | Target stores with a side or back alley on the 2D map, rob the back, and fence it or sell to Yasmani. Stores restock, so rotate. | Date: 2026-11-19Polygon (2026-11-19)
+WORKING | Steal cars to Moses | Chapter 2+ | 3–5 minute runs | Unlocked by the "Moses" mission. Cars without an advanced tracker also sell to any Pay 'N' Spray. | Date: 2026-11-20GTABase (2026-11-20) · Polygon (2026-11-19)
+WORKING | Pilot Pete air drops | Chapter 4 (Jason only) | $10,000–$20,000 each | A few minutes of flying per drop with Jason. | Date: 2026-11-20GTABase (2026-11-20)
+WORKING | Pawn shops, store stick-ups, real-time crimes & home break-ins | Chapter 1+ (after wipe) | Smaller, frequent runs | Bring a ski mask, hat, or glasses and lose the cops before banking or fencing. | Date: 2026-11-20GTABase (2026-11-20) · Polygon (2026-11-19)
+WORKING | Races & Randy's vehicle requests | Chapter 2+ | Reliable filler | Steady between-heist income while stores and vaults cool down. | Date: 2026-11-20GTABase (2026-11-20) · Polygon (2026-11-19)
+TEST FIRSTUnverified on 1.003.001 — test on manual saveCar duplication via two garages + Scooter Bros
+Worked through 1.003.000 and is not listed in 1.003.001 notes; not publicly retested post-patch. Requires two garages, two registered vehicles, and the target car in Garage 1. Sell-limits and one-of-a-kind cars (Royal Ruby Emerus) follow the same method.
+Make a manual save before attempting — silent patches can remove exploits without patch notes.
+Unlock Chapter 2+ with access to two garages, two registered vehicles, and Scooter Bros.
+Park the high-value target car (such as a standout or Royal Ruby Emerus) in Garage 1 and test the two-garage + Scooter Bros swap flow.
+If the clone persists on 1.003.001, sell copies at Pay 'N' Spray and respect the daily sell limit.
+Source: RetroBroker car dupe (2026-12-03, pre-patch)
+WORKINGFastest to slowest · dated sourcesBest legitimate money while dupes are down
+Sell loot to the right fence; unbanked cash is lost on Busted/Wasted.
+1. Large bank vaults (Chapter 4 endgame · $65,000–$205,000 each): Unlock the optional mission "That's Where The Money Is…" after Yasmani's jobs. Eight vaults, a few minutes each, heavy police — bring a fast getaway. [iGeeksBlog (2026-12-04) · GTABase (2026-11-20)]
+2. Back-door jewelry stores (Chapter 3+ · ~$20,000 each): Target stores with a side or back alley on the 2D map, rob the back, and fence it or sell to Yasmani. Stores restock, so rotate. [Polygon (2026-11-19)]
+3. Steal cars to Moses (Chapter 2+ · 3–5 minute runs): Unlocked by the "Moses" mission. Cars without an advanced tracker also sell to any Pay 'N' Spray. [GTABase (2026-11-20) · Polygon (2026-11-19)]
+4. Pilot Pete air drops (Chapter 4 (Jason only) · $10,000–$20,000 each): A few minutes of flying per drop with Jason. [GTABase (2026-11-20)]
+5. Pawn shops, store stick-ups, real-time crimes & home break-ins (Chapter 1+ (after wipe) · Smaller, frequent runs): Bring a ski mask, hat, or glasses and lose the cops before banking or fencing. [GTABase (2026-11-20) · Polygon (2026-11-19)]
+6. Races & Randy's vehicle requests (Chapter 2+ · Reliable filler): Steady between-heist income while stores and vaults cool down. [GTABase (2026-11-20) · Polygon (2026-11-19)]
+Open Robberies & 8 Vaults →Open Payout Calculator →PATCHEDVerified dead · patch 1.003.001Dead as of patch 1.003.001
+Stash-bag crouch duplication: Picking up a dropped stash bag while crouched no longer raises its value. [VICE (2026-12-08 11:10) · Insider Gaming (2026-12-08) · GTA BOOM (2026-12-08) · IGN (2026-12-08)]
+Andrew Node blue Truffade Thrax phone wall-breach: VICE reports the phone wall-breach for the blue Truffade Thrax is explicitly fixed. [VICE (2026-12-08 11:10)]
+Garage first-person camera: Silently patched in 1.003.001 per RetroBroker hands-on testing. [RetroBroker patch status (2026-12-08)]
+Apollo Aggregates warehouse loop: Dead since patch 1.003.000 and still closed in GTA BOOM's retest. [GTA BOOM (2026-12-08)]
+Unlimited Zombix in a mission: Fixed in patch 1.003.000 release notes. [Rockstar Report tracker (checked 2026-12-08)]
+RulesMoney rules that matter more than the method
+Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1.
+Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.
+Sell loot to the right fence; unbanked cash is lost on Busted/Wasted.
+Bring your partner to carry more loot.
+Make a manual save before any exploit; a future patch can remove it without a patch note.
+Story mode, no online yet, no bans reported. Save before any exploit.
+2-hourly loop · JSON drivenReport a find or retest result
+Both the homepage Money Desk and this page build directly from content/money-desk.json so the 2-hourly loop can update status and checkedAt without editing HTML. No method is marked WORKING without a dated source or an explicit retest label.
+Report a find on GitHub →← Back to Replay HomeOpen PS5 Edge →Dated sourcesSources · last verified 2026-12-08 13:59 CST
+VICE — 2026-12-08 11:10
+Insider Gaming — 2026-12-08
+GTA BOOM — 2026-12-08
+IGN — 2026-12-08
+RetroBroker patch status — 2026-12-08
+RetroBroker car dupe — 2026-12-03
+Rockstar Report version tracker — checked 2026-12-08
+iGeeksBlog money guide — 2026-12-04
+GTABase money guide — 2026-11-20
+Polygon money guide — 2026-11-19
