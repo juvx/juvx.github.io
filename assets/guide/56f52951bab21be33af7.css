@@ -1,0 +1,311 @@
+
+/* Money Desk — high-contrast homepage block (no card nesting) & /money-now/ */
+main:has(> #money-desk){
+  padding-top:10px!important;
+}
+#money-desk.money-desk{
+  margin:0 0 8px;
+  padding:16px 20px 15px;
+  border-radius:14px;
+  background:#0e1720;
+  border:1px solid #30475c;
+  border-top:3px solid #ff5c7c;
+  box-shadow:0 12px 28px rgba(2,6,11,.48);
+  color:#eef4f8;
+}
+.md-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+  margin:0 0 8px;
+}
+#money-desk .md-head h2{
+  margin:0;
+  font-size:clamp(1.24rem,2.4vw,1.6rem);
+  line-height:1.18;
+  letter-spacing:-.02em;
+  color:#ffffff;
+}
+.md-checked{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 11px;
+  border-radius:999px;
+  background:#152534;
+  border:1px solid #3b5972;
+  color:#d9edf8;
+  font-size:.78rem;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.md-verdict{
+  margin:0 0 12px;
+  font-size:1.03rem;
+  line-height:1.45;
+  font-weight:650;
+  color:#f5f9fc;
+}
+.md-rows{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid #223446;
+}
+.md-row{
+  display:grid;
+  grid-template-columns:116px minmax(0,1fr);
+  align-items:start;
+  gap:8px 14px;
+  padding:10px 0;
+  border-bottom:1px solid #223446;
+}
+.md-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  line-height:1.2;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.md-state-patched{
+  background:#3d121d;
+  color:#ff9db2;
+  border-color:#e5486d;
+}
+.md-state-test{
+  background:#362409;
+  color:#ffd67a;
+  border-color:#e09a2b;
+}
+.md-state-working{
+  background:#0b3129;
+  color:#7ff6dd;
+  border-color:#26b89a;
+}
+.md-row-body{
+  min-width:0;
+  font-size:.93rem;
+  line-height:1.48;
+  color:#d2dfe9;
+  overflow-wrap:anywhere;
+}
+.md-row-title{
+  color:#ffffff;
+  font-weight:750;
+}
+.md-row-detail{
+  color:#cedce7;
+}
+.md-retest{
+  display:inline-block;
+  margin-left:6px;
+  padding:1px 7px;
+  border-radius:6px;
+  background:#2d1f0a;
+  border:1px solid #8c6220;
+  color:#ffd98a;
+  font-size:.76rem;
+  font-weight:700;
+  vertical-align:baseline;
+}
+.md-retest-block{
+  display:block;
+  width:fit-content;
+  margin:5px 0 0;
+}
+.md-row-sources{
+  display:inline-block;
+  margin-left:6px;
+  font-size:.82rem;
+  color:#9bb2c4;
+}
+.md-row-sources a,
+.md-inline-src a,
+.md-cell-links a{
+  color:#7dd3fc;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.md-row-sources a:hover,
+.md-inline-src a:hover,
+.md-cell-links a:hover{
+  color:#7ff6dd;
+}
+.md-warning{
+  margin:12px 0;
+  padding:10px 13px;
+  border-radius:10px;
+  background:#23180c;
+  border:1px solid #8a6021;
+  border-left:4px solid #f2a93b;
+  color:#ffebc4;
+  font-size:.88rem;
+  line-height:1.48;
+}
+.md-warning strong{
+  color:#ffd680;
+}
+.md-warning-page{
+  margin:0 0 18px;
+}
+.md-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+  margin-top:12px;
+}
+.md-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.md-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:9px 16px;
+  border-radius:10px;
+  font-size:.92rem;
+  font-weight:750;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:background .14s ease,border-color .14s ease,transform .1s ease;
+}
+.md-btn:active{transform:scale(.98)}
+.md-btn-primary{
+  background:#3cd6c0;
+  color:#051a17;
+  border-color:#7ff6dd;
+}
+.md-btn-primary:hover{
+  background:#5ee6d2;
+  color:#041412;
+}
+.md-btn-secondary{
+  background:#152230;
+  color:#eef5fa;
+  border-color:#3a556e;
+}
+.md-btn-secondary:hover{
+  background:#1c2e40;
+  border-color:#5b7f9f;
+  color:#ffffff;
+}
+.md-btn:focus-visible,
+.md-mini-link:focus-visible,
+#money-desk a:focus-visible,
+#money-now a:focus-visible{
+  outline:3px solid #7ff6dd;
+  outline-offset:2px;
+}
+.md-footnote{
+  margin:0;
+  font-size:.82rem;
+  line-height:1.4;
+  color:#a8bccb;
+}
+/* /money-now/ page helpers */
+.md-summary-strip{
+  margin:0 0 22px;
+  padding:4px 16px;
+  border-radius:12px;
+  background:#0e1720;
+  border:1px solid #263a4d;
+}
+.md-summary-strip .md-rows{border-top:0}
+.md-summary-strip .md-row:last-child{border-bottom:0}
+.md-subhead{
+  margin:8px 0 10px;
+  font-size:1.25rem;
+  color:#f3f7fa;
+}
+.md-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.md-ver-date{
+  display:block;
+  font-size:.78rem;
+  color:#9db3c4;
+  margin-bottom:3px;
+  font-variant-numeric:tabular-nums;
+}
+.md-cell-links{
+  font-size:.84rem;
+  line-height:1.45;
+}
+.md-steps{
+  margin:4px 0 2px;
+  padding-left:1.25rem;
+  display:grid;
+  gap:6px;
+}
+.md-steps li{
+  line-height:1.5;
+  color:#d2dfe9;
+}
+.md-clean-list{
+  list-style:none;
+  padding-left:0 !important;
+  display:grid;
+  gap:8px;
+}
+.md-inline-src{
+  font-size:.82rem;
+  color:#98afc2;
+}
+.md-card-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:4px;
+}
+.md-mini-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:7px 12px;
+  border-radius:9px;
+  background:#121e2a;
+  border:1px solid #2a4054;
+  color:#7ff6dd;
+  font-size:.86rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.md-mini-link:hover{
+  background:#18293a;
+  border-color:#3cd6c0;
+}
+@media(max-width:640px){
+  main:has(> #money-desk){padding-top:6px!important}
+  #money-desk.money-desk{padding:12px 13px 11px;margin:0 0 4px}
+  #money-desk .md-head{gap:6px 8px;margin-bottom:6px}
+  .md-verdict{font-size:.94rem;margin-bottom:8px;line-height:1.38}
+  .md-row{grid-template-columns:1fr;gap:4px;padding:7px 0}
+  .md-pill{width:fit-content}
+  .md-row-body{font-size:.86rem;line-height:1.4}
+  .md-row-sources{display:block;margin:3px 0 0;font-size:.8rem}
+  .md-retest{margin:3px 0 0;display:inline-block}
+  .md-warning{margin:9px 0;padding:8px 11px;font-size:.83rem;line-height:1.4}
+  .md-foot{margin-top:9px;gap:8px}
+  .md-actions{width:100%}
+  .md-btn{flex:1 1 140px}
+}
+@media print{
+  #money-desk.money-desk{border:2px solid #000;background:#fff;color:#000;box-shadow:none}
+  .md-btn{display:none}
+}

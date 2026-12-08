@@ -1,0 +1,369 @@
+{
+  "checkedAt": "2026-12-08 13:28 CST",
+  "patch": "1.003.001",
+  "patchAlias": "1.0.3.1",
+  "verdict": "The stash-bag dupe is dead. Here is the best money that still works.",
+  "summary": "Patch 1.003.001 (1.0.3.1) landed today. Verified by VICE, Insider Gaming, GTA BOOM, IGN, ComicBook and RetroBroker: the stash-bag dupe is gone. No new duplication exploit is publicly confirmed yet — the patch is hours old.",
+  "chapter1Warning": "Chapter 1 wipe warning: Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1. Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.",
+  "footer": "Story mode, no online yet, no bans reported. Save before any exploit.",
+  "reportIssueUrl": "https://github.com/juvx/GTA6-vlad/issues/new?title=Money+desk+find+(patch+1.003.001)&body=Method%3A%0APatch+tested%3A+1.003.001%0AChapter%3A%0ASource+or+proof+URL%3A",
+  "trackerSource": {
+    "label": "Rockstar Report version tracker",
+    "date": "2026-12-08",
+    "note": "checked 2026-12-08",
+    "url": "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker"
+  },
+  "items": [
+    {
+      "state": "PATCHED",
+      "title": "Stash-bag dupe, Thrax phone, garage first-person, Apollo loop",
+      "detail": "Verified dead on 1.003.001 (Apollo dead since 1.003.000).",
+      "verifiedAt": "2026-12-08",
+      "source": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/",
+      "sourceLabel": "VICE (2026-12-08)",
+      "extraSources": [
+        {
+          "label": "Insider Gaming (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/"
+        },
+        {
+          "label": "RetroBroker (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+        }
+      ]
+    },
+    {
+      "state": "TEST FIRST",
+      "title": "Car dupe (two garages + Scooter Bros)",
+      "detail": "Worked through 1.003.000, not retested; if it works, clone a high-value car and sell at Pay 'N' Spray, mind the daily sell limit.",
+      "verifiedAt": "2026-12-03",
+      "retestLabel": "Unverified post-1.003.001",
+      "source": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide",
+      "sourceLabel": "RetroBroker (2026-12-03, pre-patch)"
+    },
+    {
+      "state": "WORKING",
+      "badgeLabel": "WORKING",
+      "title": "Best legit path by chapter",
+      "detail": "Vaults Ch 4 ($65k–$205k), back-door jewelry Ch 3 (~$20k), cars to Moses Ch 2+ (3–5 min), Pete air drops Ch 4 ($10k–$20k).",
+      "verifiedAt": "2026-12-04",
+      "source": "https://www.igeeksblog.com/gta-6-best-ways-to-make-money/",
+      "sourceLabel": "iGeeksBlog (2026-12-04)",
+      "extraSources": [
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        },
+        {
+          "label": "Polygon (2026-11-19)",
+          "date": "2026-11-19",
+          "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "stash-bag-dupe",
+      "state": "PATCHED",
+      "title": "Stash-bag crouch duplication",
+      "chapter": "Any (patched)",
+      "payout": "Dead on 1.003.001",
+      "detail": "Picking up a dropped stash bag while crouched no longer raises its value.",
+      "verifiedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "VICE (2026-12-08 11:10)",
+          "date": "2026-12-08",
+          "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/"
+        },
+        {
+          "label": "Insider Gaming (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/"
+        },
+        {
+          "label": "GTA BOOM (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://www.gtaboom.com/update-1003001-rockstar-finally-fixed-the-gta-6-stash-bag-money-glitch-2640"
+        },
+        {
+          "label": "IGN (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://www.ign.com/articles/gta-6-infinite-money-glitch-seemingly-removed-in-latest-update"
+        }
+      ]
+    },
+    {
+      "id": "thrax-phone-breach",
+      "state": "PATCHED",
+      "title": "Andrew Node blue Truffade Thrax phone wall-breach",
+      "chapter": "Any (patched)",
+      "payout": "Dead on 1.003.001",
+      "detail": "VICE reports the phone wall-breach for the blue Truffade Thrax is explicitly fixed.",
+      "verifiedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "VICE (2026-12-08 11:10)",
+          "date": "2026-12-08",
+          "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/"
+        }
+      ]
+    },
+    {
+      "id": "garage-first-person",
+      "state": "PATCHED",
+      "title": "Garage first-person camera",
+      "chapter": "Any (patched)",
+      "payout": "Dead on 1.003.001",
+      "detail": "Silently patched in 1.003.001 per RetroBroker hands-on testing.",
+      "verifiedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "RetroBroker patch status (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+        }
+      ]
+    },
+    {
+      "id": "apollo-loop",
+      "state": "PATCHED",
+      "title": "Apollo Aggregates warehouse loop",
+      "chapter": "Any (patched)",
+      "payout": "Dead since 1.003.000",
+      "detail": "Dead since patch 1.003.000 and still closed in GTA BOOM's retest.",
+      "verifiedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "GTA BOOM (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://www.gtaboom.com/update-1003001-rockstar-finally-fixed-the-gta-6-stash-bag-money-glitch-2640"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-zombix",
+      "state": "PATCHED",
+      "title": "Unlimited Zombix in a mission",
+      "chapter": "Mission (patched)",
+      "payout": "Dead since 1.003.000",
+      "detail": "Fixed in patch 1.003.000 release notes.",
+      "verifiedAt": "2026-12-08",
+      "sources": [
+        {
+          "label": "Rockstar Report tracker (checked 2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker"
+        }
+      ]
+    },
+    {
+      "id": "car-dupe-two-garages",
+      "state": "TEST FIRST",
+      "title": "Car duplication via two garages + Scooter Bros",
+      "chapter": "Chapter 2+",
+      "payout": "High-value car resale (daily sell limit)",
+      "detail": "Worked through 1.003.000 and is not listed in 1.003.001 notes; not publicly retested post-patch. Requires two garages, two registered vehicles, and the target car in Garage 1. Sell-limits and one-of-a-kind cars (Royal Ruby Emerus) follow the same method.",
+      "verifiedAt": "2026-12-03",
+      "retestLabel": "Unverified on 1.003.001 — test on manual save",
+      "steps": [
+        "Make a manual save before attempting — silent patches can remove exploits without patch notes.",
+        "Unlock Chapter 2+ with access to two garages, two registered vehicles, and Scooter Bros.",
+        "Park the high-value target car (such as a standout or Royal Ruby Emerus) in Garage 1 and test the two-garage + Scooter Bros swap flow.",
+        "If the clone persists on 1.003.001, sell copies at Pay 'N' Spray and respect the daily sell limit."
+      ],
+      "sources": [
+        {
+          "label": "RetroBroker car dupe (2026-12-03, pre-patch)",
+          "date": "2026-12-03",
+          "url": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide"
+        }
+      ]
+    },
+    {
+      "id": "large-bank-vaults",
+      "state": "WORKING",
+      "rank": 1,
+      "title": "Large bank vaults",
+      "chapter": "Chapter 4 endgame",
+      "payout": "$65,000–$205,000 each",
+      "detail": "Unlock the optional mission \"That's Where The Money Is…\" after Yasmani's jobs. Eight vaults, a few minutes each, heavy police — bring a fast getaway.",
+      "verifiedAt": "2026-12-04",
+      "sources": [
+        {
+          "label": "iGeeksBlog (2026-12-04)",
+          "date": "2026-12-04",
+          "url": "https://www.igeeksblog.com/gta-6-best-ways-to-make-money/"
+        },
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        }
+      ]
+    },
+    {
+      "id": "back-door-jewelry",
+      "state": "WORKING",
+      "rank": 2,
+      "title": "Back-door jewelry stores",
+      "chapter": "Chapter 3+",
+      "payout": "~$20,000 each",
+      "detail": "Target stores with a side or back alley on the 2D map, rob the back, and fence it or sell to Yasmani. Stores restock, so rotate.",
+      "verifiedAt": "2026-11-19",
+      "sources": [
+        {
+          "label": "Polygon (2026-11-19)",
+          "date": "2026-11-19",
+          "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+        }
+      ]
+    },
+    {
+      "id": "steal-cars-moses",
+      "state": "WORKING",
+      "rank": 3,
+      "title": "Steal cars to Moses",
+      "chapter": "Chapter 2+",
+      "payout": "3–5 minute runs",
+      "detail": "Unlocked by the \"Moses\" mission. Cars without an advanced tracker also sell to any Pay 'N' Spray.",
+      "verifiedAt": "2026-11-20",
+      "sources": [
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        },
+        {
+          "label": "Polygon (2026-11-19)",
+          "date": "2026-11-19",
+          "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+        }
+      ]
+    },
+    {
+      "id": "pilot-pete-air-drops",
+      "state": "WORKING",
+      "rank": 4,
+      "title": "Pilot Pete air drops",
+      "chapter": "Chapter 4 (Jason only)",
+      "payout": "$10,000–$20,000 each",
+      "detail": "A few minutes of flying per drop with Jason.",
+      "verifiedAt": "2026-11-20",
+      "sources": [
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        }
+      ]
+    },
+    {
+      "id": "pawn-stickups-crimes",
+      "state": "WORKING",
+      "rank": 5,
+      "title": "Pawn shops, store stick-ups, real-time crimes & home break-ins",
+      "chapter": "Chapter 1+ (after wipe)",
+      "payout": "Smaller, frequent runs",
+      "detail": "Bring a ski mask, hat, or glasses and lose the cops before banking or fencing.",
+      "verifiedAt": "2026-11-20",
+      "sources": [
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        },
+        {
+          "label": "Polygon (2026-11-19)",
+          "date": "2026-11-19",
+          "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+        }
+      ]
+    },
+    {
+      "id": "races-randy-requests",
+      "state": "WORKING",
+      "rank": 6,
+      "title": "Races & Randy's vehicle requests",
+      "chapter": "Chapter 2+",
+      "payout": "Reliable filler",
+      "detail": "Steady between-heist income while stores and vaults cool down.",
+      "verifiedAt": "2026-11-20",
+      "sources": [
+        {
+          "label": "GTABase (2026-11-20)",
+          "date": "2026-11-20",
+          "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+        },
+        {
+          "label": "Polygon (2026-11-19)",
+          "date": "2026-11-19",
+          "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1.",
+    "Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.",
+    "Sell loot to the right fence; unbanked cash is lost on Busted/Wasted.",
+    "Bring your partner to carry more loot.",
+    "Make a manual save before any exploit; a future patch can remove it without a patch note."
+  ],
+  "sources": [
+    {
+      "label": "VICE",
+      "date": "2026-12-08 11:10",
+      "url": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/"
+    },
+    {
+      "label": "Insider Gaming",
+      "date": "2026-12-08",
+      "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/"
+    },
+    {
+      "label": "GTA BOOM",
+      "date": "2026-12-08",
+      "url": "https://www.gtaboom.com/update-1003001-rockstar-finally-fixed-the-gta-6-stash-bag-money-glitch-2640"
+    },
+    {
+      "label": "IGN",
+      "date": "2026-12-08",
+      "url": "https://www.ign.com/articles/gta-6-infinite-money-glitch-seemingly-removed-in-latest-update"
+    },
+    {
+      "label": "RetroBroker patch status",
+      "date": "2026-12-08",
+      "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+    },
+    {
+      "label": "RetroBroker car dupe",
+      "date": "2026-12-03",
+      "url": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide"
+    },
+    {
+      "label": "Rockstar Report version tracker",
+      "date": "checked 2026-12-08",
+      "url": "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker"
+    },
+    {
+      "label": "iGeeksBlog money guide",
+      "date": "2026-12-04",
+      "url": "https://www.igeeksblog.com/gta-6-best-ways-to-make-money/"
+    },
+    {
+      "label": "GTABase money guide",
+      "date": "2026-11-20",
+      "url": "https://www.gtabase.com/gta-6/articles/how-to-make-money-fast-in-gta-6"
+    },
+    {
+      "label": "Polygon money guide",
+      "date": "2026-11-19",
+      "url": "https://www.polygon.com/gta-6-how-to-make-money-become-rich-fast-grand-theft-auto/"
+    }
+  ]
+}
