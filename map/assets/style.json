@@ -37,31 +37,31 @@
   },
   "land": {
    "type": "geojson",
-   "data": "/map/assets/land.geojson"
+   "data": "/map/assets/land.geojson?v=315cbd1a93"
   },
   "rails": {
    "type": "geojson",
-   "data": "/map/assets/rails.geojson"
+   "data": "/map/assets/rails.geojson?v=315cbd1a93"
   },
   "routes": {
    "type": "geojson",
-   "data": "/map/assets/routes.geojson"
+   "data": "/map/assets/routes.geojson?v=315cbd1a93"
   },
   "route-shields": {
    "type": "geojson",
-   "data": "/map/assets/route-shields.geojson"
+   "data": "/map/assets/route-shields.geojson?v=315cbd1a93"
   },
   "counties": {
    "type": "geojson",
-   "data": "/map/assets/counties.geojson"
+   "data": "/map/assets/counties.geojson?v=315cbd1a93"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map/assets/camps.geojson"
+   "data": "/map/assets/camps.geojson?v=315cbd1a93"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map/assets/camp-labels.geojson"
+   "data": "/map/assets/camp-labels.geojson?v=315cbd1a93"
   },
   "surfaces": {
    "type": "geojson",

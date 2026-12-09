@@ -10,6 +10,7 @@
 (() => {
   'use strict';
   const BASE = '/map';
+  const ASSET_Q = document.body.dataset.assetV ? '?v=' + document.body.dataset.assetV : '';
   const UNIT = 65536;
   const OVERLAP_AT = 4.2;
   const SPIDER_AT = 7.2;
@@ -1800,8 +1801,8 @@
       bldgsLoaded = true;
       try {
         const [bRes, sRes] = await Promise.all([
-          fetch(BASE + '/assets/buildings.geojson'),
-          fetch(BASE + '/assets/surfaces.geojson'),
+          fetch(BASE + '/assets/buildings.geojson' + ASSET_Q),
+          fetch(BASE + '/assets/surfaces.geojson' + ASSET_Q),
         ]);
         if (bRes.ok) map.getSource('buildings')?.setData(await bRes.json());
         if (sRes.ok) map.getSource('surfaces')?.setData(await sRes.json());
@@ -1814,7 +1815,7 @@
     if (vecLayers.streets && !streetsLoaded) {
       streetsLoaded = true;
       try {
-        const stRes = await fetch(BASE + '/assets/streets.geojson');
+        const stRes = await fetch(BASE + '/assets/streets.geojson' + ASSET_Q);
         if (stRes.ok) map.getSource('streets')?.setData(await stRes.json());
       } catch {}
     }
@@ -3015,9 +3016,9 @@
   // Boot sequence
   async function boot() {
     const [dataRes, campsRes, styleRes, snap] = await Promise.all([
-      fetch(BASE + '/assets/data.json'),
-      fetch(BASE + '/assets/camps.geojson'),
-      fetch(BASE + '/assets/style.json'),
+      fetch(BASE + '/assets/data.json' + ASSET_Q),
+      fetch(BASE + '/assets/camps.geojson' + ASSET_Q),
+      fetch(BASE + '/assets/style.json' + ASSET_Q),
       store.withLock(() => store.readSnapshot(true)),
     ]);
     data = await dataRes.json();
