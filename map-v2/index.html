@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Leonida map · Vlad’s GTA VI Field Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2304101f%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2715%27 fill=%27%23ffd23f%27%3EVI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/map-v2/vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="/map-v2/gtmap.css">
+</head>
+<body data-map-ready="false">
+<header class="bar">
+  <a class="brand" href="/">Vlad’s GTA VI Guide</a>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search 6,689 places, camps, cars…" autocomplete="off" aria-label="Search map" aria-controls="results" aria-expanded="false">
+    <div id="results" class="results" role="listbox" hidden></div>
+  </div>
+  <button id="theme" type="button" aria-pressed="false">Day</button>
+  <button id="share" type="button">Share</button>
+  <button id="ftoggle" type="button" class="ftoggle" aria-controls="filters" aria-expanded="false">Filters</button>
+</header>
+<div class="shell">
+  <aside id="filters" aria-label="Map filters"></aside>
+  <div id="map"></div>
+  <div id="loading" class="loading" role="status">Loading Leonida basemap…</div>
+  <article id="card" class="card" hidden></article>
+</div>
+<div class="hint">Drag to pan · scroll/pinch zoom · arrows, +/−, 0 reset, / search · Open GTA 6 Map (CC BY 4.0)</div>
+<script src="/map-v2/vendor/maplibre/maplibre-gl.js"></script>
+<script src="/map-v2/gtmap.js"></script>
+</body>
+</html>

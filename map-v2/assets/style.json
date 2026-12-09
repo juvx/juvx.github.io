@@ -1,0 +1,566 @@
+{
+ "version": 8,
+ "name": "Leonida v2",
+ "glyphs": "/map-v2/vendor/glyphs/{fontstack}/{range}.pbf",
+ "sprite": "/map-v2/vendor/sprites/sprite",
+ "sources": {
+  "base": {
+   "type": "raster",
+   "tiles": [
+    "gtatile://detailed-v2/{z}/{y}/{x}.webp"
+   ],
+   "tileSize": 512,
+   "minzoom": 0,
+   "maxzoom": 6,
+   "bounds": [
+    -135.0,
+    -79.171335,
+    45.0,
+    79.171335
+   ],
+   "attribution": "Open GTA 6 Map (CC BY 4.0) · Rockstar Games"
+  },
+  "baseDay": {
+   "type": "raster",
+   "tiles": [
+    "gtatile://detailed-v2-day/{z}/{y}/{x}.webp"
+   ],
+   "tileSize": 512,
+   "minzoom": 0,
+   "maxzoom": 4,
+   "bounds": [
+    -135.0,
+    -79.171335,
+    45.0,
+    79.171335
+   ]
+  },
+  "counties": {
+   "type": "geojson",
+   "data": "/map-v2/assets/counties.geojson"
+  },
+  "camps": {
+   "type": "geojson",
+   "data": "/map-v2/assets/camps.geojson"
+  },
+  "camp-labels": {
+   "type": "geojson",
+   "data": "/map-v2/assets/camp-labels.geojson"
+  },
+  "regions": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   }
+  },
+  "labels": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   }
+  },
+  "markers-clusters": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   },
+   "cluster": true,
+   "clusterRadius": 48,
+   "clusterMaxZoom": 6
+  },
+  "markers": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   },
+   "promoteId": "id"
+  },
+  "spider-lines": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   }
+  },
+  "spider-centers": {
+   "type": "geojson",
+   "data": {
+    "type": "FeatureCollection",
+    "features": []
+   }
+  }
+ },
+ "layers": [
+  {
+   "id": "sea",
+   "type": "background",
+   "paint": {
+    "background-color": "#030a1a"
+   }
+  },
+  {
+   "id": "base",
+   "type": "raster",
+   "source": "base",
+   "paint": {
+    "raster-fade-duration": 180
+   }
+  },
+  {
+   "id": "base-day",
+   "type": "raster",
+   "source": "baseDay",
+   "layout": {
+    "visibility": "none"
+   },
+   "paint": {
+    "raster-fade-duration": 180
+   }
+  },
+  {
+   "id": "county-line",
+   "type": "line",
+   "source": "counties",
+   "maxzoom": 7.2,
+   "paint": {
+    "line-color": "#78a6c2",
+    "line-width": 1.2,
+    "line-dasharray": [
+     5,
+     4
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1,
+     0.5,
+     5,
+     0.28,
+     7,
+     0.06
+    ]
+   }
+  },
+  {
+   "id": "camp-fill",
+   "type": "fill",
+   "source": "camps",
+   "minzoom": 1.5,
+   "paint": {
+    "fill-color": "#ffd23f",
+    "fill-opacity": 0.09
+   }
+  },
+  {
+   "id": "camp-line",
+   "type": "line",
+   "source": "camps",
+   "minzoom": 1.5,
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#ffd23f",
+    "line-width": 2.2,
+    "line-dasharray": [
+     3,
+     2
+    ],
+    "line-opacity": 0.94
+   }
+  },
+  {
+   "id": "region-labels",
+   "type": "symbol",
+   "source": "regions",
+   "maxzoom": 5.6,
+   "layout": {
+    "text-field": [
+     "get",
+     "n"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-transform": "uppercase",
+    "text-letter-spacing": 0.12,
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1.2,
+     10.5,
+     3.5,
+     13.5,
+     5.2,
+     15
+    ],
+    "text-padding": 6,
+    "text-allow-overlap": false
+   },
+   "paint": {
+    "text-color": "#e9f6ff",
+    "text-halo-color": "#04101f",
+    "text-halo-width": 1.8,
+    "text-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1,
+     0.94,
+     4.5,
+     0.72,
+     5.6,
+     0
+    ]
+   }
+  },
+  {
+   "id": "labels",
+   "type": "symbol",
+   "source": "labels",
+   "minzoom": 4.8,
+   "layout": {
+    "text-field": [
+     "get",
+     "n"
+    ],
+    "text-font": [
+     "Noto Sans Regular"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4.8,
+     10.5,
+     7,
+     12.5,
+     9,
+     14
+    ],
+    "text-variable-anchor": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "text-padding": 6,
+    "text-max-width": 9
+   },
+   "paint": {
+    "text-color": "#dbe7f5",
+    "text-halo-color": "#04101f",
+    "text-halo-width": 1.4
+   }
+  },
+  {
+   "id": "spider-lines",
+   "type": "line",
+   "source": "spider-lines",
+   "minzoom": 7.5,
+   "layout": {
+    "line-cap": "round"
+   },
+   "paint": {
+    "line-color": "#9cecd3",
+    "line-width": 1.5,
+    "line-opacity": 0.85
+   }
+  },
+  {
+   "id": "spider-centers",
+   "type": "circle",
+   "source": "spider-centers",
+   "minzoom": 7.5,
+   "paint": {
+    "circle-radius": 4,
+    "circle-color": "#ffffff",
+    "circle-stroke-width": 1.8,
+    "circle-stroke-color": "#07131e"
+   }
+  },
+  {
+   "id": "clusters",
+   "type": "circle",
+   "source": "markers-clusters",
+   "maxzoom": 7.0,
+   "filter": [
+    "has",
+    "point_count"
+   ],
+   "paint": {
+    "circle-color": [
+     "step",
+     [
+      "get",
+      "point_count"
+     ],
+     "#1a384a",
+     15,
+     "#234763",
+     60,
+     "#372856"
+    ],
+    "circle-stroke-color": "#ffd23f",
+    "circle-stroke-width": 1.8,
+    "circle-radius": [
+     "step",
+     [
+      "get",
+      "point_count"
+     ],
+     14,
+     15,
+     19,
+     60,
+     24
+    ]
+   }
+  },
+  {
+   "id": "cluster-num",
+   "type": "symbol",
+   "source": "markers-clusters",
+   "maxzoom": 7.0,
+   "filter": [
+    "has",
+    "point_count"
+   ],
+   "layout": {
+    "text-field": [
+     "get",
+     "point_count_abbreviated"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": 12,
+    "text-allow-overlap": true
+   },
+   "paint": {
+    "text-color": "#eef6ff"
+   }
+  },
+  {
+   "id": "dots",
+   "type": "circle",
+   "source": "markers",
+   "minzoom": 2.0,
+   "maxzoom": 7.0,
+   "paint": {
+    "circle-color": [
+     "get",
+     "color"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     2.0,
+     5,
+     3.2,
+     6.9,
+     4.5
+    ],
+    "circle-stroke-color": "#04101f",
+    "circle-stroke-width": 0.9,
+    "circle-opacity": [
+     "case",
+     [
+      "boolean",
+      [
+       "feature-state",
+       "hide"
+      ],
+      false
+     ],
+     0.0,
+     [
+      "boolean",
+      [
+       "feature-state",
+       "found"
+      ],
+      false
+     ],
+     0.32,
+     0.78
+    ]
+   }
+  },
+  {
+   "id": "pins",
+   "type": "circle",
+   "source": "markers",
+   "minzoom": 6.8,
+   "paint": {
+    "circle-color": [
+     "get",
+     "color"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     6.8,
+     5.0,
+     9,
+     7.5
+    ],
+    "circle-stroke-color": "#eef5ff",
+    "circle-stroke-width": 1.4,
+    "circle-opacity": [
+     "case",
+     [
+      "boolean",
+      [
+       "feature-state",
+       "hide"
+      ],
+      false
+     ],
+     0.0,
+     [
+      "boolean",
+      [
+       "feature-state",
+       "found"
+      ],
+      false
+     ],
+     0.36,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "pin-labels",
+   "type": "symbol",
+   "source": "markers",
+   "minzoom": 7.6,
+   "layout": {
+    "text-field": [
+     "get",
+     "n"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": 11.5,
+    "text-variable-anchor": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "text-radial-offset": 0.9,
+    "text-max-width": 10,
+    "text-optional": true
+   },
+   "paint": {
+    "text-color": "#fff4e0",
+    "text-halo-color": "#06111c",
+    "text-halo-width": 1.5,
+    "text-opacity": [
+     "case",
+     [
+      "boolean",
+      [
+       "feature-state",
+       "hide"
+      ],
+      false
+     ],
+     0.0,
+     [
+      "boolean",
+      [
+       "feature-state",
+       "found"
+      ],
+      false
+     ],
+     0.42,
+     0.95
+    ]
+   }
+  },
+  {
+   "id": "camp-labels",
+   "type": "symbol",
+   "source": "camp-labels",
+   "minzoom": 2.4,
+   "layout": {
+    "text-field": [
+     "get",
+     "n"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.4,
+     10.5,
+     5,
+     12,
+     7.5,
+     13.5
+    ],
+    "text-variable-anchor": [
+     "bottom",
+     "top",
+     "left",
+     "right"
+    ],
+    "text-radial-offset": 0.85,
+    "text-padding": 4,
+    "text-max-width": 11,
+    "text-optional": true
+   },
+   "paint": {
+    "text-color": "#ffe785",
+    "text-halo-color": "#07111a",
+    "text-halo-width": 1.6
+   }
+  }
+ ]
+}
