@@ -1,5 +1,5 @@
 
-/* Money Desk — high-contrast homepage block (no card nesting) & /money-now/ */
+/* Money Desk — high-contrast warm daylight homepage block (no card nesting) & /money-now/ */
 main:has(> #money-desk){
   padding-top:10px!important;
 }
@@ -7,11 +7,11 @@ main:has(> #money-desk){
   margin:0 0 8px;
   padding:16px 20px 15px;
   border-radius:14px;
-  background:#0e1720;
-  border:1px solid #30475c;
-  border-top:3px solid #ff5c7c;
-  box-shadow:0 12px 28px rgba(2,6,11,.48);
-  color:#eef4f8;
+  background:#fffdf9;
+  border:1px solid #d4c0a8;
+  border-top:3px solid #d6336c;
+  box-shadow:0 10px 28px rgba(58,36,24,.08);
+  color:#1e171b;
 }
 .md-head{
   display:flex;
@@ -26,16 +26,16 @@ main:has(> #money-desk){
   font-size:clamp(1.24rem,2.4vw,1.6rem);
   line-height:1.18;
   letter-spacing:-.02em;
-  color:#ffffff;
+  color:#1e171b;
 }
 .md-checked{
   display:inline-flex;
   align-items:center;
   padding:4px 11px;
   border-radius:999px;
-  background:#152534;
-  border:1px solid #3b5972;
-  color:#d9edf8;
+  background:#f1e6d8;
+  border:1px solid #947e69;
+  color:#2b2228;
   font-size:.78rem;
   font-weight:750;
   font-variant-numeric:tabular-nums;
@@ -46,13 +46,13 @@ main:has(> #money-desk){
   font-size:1.03rem;
   line-height:1.45;
   font-weight:650;
-  color:#f5f9fc;
+  color:#1e171b;
 }
 .md-rows{
   list-style:none;
   margin:0;
   padding:0;
-  border-top:1px solid #223446;
+  border-top:1px solid #e2d4c2;
 }
 .md-row{
   display:grid;
@@ -60,7 +60,7 @@ main:has(> #money-desk){
   align-items:start;
   gap:8px 14px;
   padding:10px 0;
-  border-bottom:1px solid #223446;
+  border-bottom:1px solid #e2d4c2;
 }
 .md-pill{
   display:inline-flex;
@@ -78,42 +78,42 @@ main:has(> #money-desk){
   border:1px solid transparent;
 }
 .md-state-patched{
-  background:#3d121d;
-  color:#ff9db2;
-  border-color:#e5486d;
+  background:#fde8ef;
+  color:#9e1946;
+  border-color:#d6336c;
 }
 .md-state-test{
-  background:#362409;
-  color:#ffd67a;
-  border-color:#e09a2b;
+  background:#fef1d6;
+  color:#7d4500;
+  border-color:#c9770c;
 }
 .md-state-working{
-  background:#0b3129;
-  color:#7ff6dd;
-  border-color:#26b89a;
+  background:#e4f5f2;
+  color:#0b5e55;
+  border-color:#117a6f;
 }
 .md-row-body{
   min-width:0;
   font-size:.93rem;
   line-height:1.48;
-  color:#d2dfe9;
+  color:#2b2228;
   overflow-wrap:anywhere;
 }
 .md-row-title{
-  color:#ffffff;
+  color:#1e171b;
   font-weight:750;
 }
 .md-row-detail{
-  color:#cedce7;
+  color:#2b2228;
 }
 .md-retest{
   display:inline-block;
   margin-left:6px;
   padding:1px 7px;
   border-radius:6px;
-  background:#2d1f0a;
-  border:1px solid #8c6220;
-  color:#ffd98a;
+  background:#fef1d6;
+  border:1px solid #c9770c;
+  color:#7d4500;
   font-size:.76rem;
   font-weight:700;
   vertical-align:baseline;
@@ -127,33 +127,33 @@ main:has(> #money-desk){
   display:inline-block;
   margin-left:6px;
   font-size:.82rem;
-  color:#9bb2c4;
+  color:#62535c;
 }
 .md-row-sources a,
 .md-inline-src a,
 .md-cell-links a{
-  color:#7dd3fc;
+  color:#b51e53;
   text-decoration:underline;
   text-underline-offset:2px;
 }
 .md-row-sources a:hover,
 .md-inline-src a:hover,
 .md-cell-links a:hover{
-  color:#7ff6dd;
+  color:#1e171b;
 }
 .md-warning{
   margin:12px 0;
   padding:10px 13px;
   border-radius:10px;
-  background:#23180c;
-  border:1px solid #8a6021;
-  border-left:4px solid #f2a93b;
-  color:#ffebc4;
+  background:#fef3df;
+  border:1px solid #dba858;
+  border-left:4px solid #d48010;
+  color:#3c2300;
   font-size:.88rem;
   line-height:1.48;
 }
 .md-warning strong{
-  color:#ffd680;
+  color:#7d4500;
 }
 .md-warning-page{
   margin:0 0 18px;
@@ -186,51 +186,52 @@ main:has(> #money-desk){
 }
 .md-btn:active{transform:scale(.98)}
 .md-btn-primary{
-  background:#3cd6c0;
-  color:#051a17;
-  border-color:#7ff6dd;
+  background:#d6336c;
+  color:#ffffff;
+  border-color:#ad1f50;
 }
 .md-btn-primary:hover{
-  background:#5ee6d2;
-  color:#041412;
+  background:#be2359;
+  color:#ffffff;
 }
 .md-btn-secondary{
-  background:#152230;
-  color:#eef5fa;
-  border-color:#3a556e;
+  background:#f1e6d8;
+  color:#1e171b;
+  border-color:#947e69;
 }
 .md-btn-secondary:hover{
-  background:#1c2e40;
-  border-color:#5b7f9f;
-  color:#ffffff;
+  background:#e7d7c3;
+  border-color:#78634e;
+  color:#1e171b;
 }
 .md-btn:focus-visible,
 .md-mini-link:focus-visible,
 #money-desk a:focus-visible,
 #money-now a:focus-visible{
-  outline:3px solid #7ff6dd;
+  outline:3px solid #d6336c;
   outline-offset:2px;
 }
 .md-footnote{
   margin:0;
   font-size:.82rem;
   line-height:1.4;
-  color:#a8bccb;
+  color:#62535c;
 }
 /* /money-now/ page helpers */
 .md-summary-strip{
   margin:0 0 22px;
   padding:4px 16px;
   border-radius:12px;
-  background:#0e1720;
-  border:1px solid #263a4d;
+  background:#fffdf9;
+  border:1px solid #d4c0a8;
+  box-shadow:0 6px 20px rgba(58,36,24,.05);
 }
 .md-summary-strip .md-rows{border-top:0}
 .md-summary-strip .md-row:last-child{border-bottom:0}
 .md-subhead{
   margin:8px 0 10px;
   font-size:1.25rem;
-  color:#f3f7fa;
+  color:#1e171b;
 }
 .md-table{
   width:100%;
@@ -239,7 +240,7 @@ main:has(> #money-desk){
 .md-ver-date{
   display:block;
   font-size:.78rem;
-  color:#9db3c4;
+  color:#62535c;
   margin-bottom:3px;
   font-variant-numeric:tabular-nums;
 }
@@ -255,7 +256,7 @@ main:has(> #money-desk){
 }
 .md-steps li{
   line-height:1.5;
-  color:#d2dfe9;
+  color:#2b2228;
 }
 .md-clean-list{
   list-style:none;
@@ -265,7 +266,7 @@ main:has(> #money-desk){
 }
 .md-inline-src{
   font-size:.82rem;
-  color:#98afc2;
+  color:#62535c;
 }
 .md-card-links{
   display:flex;
@@ -279,16 +280,17 @@ main:has(> #money-desk){
   min-height:44px;
   padding:7px 12px;
   border-radius:9px;
-  background:#121e2a;
-  border:1px solid #2a4054;
-  color:#7ff6dd;
+  background:#fde8ef;
+  border:1px solid #dc8ca8;
+  color:#9e1946;
   font-size:.86rem;
   font-weight:700;
   text-decoration:none;
 }
 .md-mini-link:hover{
-  background:#18293a;
-  border-color:#3cd6c0;
+  background:#d6336c;
+  border-color:#ad1f50;
+  color:#ffffff;
 }
 @media(max-width:640px){
   main:has(> #money-desk){padding-top:6px!important}

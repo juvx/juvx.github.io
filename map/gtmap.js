@@ -17,24 +17,24 @@
   const card = $('#card'), filters = $('#filters'), q = $('#q'), results = $('#results'), ftoggle = $('#ftoggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const COLORS = {
-    cars: '#66b7ff',
-    weapons: '#ff6b8b',
-    cash: '#ffd23f',
-    collectibles: '#7ee0a6',
-    stunts: '#ff92d6',
-    secrets: '#ff7a59',
-    landmarks: '#c6a3ff',
-    hotels: '#8fd8d8',
-    food: '#ffb267',
-    shops: '#5fe0d0',
-    leisure: '#a9e378',
-    transport: '#7fb5ff',
-    public: '#9fb4cc',
-    offices: '#9fb4cc',
-    industrial: '#b9a690',
-    residential: '#b9c6d8',
-    nature: '#67cf89',
-    other: '#b9c6d8',
+    cars: '#e03e6d',
+    weapons: '#d9482b',
+    cash: '#e09600',
+    collectibles: '#159e8a',
+    stunts: '#d6339c',
+    secrets: '#e8642c',
+    landmarks: '#8a4fff',
+    hotels: '#0f8fa6',
+    food: '#df761b',
+    shops: '#188f79',
+    leisure: '#4da32f',
+    transport: '#2b7cd3',
+    public: '#5c6b7a',
+    offices: '#756078',
+    industrial: '#8c6747',
+    residential: '#7d6b5d',
+    nature: '#2e8f52',
+    other: '#786670',
   };
   const PRESETS = Object.assign(Object.create(null), {
     secrets: ['guide-missions', 'easter-egg', 'random-event'],
@@ -66,7 +66,7 @@
   const subs = new Set(new URLSearchParams(location.search).getAll('sub').flatMap(v => v.split(',')).filter(Boolean));
   let spoilerGate = false;
   const revealed = new Set();
-  let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = false;
+  let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = true;
   const vecLayers = {rails: true, routes: true, coast: true};
   let activePlaceId = '', activePreset = '', lastSpiderKey = '', spiderRunCount = 0, lastDisplaced = 0, lastSpokes = 0;
 
@@ -293,7 +293,9 @@
   const cats = new Set((params.get('cat') || '').split(',').filter(Boolean));
   const v = (params.get('v') || '').split(',').map(Number);
   if (params.get('found') === 'hide') hideFound = true;
-  const initThemeDay = params.get('theme') === 'day';
+  const rawThemeParam = (params.get('theme') || '').trim().toLowerCase();
+  const explicitDayParam = rawThemeParam === 'day';
+  const initThemeDay = rawThemeParam !== 'night';
   const forceLegacy = params.get('legacy') === '1';
   const forceSpoilersHide = params.get('spoilers') === 'hide';
   const hashPlace = () => {
@@ -332,7 +334,7 @@
 
   function isDayActive() {
     if (legacyMode) return legacyDay;
-    return Boolean(map && map.getLayoutProperty('base-day', 'visibility') === 'visible');
+    return Boolean(map && map.getLayoutProperty('base-day', 'visibility') !== 'none');
   }
 
   function syncURL() {
@@ -347,7 +349,8 @@
     else if (hasPreset(activePreset)) p.set('preset', activePreset);
     else if (!isDefaultCats()) p.set('cat', [...cats].join(','));
     if (hideFound) p.set('found', 'hide');
-    if (isDayActive()) p.set('theme', 'day');
+    if (!isDayActive()) p.set('theme', 'night');
+    else if (explicitDayParam) p.set('theme', 'day');
     if (spoilerGate) p.set('spoilers', 'hide');
     if (legacyMode) p.set('legacy', '1');
     if (activePlaceId) p.set('place', activePlaceId);
@@ -360,7 +363,7 @@
     if (!cats.has(sup)) return false;
     return !subs.size || subs.has(f.c);
   }
-  function colorFor(f) { return COLORS[supBy?.get(f.c)] || '#b9c6d8'; }
+  function colorFor(f) { return COLORS[supBy?.get(f.c)] || '#786670'; }
 
   function buildBaseFeatures() {
     const out = [];
@@ -757,16 +760,46 @@
     if (legacyMode) {
       const img = $('#legacy-basemap');
       if (img) img.src = day ? '/map/tiles/detailed-v2-day/0/0/0.webp' : '/map/tiles/detailed-v2/0/0/0.webp';
+      const stg = $('#legacy-stage');
+      if (stg) stg.style.background = day ? '#025a8e' : '#030a1a';
+      document.querySelectorAll('.legacy-pin').forEach(el => {
+        el.style.borderColor = day ? '#1e171b' : '#fffdf9';
+      });
     } else if (map) {
-      map.setLayoutProperty('base-day', 'visibility', day ? 'visible' : 'none');
-      map.setPaintProperty('sea', 'background-color', day ? '#025a8e' : '#030a1a');
-      if (map.getLayer('land-fill')) map.setPaintProperty('land-fill', 'fill-color', day ? '#195443' : '#0b1d2e');
-      if (map.getLayer('coast-line')) map.setPaintProperty('coast-line', 'line-color', day ? '#0a3f5c' : '#48b8dc');
+      const setP = (id, prop, val) => { if (map.getLayer(id)) map.setPaintProperty(id, prop, val); };
+      if (map.getLayer('base-day')) map.setLayoutProperty('base-day', 'visibility', day ? 'visible' : 'none');
+      if (map.getLayer('base')) map.setLayoutProperty('base', 'visibility', day ? 'none' : 'visible');
+      setP('sea', 'background-color', day ? '#025a8e' : '#030a1a');
+      setP('land-fill', 'fill-color', day ? '#e8dfca' : '#0b1d2e');
+      setP('coast-line', 'line-color', day ? '#0b4f6c' : '#48b8dc');
+      setP('route-lines', 'line-color', day ? '#c97208' : '#f7b955');
+      setP('rail-casing', 'line-color', day ? '#4a3a31' : '#081524');
+      setP('rail-ties', 'line-color', day ? '#fff8ec' : '#e6d5c3');
+      setP('county-line', 'line-color', day ? '#5c4738' : '#c9b39c');
+      setP('camp-fill', 'fill-color', day ? '#e08a00' : '#ffd23f');
+      setP('camp-fill', 'fill-opacity', day ? 0.13 : 0.09);
+      setP('camp-line', 'line-color', day ? '#c96d00' : '#ffd23f');
+      setP('region-labels', 'text-color', day ? '#22171d' : '#faf2e8');
+      setP('region-labels', 'text-halo-color', day ? '#fffdf7' : '#140e12');
+      setP('labels', 'text-color', day ? '#2b1e25' : '#efe5d8');
+      setP('labels', 'text-halo-color', day ? '#fffdf7' : '#140e12');
+      setP('spider-lines', 'line-color', day ? '#b51e53' : '#ff85a8');
+      setP('dots', 'circle-stroke-color', day ? '#1e171b' : '#0b080a');
+      setP('pins', 'circle-stroke-color', day ? '#1e171b' : '#fffdf9');
+      setP('pin-labels', 'text-color', day ? '#1e171b' : '#fff4e0');
+      setP('pin-labels', 'text-halo-color', day ? '#fffdf8' : '#120d10');
+      setP('route-shields', 'text-color', day
+        ? ['match', ['get', 'kind'], 'interstate', '#0b4a78', 'us', '#754000', 'toll', '#9e1946', '#2b1e25']
+        : ['match', ['get', 'kind'], 'interstate', '#8cd6ff', 'us', '#ffe082', 'toll', '#ff9db8', '#f5ece2']);
+      setP('route-shields', 'text-halo-color', day ? '#fffdf8' : '#120d10');
+      setP('camp-labels', 'text-color', day ? '#522800' : '#ffe785');
+      setP('camp-labels', 'text-halo-color', day ? '#fff8de' : '#140e0a');
     }
     const btn = $('#theme');
     if (btn) {
       btn.textContent = day ? 'Night' : 'Day';
-      btn.setAttribute('aria-pressed', String(day));
+      btn.setAttribute('aria-pressed', String(!day));
+      btn.title = day ? 'Switch to Night basemap' : 'Switch to Day basemap';
     }
   }
 
@@ -1031,6 +1064,20 @@
       styleJson.sources.base.bounds = tilesMeta.bounds;
       styleJson.sources.baseDay.bounds = tilesMeta.bounds;
     }
+    if (Array.isArray(styleJson.layers)) {
+      styleJson.layers.forEach(ly => {
+        if (ly.id === 'base') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'none' : 'visible'};
+        else if (ly.id === 'base-day') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'visible' : 'none'};
+        else if (ly.id === 'sea') ly.paint = {...(ly.paint || {}), 'background-color': initThemeDay ? '#025a8e' : '#030a1a'};
+        else if (ly.id === 'land-fill') ly.paint = {...(ly.paint || {}), 'fill-color': initThemeDay ? '#e8dfca' : '#0b1d2e'};
+      });
+    }
+    const initBtn = $('#theme');
+    if (initBtn) {
+      initBtn.textContent = initThemeDay ? 'Night' : 'Day';
+      initBtn.setAttribute('aria-pressed', String(!initThemeDay));
+      initBtn.title = initThemeDay ? 'Switch to Night basemap' : 'Switch to Day basemap';
+    }
 
     try {
       map = new maplibregl.Map({
@@ -1062,7 +1109,7 @@
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'bottom-right');
 
     map.on('load', () => {
-      if (initThemeDay) setDayTheme(true);
+      setDayTheme(initThemeDay);
 
       map.getSource('regions')?.setData({
         type: 'FeatureCollection',

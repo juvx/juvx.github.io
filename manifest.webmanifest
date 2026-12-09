@@ -1,0 +1,17 @@
+{
+  "name": "Vlad’s GTA VI Field Guide",
+  "short_name": "Leonida VI",
+  "description": "Story-complete GTA VI Slow Replay field guide and interactive 6,720-pin Leonida map.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf4ec",
+  "theme_color": "#faf4ec",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
