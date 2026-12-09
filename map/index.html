@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf4ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,30 +11,105 @@
 <meta name="apple-mobile-web-app-title" content="Leonida VI">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<title>Leonida Map · All Spoilers Unlocked · Vlad’s GTA VI Field Guide</title>
-<meta name="description" content="All 6,720 unlocked GTA VI Leonida locations — fast MapLibre GPU basemap (Day &amp; Night), spiderfy clustering, 50 yellow camp outlines, instant search, and offline progress.">
+<title>Leonida Interactive Map · All 6,720 Places · Vlad’s GTA VI Field Guide</title>
+<meta name="description" content="Interactive GTA VI Leonida &amp; Vice City map — 6,720 places, crisp category icon pins, route planner, second-screen couch mode, 50 enemy camp hulls, and offline progress.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23d6336c%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2715%27 fill=%27%23fffdf9%27%3EVI%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/map/vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="/map/gtmap.css">
 </head>
-<body data-map-ready="false">
+<body data-map-ready="false" data-theme="day">
 <header class="bar">
   <a class="brand" href="/">← <span class="brand-full">Vlad’s GTA VI </span>Guide</a>
+  <nav class="top-links" aria-label="Guide sections">
+    <a href="/money-now/">Money Desk</a>
+    <a href="/secrets/">Secrets</a>
+    <a href="/camps/">Camps</a>
+    <a href="/robberies/">Robberies</a>
+    <a href="/vehicles/">Cars</a>
+    <a href="/weapons/">Weapons</a>
+    <a href="/codes/">Codes</a>
+  </nav>
   <div class="search-wrap">
-    <input id="q" type="search" placeholder="Search 6,720 places, camps, cars…" autocomplete="off" aria-label="Search map" aria-controls="results" aria-expanded="false">
+    <span class="q-ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </span>
+    <input id="q" type="search" placeholder="Search 6,720 places, layers, safe codes…" autocomplete="off" aria-label="Search map" aria-controls="results" aria-expanded="false">
+    <kbd class="q-kbd" aria-hidden="true">/</kbd>
     <div id="results" class="results" role="listbox" hidden></div>
   </div>
-  <button id="theme" type="button" aria-pressed="false" title="Switch between Day and Night basemap">Night</button>
-  <button id="share" type="button">Share</button>
-  <button id="ftoggle" type="button" class="ftoggle" aria-controls="filters" aria-expanded="false">Filters</button>
+  <button id="spgate-top" type="button" class="bar-btn" aria-pressed="false" title="Toggle Chapter 5 &amp; Post-story spoiler protection">Spoilers on</button>
+  <button id="theme" type="button" class="bar-btn" aria-pressed="false" title="Switch between Day and Night basemap">Night</button>
+  <button id="share" type="button" class="bar-btn" title="Copy shareable link to this exact map view">Share</button>
+  <button id="ftoggle" type="button" class="bar-btn ftoggle" aria-controls="filters" aria-expanded="false">Layers</button>
 </header>
-<div class="shell">
-  <aside id="filters" aria-label="Map filters"></aside>
-  <div id="map"></div>
+
+<div class="shell" id="map-shell">
+  <div id="map" role="application" aria-label="Interactive map of Leonida"></div>
+
+  <nav id="dock" class="dock" aria-label="Quick map layers"></nav>
+
+  <div id="mob-strip" class="mob-strip" aria-label="Quick mobile filters"></div>
+
+  <div id="chips" class="map-chips" aria-label="Active filters" hidden></div>
+
+  <button id="prog-pill" type="button" class="hud-pill" aria-controls="filters" aria-expanded="false" title="Open Map layers &amp; progress">
+    <span class="ring-wrap" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><circle class="ring-bg" cx="12" cy="12" r="9"/><circle id="prog-ring" class="ring-fg" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg>
+    </span>
+    <span id="prog-text" class="prog-text">Loading…</span>
+  </button>
+
+  <aside id="filters" class="panel filters-panel" aria-label="Map layers"></aside>
+
+  <aside id="route-panel" class="panel route-panel" aria-label="Route planner" hidden></aside>
+
+  <div id="route-hud" class="route-hud" role="region" aria-label="Active hunting route" hidden></div>
+
+  <div class="right-tools" role="group" aria-label="Map tools">
+    <div class="opt-wrap">
+      <button id="opt-btn" type="button" class="tool-fab" aria-haspopup="true" aria-expanded="false" aria-controls="opt-menu" title="Map options (Tap mode, Second screen, Crosshair, QR, Controls)" aria-label="Map options">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+      </button>
+      <div id="opt-menu" class="opt-menu" role="group" aria-label="Map options" hidden></div>
+    </div>
+    <button id="route-fab" type="button" class="tool-fab" aria-controls="route-panel" aria-expanded="false" title="Route planner (R)" aria-label="Route planner">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h4.5"/></svg>
+    </button>
+    <button id="recenter-btn" type="button" class="tool-fab" title="Recenter Leonida (C or 0)" aria-label="Recenter map">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+  </div>
+
+  <div id="reticle" class="reticle" aria-hidden="true" hidden>
+    <div class="ret-cross"></div>
+    <div id="ret-label" class="ret-label">Pan to snap</div>
+  </div>
+
   <div id="loading" class="loading" role="status">Loading Leonida basemap…</div>
+
   <article id="card" class="card" hidden></article>
+
+  <section id="ss-bar" class="ss-bar" aria-label="Second screen companion" hidden></section>
+
+  <div id="toast" class="map-toast" role="status" aria-live="polite" hidden></div>
 </div>
-<div class="hint" role="contentinfo"><span class="kbd-hint">Drag to pan · scroll/pinch zoom · arrows, +/−, 0 reset, / search · </span><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</div>
+
+<div class="hint" role="contentinfo"><span class="kbd-hint">L layers · R route · / search · F mark found · [ ] prev/next · C recenter · H controls · </span><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</div>
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div id="modal-box" class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Location screenshot viewer" hidden>
+  <button id="lb-close" type="button" class="lb-close" aria-label="Close image">✕</button>
+  <button id="lb-prev" type="button" class="lb-nav lb-prev" aria-label="Previous image">‹</button>
+  <figure class="lb-fig">
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <button id="lb-next" type="button" class="lb-nav lb-next" aria-label="Next image">›</button>
+</div>
+
 <div hidden aria-hidden="true"><span id="map-apollo"></span><span id="map-bandito"></span><span id="map-cafe"></span><span id="map-chucks"></span><span id="map-electric-fang"></span><span id="map-felipe"></span><span id="map-hotel"></span><span id="map-ocean-view"></span><span id="map-parrot"></span><span id="map-randy"></span><span id="map-rideout"></span><span id="map-shayna"></span><span id="map-squalo"></span><span id="map-starlet"></span><span id="map-status-auto"></span><span id="map-stock-305"></span><span id="map-thrax"></span><span id="map-tyrone"></span><span id="map-vaults"></span><span id="map-wonder-whale"></span><span id="map-yago"></span><span id="map-yard-sale"></span><span id="map-yasmani"></span></div>
 <script src="/map/vendor/maplibre/maplibre-gl.js"></script>
 <script src="/map/gtmap.js"></script>
