@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-08 13:59 CST",
+  "checkedAt": "2026-12-08 22:36 CST",
   "patch": "1.003.001",
   "patchAlias": "1.0.3.1",
-  "verdict": "The stash-bag dupe is dead. Here is the best money that still works.",
-  "summary": "Patch 1.003.001 (1.0.3.1) landed today. Verified by VICE, Insider Gaming, GTA BOOM, IGN, ComicBook and RetroBroker: the stash-bag dupe is gone. No new duplication exploit is publicly confirmed yet — the patch is hours old.",
+  "verdict": "The stash-bag dupe is dead, but the two-garage + Scooter Bros car dupe still works on 1.003.001.",
+  "summary": "Patch 1.003.001 (1.0.3.1) landed Dec 8 and killed the stash-bag crouch dupe, Andrew Node Thrax phone wall-breach, and garage first-person glitch. Post-patch hands-on tests on YouTube (Dec 8–9) and r/gtaglitches confirm the two-garage + Scooter Bros car duplication still works on 1.003.001. Sell only the outside duplicate — never your original.",
   "chapter1Warning": "Chapter 1 wipe warning: Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1. Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.",
   "footer": "Story mode, no online yet, no bans reported. Save before any exploit.",
   "reportIssueUrl": "https://github.com/juvx/GTA6-vlad/issues/new?title=Money+desk+find+(patch+1.003.001)&body=Method%3A%0APatch+tested%3A+1.003.001%0AChapter%3A%0ASource+or+proof+URL%3A",
@@ -35,13 +35,30 @@
       ]
     },
     {
-      "state": "TEST FIRST",
+      "state": "WORKING",
+      "badgeLabel": "WORKING",
       "title": "Car dupe (two garages + Scooter Bros)",
-      "detail": "Worked through 1.003.000, not retested; if it works, clone a high-value car and sell at Pay 'N' Spray, mind the daily sell limit.",
-      "verifiedAt": "2026-12-03",
-      "retestLabel": "Unverified post-1.003.001",
-      "source": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide",
-      "sourceLabel": "RetroBroker (2026-12-03, pre-patch)"
+      "detail": "Confirmed working on 1.003.001 — bring Jason + Lucia to Garage 1, drive out, wait for shutter while seated, call Garage 2 car via Scooter Bros, and sell only the outside duplicate ($30k–$50k+ per car; mind daily sell limit).",
+      "verifiedAt": "2026-12-08",
+      "source": "https://www.youtube.com/watch?v=zr47wwOGo6I",
+      "sourceLabel": "Mon Facts post-patch video",
+      "extraSources": [
+        {
+          "label": "1:38 English walkthrough",
+          "date": "2026-12-08",
+          "url": "https://youtu.be/d9tKwJls_eo"
+        },
+        {
+          "label": "LUK3R PS5 1.003.001 test",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=NS_A5a2XTwU"
+        },
+        {
+          "label": "r/gtaglitches thread",
+          "date": "2026-12-08",
+          "url": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
+        }
+      ]
     },
     {
       "state": "WORKING",
@@ -163,22 +180,49 @@
     },
     {
       "id": "car-dupe-two-garages",
-      "state": "TEST FIRST",
+      "state": "WORKING",
       "title": "Car duplication via two garages + Scooter Bros",
-      "chapter": "Chapter 2+",
-      "payout": "High-value car resale (daily sell limit)",
-      "detail": "Worked through 1.003.000 and is not listed in 1.003.001 notes; not publicly retested post-patch. Requires two garages, two registered vehicles, and the target car in Garage 1. Sell-limits and one-of-a-kind cars (Royal Ruby Emerus) follow the same method.",
-      "verifiedAt": "2026-12-03",
-      "retestLabel": "Unverified on 1.003.001 — test on manual save",
+      "chapter": "Chapter 2+ (after Moses)",
+      "payout": "$30k–$50k+ per car (daily sell limit)",
+      "detail": "Confirmed still working on patch 1.003.001 via Dec 8–9 YouTube hands-on tests (Mon Facts, LUK3R PS5) and r/gtaglitches. Requires two owned garages, two registered cars, and Jason + Lucia together at Garage 1. Make a manual save first and sell only the unregistered outside copy — never the registered original back inside Garage 1.",
+      "verifiedAt": "2026-12-09",
       "steps": [
-        "Make a manual save before attempting — silent patches can remove exploits without patch notes.",
-        "Unlock Chapter 2+ with access to two garages, two registered vehicles, and Scooter Bros.",
-        "Park the high-value target car (such as a standout or Royal Ruby Emerus) in Garage 1 and test the two-garage + Scooter Bros swap flow.",
-        "If the clone persists on 1.003.001, sell copies at Pay 'N' Spray and respect the daily sell limit."
+        "Make a manual backup save first — players have accidentally sold their only original car when mixing up the copy.",
+        "Own two garages (Chapter 2+, after Moses; cheapest second garage is ~$5,000 on the real estate app). Store your expensive registered target car in Garage 1 and any second registered car (bait) in Garage 2, with no personal cars left on the street.",
+        "Bring Jason and Lucia physically together at Garage 1 (hold Right on the D-pad to summon your partner). Solo will fail.",
+        "Get into the target car with both characters, drive just outside Garage 1, and wait until the shutter closes completely. Stay seated in the driver's seat.",
+        "Open your phone → Scooter Bros → Garage and request the second registered car from Garage 2.",
+        "After the delivery transition glitches you onto the roof/outside, walk back to Garage 1: your registered original is back inside, and the car parked outside is the unregistered duplicate.",
+        "Drive the outside duplicate to Pay 'N' Spray to sell (rotate to another Pay 'N' Spray if a shop hits cooldown, respect the daily sell limit, and sell one copy per cycle so it does not despawn)."
       ],
       "sources": [
         {
-          "label": "RetroBroker car dupe (2026-12-03, pre-patch)",
+          "label": "Mon Facts post-patch 1.003.001 video",
+          "date": "2026-12-08",
+          "url": "https://www.youtube.com/watch?v=zr47wwOGo6I"
+        },
+        {
+          "label": "1:38 English walkthrough ($50K sale)",
+          "date": "2026-12-08",
+          "url": "https://youtu.be/d9tKwJls_eo"
+        },
+        {
+          "label": "SixStash step-by-step guide",
+          "date": "2026-12-07",
+          "url": "https://www.youtube.com/watch?v=f2PhpHGVQpY"
+        },
+        {
+          "label": "LUK3R PS5 1.003.001 test (PT)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=NS_A5a2XTwU"
+        },
+        {
+          "label": "r/gtaglitches car dupe thread",
+          "date": "2026-12-08",
+          "url": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
+        },
+        {
+          "label": "RetroBroker written guide",
           "date": "2026-12-03",
           "url": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide"
         }
@@ -339,6 +383,31 @@
       "label": "RetroBroker patch status",
       "date": "2026-12-08",
       "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+    },
+    {
+      "label": "Mon Facts post-patch 1.003.001 car dupe video",
+      "date": "2026-12-08",
+      "url": "https://www.youtube.com/watch?v=zr47wwOGo6I"
+    },
+    {
+      "label": "YouTube 1:38 car dupe & $50K sell walkthrough",
+      "date": "2026-12-08",
+      "url": "https://youtu.be/d9tKwJls_eo"
+    },
+    {
+      "label": "SixStash two-garage + Scooter Bros guide",
+      "date": "2026-12-07",
+      "url": "https://www.youtube.com/watch?v=f2PhpHGVQpY"
+    },
+    {
+      "label": "LUK3R PS5 1.003.001 car dupe test (PT)",
+      "date": "2026-12-09",
+      "url": "https://www.youtube.com/watch?v=NS_A5a2XTwU"
+    },
+    {
+      "label": "r/gtaglitches Unlimited Car Duplication Glitch thread",
+      "date": "2026-12-08",
+      "url": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
     },
     {
       "label": "RetroBroker car dupe",
