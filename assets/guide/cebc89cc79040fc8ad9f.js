@@ -22,8 +22,16 @@
       }
     });
   });
+  const tabs = document.querySelector('.fieldtabs'), cur = tabs?.querySelector('[aria-current="page"]');
+  if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, cur.offsetLeft - (tabs.clientWidth - cur.offsetWidth) / 2);
   const size = document.querySelector('.atlas-size');
   if (!size) return;
+  const bar = size.closest('.fieldbar');
+  if (bar && window.ResizeObserver) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--fieldbar-height', bar.offsetHeight + 'px');
+    }).observe(bar);
+  }
   const key = 'vlad-gta6-gpt-ui-v1';
   function read() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } }
   function render(large) {
