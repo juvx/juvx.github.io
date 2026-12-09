@@ -23,6 +23,12 @@ button[aria-pressed="true"]{background:var(--acc);color:#14202c;border-color:var
 #filters label:hover{background:#102338}
 #filters input{accent-color:var(--acc);width:16px;height:16px;flex:0 0 auto}
 #filters .cnt{color:var(--mut);margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+#filters .fgroup{border-bottom:1px solid #13283d;padding:2px 0}
+#filters .fgroup:last-child{border-bottom:0}
+#filters details.subs{margin:0 0 4px 22px;padding-left:8px;border-left:1px solid #1d354d}
+#filters details.subs summary{font-size:12px;color:var(--mut);cursor:pointer;padding:3px 4px;border-radius:6px;user-select:none}
+#filters details.subs summary:hover{color:var(--ink);background:#102338}
+#filters label.sub{font-size:13.5px;min-height:32px;padding:3px 6px;color:#cddae8}
 #filters .tools,#filters .presets,#filters .layers-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
 #filters .tools button,#filters .presets button,#filters .layers-row button{flex:1 1 auto;padding:6px 8px;font-size:12.5px;min-height:36px}
 #filters .presets button{background:#0c1e31;border-color:#233c55;color:#cfe2f7}
@@ -66,7 +72,8 @@ body[data-map-ready="true"] .loading{display:none}
   .shell{grid-template-columns:1fr}
   #filters{position:absolute;inset:auto 0 0 0;max-height:52vh;border:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;z-index:9;display:none}
   #filters.open{display:block}
-  #filters label{min-height:44px}
+  #filters label,#filters label.sub{min-height:44px}
+  #filters details.subs summary{padding:8px 6px}
   #map{left:0}
   #map .maplibregl-ctrl-bottom-right{top:8px;right:8px;bottom:auto}
   .loading{left:50%}

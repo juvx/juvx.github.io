@@ -17,16 +17,24 @@
   const card = $('#card'), filters = $('#filters'), q = $('#q'), results = $('#results'), ftoggle = $('#ftoggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const COLORS = {
-    'Guide routes': '#ff6b8b',
-    Robberies: '#ff7a59',
-    'Loot & money': '#ffd23f',
-    Collectibles: '#7ee0a6',
-    'Vehicles & transport': '#66b7ff',
-    Weapons: '#ff92d6',
-    Places: '#c6a3ff',
-    'Food & nightlife': '#ffb267',
-    'Clothes & services': '#8fd8d8',
-    Activities: '#b9c6d8',
+    cars: '#66b7ff',
+    weapons: '#ff6b8b',
+    cash: '#ffd23f',
+    collectibles: '#7ee0a6',
+    stunts: '#ff92d6',
+    secrets: '#ff7a59',
+    landmarks: '#c6a3ff',
+    hotels: '#8fd8d8',
+    food: '#ffb267',
+    shops: '#5fe0d0',
+    leisure: '#a9e378',
+    transport: '#7fb5ff',
+    public: '#9fb4cc',
+    offices: '#9fb4cc',
+    industrial: '#b9a690',
+    residential: '#b9c6d8',
+    nature: '#67cf89',
+    other: '#b9c6d8',
   };
   const PRESETS = Object.assign(Object.create(null), {
     secrets: ['guide-missions', 'easter-egg', 'random-event'],
@@ -54,7 +62,8 @@
     try { return new URL(href, location.origin).origin === location.origin; } catch { return false; }
   };
 
-  let data, catBy, tilesMeta = null, found = new Set(), hideFound = false, ready = false;
+  let data, catBy, supBy, tilesMeta = null, found = new Set(), hideFound = false, ready = false;
+  const subs = new Set(new URLSearchParams(location.search).getAll('sub').flatMap(v => v.split(',')).filter(Boolean));
   let spoilerGate = false;
   const revealed = new Set();
   let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = false;
@@ -301,20 +310,22 @@
 
   function isDefaultCats() {
     if (!data) return true;
-    const def = data.categories.filter(c => c.on).map(c => c.id);
+    const def = data.filters.filter(f => f.on).map(f => f.id);
     return cats.size === def.length && def.every(id => cats.has(id));
   }
 
   function applyPreset(name) {
     if (!data) return false;
     if (name === 'all') {
-      data.categories.forEach(c => cats.add(c.id));
+      data.filters.forEach(f => cats.add(f.id));
+      subs.clear();
       activePreset = 'all';
       return true;
     }
     if (!hasPreset(name)) return false;
     cats.clear();
-    PRESETS[name].forEach(id => { if (catBy.has(id)) cats.add(id); });
+    subs.clear();
+    PRESETS[name].forEach(id => { if (catBy.has(id)) cats.add(supBy?.get(id) || id); });
     activePreset = name;
     return true;
   }
@@ -331,7 +342,8 @@
       const c = map.getCenter();
       p.set('v', [c.lng.toFixed(4), c.lat.toFixed(4), map.getZoom().toFixed(2)].join(','));
     }
-    if (cats.size === data.categories.length) p.set('all', '1');
+    if (subs.size) p.set('sub', [...subs].join(','));
+    if (cats.size === data.filters.length && !subs.size) p.set('all', '1');
     else if (hasPreset(activePreset)) p.set('preset', activePreset);
     else if (!isDefaultCats()) p.set('cat', [...cats].join(','));
     if (hideFound) p.set('found', 'hide');
@@ -343,8 +355,12 @@
     history.replaceState(null, '', BASE + (qs ? '/?' + qs : '/'));
   }
 
-  function isVisible(f) { return cats.has(f.c); }
-  function colorFor(f) { return COLORS[catBy.get(f.c)?.group] || '#b9c6d8'; }
+  function isVisible(f) {
+    const sup = supBy?.get(f.c);
+    if (!cats.has(sup)) return false;
+    return !subs.size || subs.has(f.c);
+  }
+  function colorFor(f) { return COLORS[supBy?.get(f.c)] || '#b9c6d8'; }
 
   function buildBaseFeatures() {
     const out = [];
@@ -564,8 +580,12 @@
     if (!id || !ready) return false;
     const hitPin = markerFeatures.find(m => m.id === id);
     if (hitPin) {
-      if (!cats.has(hitPin.c)) { cats.add(hitPin.c); activePreset = ''; drawFilters(); }
-      if (hideFound && found.has(hitPin.id)) { hideFound = false; drawFilters(); }
+      let changed = false;
+      const sup = supBy?.get(hitPin.c);
+      if (sup && !cats.has(sup)) { cats.add(sup); activePreset = ''; changed = true; }
+      if (subs.size && !subs.has(hitPin.c)) { subs.add(hitPin.c); activePreset = ''; changed = true; }
+      if (hideFound && found.has(hitPin.id)) { hideFound = false; changed = true; }
+      if (changed) drawFilters();
       layoutMarkers(true);
       if (map && !legacyMode) {
         const target = {
@@ -597,25 +617,14 @@
     let vis = 0;
     for (let i = 0; i < markerFeatures.length; i++) {
       const m = markerFeatures[i];
-      if (!m.unpinned && cats.has(m.c) && !(hideFound && found.has(m.id))) vis++;
+      if (!m.unpinned && isVisible(m) && !(hideFound && found.has(m.id))) vis++;
     }
     const pinnedTotal = markerFeatures.filter(m => !m.unpinned).length;
     el.textContent = `${vis.toLocaleString()} of ${pinnedTotal.toLocaleString()} pins · ${found.size} found`;
   }
 
   function drawFilters() {
-    const groups = new Map();
-    for (const c of data.categories) {
-      if (!groups.has(c.group)) groups.set(c.group, []);
-      groups.get(c.group).push(c);
-    }
-    const presetDefs = [
-      ['secrets', 'Secrets'],
-      ['camps', 'Camps'],
-      ['robberies', 'Robberies'],
-      ['vehicles', 'Cars'],
-      ['weapons', 'Weapons'],
-    ];
+    const presetDefs = [['secrets','Secrets'],['camps','Camps'],['robberies','Robberies'],['vehicles','Cars'],['weapons','Weapons']];
     filters.innerHTML = `<div class="tools">
       <button id="defon" type="button">Default</button>
       <button id="allon" type="button">All</button>
@@ -624,81 +633,71 @@
       <button id="spgate" type="button" aria-pressed="${spoilerGate}">${spoilerGate ? 'Spoilers hidden' : 'Hide spoilers'}</button>
     </div>
     <div class="presets" aria-label="Quick category presets">${presetDefs.map(([k, lbl]) =>
-      `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`
-    ).join('')}</div>
+      `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`).join('')}</div>
     <div class="layers-row" aria-label="Vector map overlays">
       <button type="button" data-vlayer="rails" aria-pressed="${vecLayers.rails}">Rails</button>
       <button type="button" data-vlayer="routes" aria-pressed="${vecLayers.routes}">Routes</button>
       <button type="button" data-vlayer="coast" aria-pressed="${vecLayers.coast}">Coast</button>
     </div>
     <div class="stat"></div>`;
-
-    const sortedGroups = [...groups].sort((a, b) => {
-      if (a[0] === 'Guide routes') return -1;
-      if (b[0] === 'Guide routes') return 1;
-      return a[0].localeCompare(b[0]);
-    });
-    for (const [group, list] of sortedGroups) {
-      const h = document.createElement('h2');
-      h.textContent = group;
-      filters.append(h);
-      for (const c of list.sort((a, b) => a.id.localeCompare(b.id))) {
-        const l = document.createElement('label');
-        l.innerHTML = `<input type="checkbox" ${cats.has(c.id) ? 'checked' : ''}><span>${esc(c.name)}</span><span class="cnt">${c.count}</span>`;
-        l.querySelector('input').onchange = e => {
+    for (const f of data.filters) {
+      const box = document.createElement('div'); box.className = 'fgroup';
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="checkbox" ${cats.has(f.id) ? 'checked' : ''}><span>${esc(f.label)}</span><span class="cnt">${f.count}</span>`;
+      const parentCb = l.querySelector('input');
+      parentCb.onchange = e => {
+        activePreset = '';
+        if (e.target.checked) {
+          cats.add(f.id);
+        } else {
+          cats.delete(f.id);
+          for (const sb of f.subs) subs.delete(sb.id);
+          box.querySelectorAll('input[data-sub]').forEach(cb => { cb.checked = false; });
+        }
+        layoutMarkers(true); updateStat(); syncURL();
+      };
+      box.append(l);
+      if (f.subs.length > 1) {
+        const d = document.createElement('details'); d.className = 'subs';
+        if (f.subs.some(sb => subs.has(sb.id))) d.open = true;
+        d.innerHTML = `<summary>${f.subs.length} types</summary>` + f.subs.map(sb =>
+          `<label class="sub"><input type="checkbox" data-sub="${esc(sb.id)}" ${subs.has(sb.id) ? 'checked' : ''}><span>${esc(sb.label)}</span><span class="cnt">${sb.count}</span></label>`).join('');
+        for (const i of d.querySelectorAll('input[data-sub]')) i.onchange = e => {
+          const id = e.target.dataset.sub;
           activePreset = '';
-          e.target.checked ? cats.add(c.id) : cats.delete(c.id);
-          layoutMarkers(true);
-          updateStat();
-          syncURL();
-          filters.querySelectorAll('.presets button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          if (e.target.checked) {
+            subs.add(id);
+            if (!cats.has(f.id)) { cats.add(f.id); parentCb.checked = true; }
+          } else {
+            subs.delete(id);
+          }
+          layoutMarkers(true); updateStat(); syncURL();
         };
-        filters.append(l);
+        box.append(d);
       }
+      filters.append(box);
     }
     filters.querySelector('#defon').onclick = () => {
-      activePreset = '';
-      cats.clear();
-      data.categories.forEach(c => { if (c.on) cats.add(c.id); });
+      activePreset = ''; cats.clear(); subs.clear();
+      data.filters.forEach(f => { if (f.on) cats.add(f.id); });
       drawFilters(); layoutMarkers(true); syncURL();
     };
     filters.querySelector('#allon').onclick = () => {
-      activePreset = 'all';
-      data.categories.forEach(c => cats.add(c.id));
+      activePreset = 'all'; subs.clear(); data.filters.forEach(f => cats.add(f.id));
       drawFilters(); layoutMarkers(true); syncURL();
     };
-    filters.querySelector('#alloff').onclick = () => {
-      activePreset = '';
-      cats.clear();
-      drawFilters(); layoutMarkers(true); syncURL();
-    };
-    filters.querySelector('#hide').onclick = () => {
-      hideFound = !hideFound;
-      drawFilters(); layoutMarkers(true); syncURL();
-    };
+    filters.querySelector('#alloff').onclick = () => { activePreset = ''; cats.clear(); subs.clear(); drawFilters(); layoutMarkers(true); syncURL(); };
+    filters.querySelector('#hide').onclick = () => { hideFound = !hideFound; drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#spgate').onclick = async () => {
-      spoilerGate = !spoilerGate;
-      await store.saveSpoilerGate(spoilerGate);
+      spoilerGate = !spoilerGate; await store.saveSpoilerGate(spoilerGate);
       drawFilters(); layoutMarkers(true); syncURL();
-      if (activePlaceId && !card.hidden) {
-        const cur = markerFeatures.find(m => m.id === activePlaceId);
-        if (cur) openCard(cur);
-      }
+      if (activePlaceId && !card.hidden) { const cur = markerFeatures.find(m => m.id === activePlaceId); if (cur) openCard(cur); }
     };
     filters.querySelectorAll('.presets button[data-preset]').forEach(btn => {
-      btn.onclick = () => {
-        applyPreset(btn.dataset.preset);
-        drawFilters(); layoutMarkers(true); syncURL();
-      };
+      btn.onclick = () => { applyPreset(btn.dataset.preset); drawFilters(); layoutMarkers(true); syncURL(); };
     });
     filters.querySelectorAll('.layers-row button[data-vlayer]').forEach(btn => {
-      btn.onclick = () => {
-        const k = btn.dataset.vlayer;
-        if (!(k in vecLayers)) return;
-        vecLayers[k] = !vecLayers[k];
-        btn.setAttribute('aria-pressed', String(vecLayers[k]));
-        applyVectorLayers();
-      };
+      btn.onclick = () => { const k = btn.dataset.vlayer; if (!(k in vecLayers)) return; vecLayers[k] = !vecLayers[k]; btn.setAttribute('aria-pressed', String(vecLayers[k])); applyVectorLayers(); };
     });
     updateStat();
   }
@@ -732,6 +731,7 @@
     q.value = displayName(hit);
     focusById(hit.id, true);
   }
+
   function search(term) {
     const t = term.trim().toLowerCase();
     if (t.length < 2 || !data) { closeResults(); return; }
@@ -872,6 +872,7 @@
     tilesMeta = await (await fetch(data.tilesMetaUrl || '/map/tiles/detailed-v2/tiles-meta.json')).json();
 
     catBy = new Map(data.categories.map(c => [c.id, c]));
+    supBy = new Map(data.categories.map(c => [c.id, c.sup]));
     found = snap.found;
     spoilerGate = forceSpoilersHide || snap.spoilerGate;
     markerFeatures = data.markers.map(m => ({...m, color: colorFor(m)}));
@@ -882,9 +883,14 @@
       applyPreset(presetParam);
     } else if (featureParam && catBy.has(featureParam)) {
       cats.clear();
-      cats.add(featureParam);
+      subs.clear();
+      const sup = supBy.get(featureParam);
+      if (sup) cats.add(sup);
+      subs.add(featureParam);
+    } else if (!explicitCats && subs.size) {
+      subs.forEach(id => { const s = supBy.get(id); if (s) cats.add(s); });
     } else if (!explicitCats) {
-      data.categories.forEach(c => { if (c.on) cats.add(c.id); });
+      data.filters.forEach(f => { if (f.on) cats.add(f.id); });
     }
 
     // Wire shared UI controls (work identically in WebGL and legacy DOM fallback)
