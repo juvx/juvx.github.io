@@ -15,9 +15,9 @@
 <meta name="description" content="Interactive GTA VI Leonida &amp; Vice City map — 6,720 places, crisp category icon pins, route planner, second-screen couch mode, 50 enemy camp hulls, and offline progress.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23d6336c%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2715%27 fill=%27%23fffdf9%27%3EVI%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/map/vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="/map/gtmap.css?v=66f344911e">
+<link rel="stylesheet" href="/map/gtmap.css?v=8d28c7324d">
 </head>
-<body data-asset-v="315cbd1a93" data-map-ready="false" data-theme="day">
+<body data-asset-v="55dc88f297" data-map-ready="false" data-theme="day">
 <header class="bar">
   <a class="brand" href="/">← <span class="brand-full">Vlad’s GTA VI </span>Guide</a>
   <nav class="top-links" aria-label="Guide sections">
@@ -52,7 +52,7 @@
 
   <div id="chips" class="map-chips" aria-label="Active filters" hidden></div>
 
-  <button id="prog-pill" type="button" class="hud-pill" aria-controls="filters" aria-expanded="false" title="Open Map layers &amp; progress">
+  <button id="prog-pill" type="button" class="hud-pill" aria-haspopup="dialog" title="View Leonida completion, regions &amp; saved spots">
     <span class="ring-wrap" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="18" height="18"><circle class="ring-bg" cx="12" cy="12" r="9"/><circle id="prog-ring" class="ring-fg" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg>
     </span>
@@ -66,8 +66,17 @@
   <div id="route-hud" class="route-hud" role="region" aria-label="Active hunting route" hidden></div>
 
   <div class="right-tools" role="group" aria-label="Map tools">
+    <button id="heat-btn" type="button" class="tool-fab" aria-pressed="false" title="Density heatmap (V)" aria-label="Toggle density heatmap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.8 2.2c.9 3.2-1.6 4.9-.9 7.7 1.3-1 2-2.5 2-4 3.3 2 5 5.1 5 8a6.9 6.9 0 1 1-13.8 0c0-4.8 3.1-8.4 7.7-11.7Z"/></svg>
+    </button>
+    <button id="qr-fab" type="button" class="tool-fab desk-only-fab" title="Open on iPhone / iPad (Second-Screen QR)" aria-label="Second-screen phone QR">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="18" r="1"/></svg>
+    </button>
+    <button id="tap-fab" type="button" class="tool-fab desk-only-fab" aria-pressed="false" title="Tap a pin to mark found" aria-label="Toggle tap to mark found">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 11.4l-8.2 8.2a2 2 0 0 1-2.8 0l-6.2-6.2V4.5h8.9l8.3 6.9Z"/><circle cx="8.2" cy="8.8" r="1.3" fill="currentColor"/></svg>
+    </button>
     <div class="opt-wrap">
-      <button id="opt-btn" type="button" class="tool-fab" aria-haspopup="true" aria-expanded="false" aria-controls="opt-menu" title="Map options (Tap mode, Second screen, Crosshair, QR, Controls)" aria-label="Map options">
+      <button id="opt-btn" type="button" class="tool-fab" aria-haspopup="true" aria-expanded="false" aria-controls="opt-menu" title="More tools (Crosshair/Pad, Couch mode, Custom pin, Shortcuts)" aria-label="Map options">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
       </button>
       <div id="opt-menu" class="opt-menu" role="group" aria-label="Map options" hidden></div>
@@ -75,7 +84,7 @@
     <button id="route-fab" type="button" class="tool-fab" aria-controls="route-panel" aria-expanded="false" title="Route planner (R)" aria-label="Route planner">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h4.5"/></svg>
     </button>
-    <button id="recenter-btn" type="button" class="tool-fab" title="Recenter Leonida (C or 0)" aria-label="Recenter map">
+    <button id="recenter-btn" type="button" class="tool-fab" title="Fit all Leonida (C or 0)" aria-label="Recenter map">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
     </button>
   </div>
@@ -94,7 +103,7 @@
   <div id="toast" class="map-toast" role="status" aria-live="polite" hidden></div>
 </div>
 
-<div class="hint" role="contentinfo"><span class="kbd-hint">L layers · R route · / search · F mark found · [ ] prev/next · C recenter · H controls · </span><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</div>
+<div class="hint" role="contentinfo"><span class="kbd-hint">L layers · R route · / search · V heatmap · F mark found · [ ] prev/next · C recenter · H controls · </span><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</div>
 
 <div id="modal-backdrop" class="modal-backdrop" hidden>
   <div id="modal-box" class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
@@ -112,6 +121,6 @@
 
 <div hidden aria-hidden="true"><span id="map-apollo"></span><span id="map-bandito"></span><span id="map-cafe"></span><span id="map-chucks"></span><span id="map-electric-fang"></span><span id="map-felipe"></span><span id="map-hotel"></span><span id="map-ocean-view"></span><span id="map-parrot"></span><span id="map-randy"></span><span id="map-rideout"></span><span id="map-shayna"></span><span id="map-squalo"></span><span id="map-starlet"></span><span id="map-status-auto"></span><span id="map-stock-305"></span><span id="map-thrax"></span><span id="map-tyrone"></span><span id="map-vaults"></span><span id="map-wonder-whale"></span><span id="map-yago"></span><span id="map-yard-sale"></span><span id="map-yasmani"></span></div>
 <script src="/map/vendor/maplibre/maplibre-gl.js"></script>
-<script src="/map/gtmap.js?v=29067da7e7"></script>
+<script src="/map/gtmap.js?v=60651f9397"></script>
 </body>
 </html>

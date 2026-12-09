@@ -466,14 +466,14 @@
   let routePlan = {ids: [], idx: 0, title: ''};
   let hideFound = false, groupPins = false, spoilerGate = false, ready = false;
   let famMode = 'all'; // 'all' | 'find' | 'places'
-  let confirmedOnly = false, mediaOnly = false, savedOnly = false;
+  let confirmedOnly = false, mediaOnly = false, savedOnly = false, interiorsOnly = false, heatOn = false;
   let tapMark = false, secondScreen = false, ssNight = false, consoleMode = false, dropPinMode = false;
   let railFilterText = '';
   const revealed = new Set();
   const subs = new Set(new URLSearchParams(location.search).getAll('sub').flatMap(v => v.split(',')).filter(Boolean));
   let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = true;
-  const vecLayers = {camps: true, rails: true, routes: true, coast: true, buildings: false, streets: false};
-  let bldgsLoaded = false, streetsLoaded = false;
+  const vecLayers = {camps: true, rails: true, routes: true, coast: true, buildings: true, streets: true};
+  let streetsLoaded = false;
   let activePlaceId = '', activePreset = '', lastLayoutKey = '', spiderRunCount = 0, lastDisplaced = 0, lastSpokes = 0;
   let hoveredCountyId = null, snappedPinId = '', wakeLockSent = null, toastTimer = 0;
   let lbItems = [], lbIdx = 0;
@@ -774,8 +774,11 @@
   if (params.get('group') === '1') groupPins = true;
   if (params.get('confirmed') === '1') confirmedOnly = true;
   if (params.get('saved') === '1') savedOnly = true;
+  if (params.get('interiors') === '1') interiorsOnly = true;
+  if (params.get('heat') === '1') heatOn = true;
   if (params.get('fam') === 'find' || params.get('fam') === 'places') famMode = params.get('fam');
   if (params.get('mode') === 'second-screen') secondScreen = true;
+  const stopsParam = (params.get('stops') || '').split(',').map(s => s.trim()).filter(Boolean);
   const openLayersParam = params.get('layers') === '1';
   const rawThemeParam = (params.get('theme') || '').trim().toLowerCase();
   const explicitDayParam = rawThemeParam === 'day';
@@ -810,6 +813,7 @@
     confirmedOnly = false;
     mediaOnly = false;
     savedOnly = false;
+    interiorsOnly = false;
     data.filters.forEach(f => { if (f.on) cats.add(f.id); });
   }
 
@@ -842,9 +846,11 @@
     else if (!isDefaultCats()) p.set('cat', [...cats].join(','));
     if (famMode !== 'all') p.set('fam', famMode);
     if (confirmedOnly) p.set('confirmed', '1');
+    if (interiorsOnly) p.set('interiors', '1');
     if (savedOnly) p.set('saved', '1');
     if (hideFound) p.set('found', 'hide');
     if (groupPins) p.set('group', '1');
+    if (heatOn) p.set('heat', '1');
     return p;
   }
 
@@ -884,6 +890,7 @@
     if (famMode === 'find' && !isTrackable(f)) return false;
     if (famMode === 'places' && isTrackable(f)) return false;
     if (confirmedOnly && f.ev !== 'confirmed') return false;
+    if (interiorsOnly && !f.int) return false;
     if (mediaOnly && !f.ph && !f.vid && !(Array.isArray(f.imgs) && f.imgs.length)) return false;
     return true;
   }
@@ -903,9 +910,10 @@
     if (!map || legacyMode || !data) return;
     const ib = data.islandBounds || [-115.2, -55.4, -36.0, 56.2];
     const mob = window.innerWidth <= 760;
+    const leftOpen = !mob && (filters.classList.contains('open') || !routePanel.hidden);
     const pad = mob
-      ? {top: 56, bottom: 54, left: 16, right: 20}
-      : {top: 26, bottom: 38, left: 206, right: 42};
+      ? {top: 50, bottom: 46, left: 10, right: 12}
+      : {top: 22, bottom: 34, left: leftOpen ? 368 : 198, right: 34};
     map.fitBounds([[ib[0], ib[1]], [ib[2], ib[3]]], {
       padding: pad,
       maxZoom: 4.5,
@@ -991,6 +999,46 @@
     src.setData({type: 'FeatureCollection', features: feats});
   }
 
+  function renderSavedRing() {
+    if (!map || legacyMode) return;
+    const src = map.getSource('saved-pins');
+    if (!src) return;
+    const feats = [];
+    favorites.forEach(id => {
+      const m = markerFeatures.find(x => x.id === id && !x.unpinned);
+      if (m) feats.push({type: 'Feature', properties: {}, geometry: {type: 'Point', coordinates: toLL(m.x, m.y)}});
+    });
+    src.setData({type: 'FeatureCollection', features: feats});
+  }
+
+  function renderHeatLayer(baseFeats) {
+    if (!map || legacyMode) return;
+    if (map.getLayer('markers-heat')) {
+      map.setLayoutProperty('markers-heat', 'visibility', heatOn ? 'visible' : 'none');
+    }
+    const hb = $('#heat-btn');
+    if (hb) hb.setAttribute('aria-pressed', String(heatOn));
+    const src = map.getSource('heat-points');
+    if (!src) return;
+    if (!heatOn) {
+      src.setData({type: 'FeatureCollection', features: []});
+      return;
+    }
+    const pts = (baseFeats || buildBaseFeatures()).map(ft => ({
+      type: 'Feature',
+      properties: {},
+      geometry: ft.geometry,
+    }));
+    src.setData({type: 'FeatureCollection', features: pts});
+  }
+
+  function toggleHeatmap(forceVal) {
+    heatOn = typeof forceVal === 'boolean' ? forceVal : !heatOn;
+    renderHeatLayer();
+    renderChips();
+    syncURL();
+  }
+
   function renderRouteLine() {
     if (!map || legacyMode) return;
     const src = map.getSource('route-plan');
@@ -1043,12 +1091,14 @@
     if (!force && bucketKey === lastLayoutKey) {
       applyFeatureStates();
       renderSelectedRing();
+      renderSavedRing();
       return;
     }
     lastLayoutKey = bucketKey;
     spiderRunCount++;
 
     const base = buildBaseFeatures();
+    renderHeatLayer(base);
     // Preload all needed canvas pin badge sprites synchronously so MapLibre paints in one frame
     for (let i = 0; i < base.length; i++) {
       ensurePinImage(map, base[i].properties.img);
@@ -1107,6 +1157,7 @@
     map.getSource('spider-centers')?.setData({type: 'FeatureCollection', features: spiderCenters});
     renderRouteLine();
     renderCustomPinsLayer();
+    renderSavedRing();
     renderSelectedRing();
     applyFeatureStates();
     updateSecondScreenBar();
@@ -1276,15 +1327,21 @@
     }
   }
 
+  function syncLeftDrawerState() {
+    document.body.classList.toggle('left-drawer-open', filters.classList.contains('open') || !routePanel.hidden);
+  }
+
   function renderChips() {
     if (!chipsEl || !data) return;
     const chips = [];
     if (dropPinMode) chips.push({k: 'drop', lbl: 'Tap map to drop custom pin'});
     if (tapMark) chips.push({k: 'tap', lbl: 'Tap mode: mark found'});
+    if (heatOn) chips.push({k: 'heat', lbl: '🔥 Density heatmap'});
     if (savedOnly) chips.push({k: 'saved', lbl: `Saved spots (${favorites.size})`});
     if (famMode === 'find') chips.push({k: 'fam', lbl: 'To find only'});
     else if (famMode === 'places') chips.push({k: 'fam', lbl: 'Places only'});
     if (confirmedOnly) chips.push({k: 'conf', lbl: 'Confirmed only'});
+    if (interiorsOnly) chips.push({k: 'int', lbl: 'Enterable interiors'});
     if (mediaOnly) chips.push({k: 'media', lbl: 'With photo/video'});
     if (subs.size) {
       const names = [...subs].slice(0, 2).map(id => catBy.get(id)?.name || id);
@@ -1314,10 +1371,12 @@
       b.onclick = () => {
         const k = b.dataset.chip;
         if (k === 'drop') dropPinMode = false;
-        else if (k === 'tap') { tapMark = false; renderOptMenu(); }
+        else if (k === 'tap') { tapMark = false; $('#tap-fab')?.setAttribute('aria-pressed', 'false'); renderOptMenu(); }
+        else if (k === 'heat') { toggleHeatmap(false); return; }
         else if (k === 'saved') savedOnly = false;
         else if (k === 'fam') famMode = 'all';
         else if (k === 'conf') confirmedOnly = false;
+        else if (k === 'int') interiorsOnly = false;
         else if (k === 'media') mediaOnly = false;
         else if (k === 'subs') subs.clear();
         else if (k === 'preset' || k === 'cats') resetDefaultCats();
@@ -1331,7 +1390,7 @@
     if (open) routePanel.hidden = true;
     filters.classList.toggle('open', open);
     if (ftoggle) ftoggle.setAttribute('aria-expanded', String(open));
-    if (progPill) progPill.setAttribute('aria-expanded', String(open));
+    syncLeftDrawerState();
     syncDockActive();
     renderChips();
   }
@@ -1343,6 +1402,17 @@
     renderSelectedRing();
     updateSecondScreenBar();
     syncURL();
+  }
+
+  function formatDistCompass(fromPin, toPin) {
+    const dx = toPin.x - fromPin.x, dy = toPin.y - fromPin.y;
+    // 65,536 grid ~ 16.5 km Leonida span (~0.252 m per grid unit)
+    const meters = Math.max(10, Math.round(Math.hypot(dx, dy) * 0.252 / 10) * 10);
+    const dirs = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+    const ang = ((Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 360;
+    const dir = dirs[Math.round(ang / 45) % 8];
+    const distStr = meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${meters}m`;
+    return `${distStr} ${dir}`;
   }
 
   function closestNeighbor(f) {
@@ -1480,6 +1550,7 @@
         : f.ev === 'confirmed'
           ? '<span class="ev-badge ev-confirmed">Confirmed</span>'
           : '<span class="ev-badge ev-likely">Community</span>';
+    const intChip = f.int ? '<span class="ev-badge ev-interior">🚪 Interior</span>' : '';
 
     const metaLine = f.unpinned
       ? `GUIDE OVERVIEW · ${esc(f.a || 'Leonida')} · NO SINGLE PIN COORDINATE`
@@ -1497,14 +1568,28 @@
       : '';
 
     const near = f.unpinned ? null : closestNeighbor(f);
+    const nearDist = near ? formatDistCompass(f, near) : '';
     const nearHtml = near
       ? `<button type="button" class="near-strip" id="jump-near">
-          <div><small>${found.has(near.id) ? 'Closest of this kind' : 'Closest unfound of this kind'}</small><b>${esc(near.n)}${near.a ? ` · ${esc(near.a)}` : ''}</b></div>
+          <div><small>${found.has(near.id) ? 'Closest of this kind' : 'Closest unfound of this kind'} · ${nearDist}</small><b>${esc(near.n)}${near.a ? ` · ${esc(near.a)}` : ''}</b></div>
           <span aria-hidden="true">›</span>
         </button>`
       : '';
 
     const parentCamp = f.camp ? campsList.find(c => c.id === f.camp) : null;
+    const codeVal = f.cd || parentCamp?.cd || '';
+    const codeNote = f.cdn || parentCamp?.cdn || '';
+    const codeHtml = codeVal
+      ? `<div class="code-banner">
+          <div class="code-banner-main">
+            <small>🔐 Fixed Safe / Keypad Code</small>
+            <b>${esc(codeVal)}</b>
+            ${codeNote ? `<span class="code-banner-note">${esc(codeNote)}</span>` : ''}
+          </div>
+          <button type="button" class="code-copy-btn" data-copy-code="${esc(codeVal)}">Copy</button>
+        </div>`
+      : '';
+
     const campJumpHtml = parentCamp
       ? `<button type="button" class="near-strip" id="jump-camp">
           <div><small>Part of enemy camp outline</small><b>${esc(parentCamp.n)} (${parentCamp.members} pins)</b></div>
@@ -1527,18 +1612,20 @@
         <div class="card-type-row">
           ${pinSvgHtml(f.ic, f.hue, isF)}
           <span class="meta">${metaLine}</span>
-          ${evChip}
+          ${evChip}${intChip}
         </div>
         <h2>${esc(f.n)}</h2>
+        ${codeHtml}
         <p>${esc(f.d || (cat?.name || f.c || '').replace(/-/g, ' '))}</p>
         ${f.tip ? `<div class="card-tip"><strong>Field Guide Tactic</strong>${esc(f.tip)}</div>` : ''}
         ${f.pr ? `<div class="card-fact"><b>Placement:</b> ${esc(f.pr)}</div>` : ''}
         ${f.rw ? `<div class="card-fact"><b>Based on:</b> ${esc(f.rw)}</div>` : ''}
-        ${f.unpinned ? '' : `<div class="card-primary">
+        ${f.unpinned ? (f.pg ? `<div class="card-primary"><a class="guide-cta" style="flex:1" href="${esc(f.pg)}">📖 Open in Field Guide</a></div>` : '') : `<div class="card-primary">
           <button type="button" id="mark" aria-pressed="${isF}">
             <span>${isF ? '✓ Found (unmark)' : 'Mark found'}</span>
             <span class="kbd-tag">F</span>
           </button>
+          ${f.pg ? `<a class="guide-cta" href="${esc(f.pg)}" title="Open matching Field Guide chapter/section">📖 Guide</a>` : ''}
         </div>`}
         ${stepperHtml}
         ${nearHtml}
@@ -1633,6 +1720,15 @@
     if (nearB && near) nearB.onclick = () => focusById(near.id, true);
     const campB = card.querySelector('#jump-camp');
     if (campB && parentCamp) campB.onclick = () => focusById(parentCamp.id, true);
+    card.querySelectorAll('button[data-copy-code]').forEach(btn => {
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copyCode);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { if (card.contains(btn)) btn.textContent = 'Copy'; }, 1200);
+        } catch {}
+      };
+    });
 
     const noteEl = card.querySelector('#pin-note');
     if (noteEl) {
@@ -1661,6 +1757,16 @@
           `<button type="button" data-camp-pin="${esc(mp.id)}">${found.has(mp.id) ? '✓ ' : ''}${esc(mp.n)}</button>`
         ).join('')}</div>`
       : '';
+    const codeHtml = props.cd
+      ? `<div class="code-banner">
+          <div class="code-banner-main">
+            <small>🔐 Fixed Camp Safe / Door Code</small>
+            <b>${esc(props.cd)}</b>
+            ${props.cdn ? `<span class="code-banner-note">${esc(props.cdn)}</span>` : ''}
+          </div>
+          <button type="button" class="code-copy-btn" data-copy-code="${esc(props.cd)}">Copy</button>
+        </div>`
+      : '';
 
     card.hidden = false;
     card.classList.remove('has-hero');
@@ -1674,16 +1780,28 @@
           <span class="meta">ENEMY CAMP · ${esc(memberPins.length || props.members || 0)} MEMBER PINS</span>
         </div>
         <h2>${esc(props.n)}</h2>
+        ${codeHtml}
         <p>Gang operation proximity hull derived from nearby Open GTA 6 Map markers — not a traced territory border.</p>
         ${membersHtml}
+        <div class="card-primary">
+          <a class="guide-cta" style="flex:1" href="/camps/">📖 Open Enemy Camps &amp; Codes Guide</a>
+        </div>
         <div class="links">
-          <a href="/camps/">All 40 enemy camps &amp; safe codes →</a>
           ${srcHref ? `<a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>` : ''}
         </div>
       </div>`;
     card.querySelector('.close').onclick = closeCard;
     card.querySelectorAll('button[data-camp-pin]').forEach(btn => {
       btn.onclick = () => focusById(btn.dataset.campPin, true);
+    });
+    card.querySelectorAll('button[data-copy-code]').forEach(btn => {
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copyCode);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { if (card.contains(btn)) btn.textContent = 'Copy'; }, 1200);
+        } catch {}
+      };
     });
     syncURL();
   }
@@ -1734,6 +1852,7 @@
         const target = {center: toLL(hitCustom.x, hitCustom.y), zoom: Math.max(map.getZoom(), 7.4)};
         if (animate && !reducedMotion.matches) map.flyTo({...target, duration: 400});
         else map.jumpTo(target);
+        applyVectorLayers();
       }
       openCustomPinCard(hitCustom);
       return true;
@@ -1747,6 +1866,7 @@
       if (subs.size && !subs.has(hitPin.c)) { subs.add(hitPin.c); activePreset = ''; changed = true; }
       if (famMode !== 'all' && !isVisible(hitPin)) { famMode = 'all'; changed = true; }
       if (confirmedOnly && hitPin.ev !== 'confirmed') { confirmedOnly = false; changed = true; }
+      if (interiorsOnly && !hitPin.int) { interiorsOnly = false; changed = true; }
       if (savedOnly && !favorites.has(hitPin.id)) { savedOnly = false; changed = true; }
       if (hideFound && found.has(hitPin.id)) { hideFound = false; changed = true; }
       if (changed) drawFilters();
@@ -1758,6 +1878,7 @@
         };
         if (animate && !reducedMotion.matches) map.flyTo({...target, duration: 400});
         else map.jumpTo(target);
+        applyVectorLayers();
       }
       if (secondScreen) {
         activePlaceId = hitPin.id;
@@ -1776,6 +1897,7 @@
         const target = {center: [hitCamp.cx, hitCamp.cy], zoom: 5.8};
         if (animate && !reducedMotion.matches) map.flyTo({...target, duration: 400});
         else map.jumpTo(target);
+        applyVectorLayers();
       }
       openCampCard(hitCamp);
       return true;
@@ -1783,8 +1905,8 @@
     return false;
   }
 
-  // Lazy-load heavy optional detail vector GeoJSONs (buildings + local streets) only when toggled on
-  async function applyVectorLayers() {
+  // Sync vector detail layers (surfaces & buildings are precached core sources; streets lazy-loads on zoom >= 3.6)
+  async function applyVectorLayers(forceStreets = false) {
     if (!map || legacyMode) return;
     const setVis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     setVis('camp-fill', vecLayers.camps);
@@ -1792,33 +1914,27 @@
     setVis('camp-labels', vecLayers.camps);
     setVis('rail-casing', vecLayers.rails);
     setVis('rail-ties', vecLayers.rails);
+    setVis('route-casing', vecLayers.routes);
     setVis('route-lines', vecLayers.routes);
     setVis('route-shields', vecLayers.routes);
     setVis('coast-line', vecLayers.coast);
     setVis('county-line', vecLayers.coast);
-
-    if (vecLayers.buildings && !bldgsLoaded) {
-      bldgsLoaded = true;
-      try {
-        const [bRes, sRes] = await Promise.all([
-          fetch(BASE + '/assets/buildings.geojson' + ASSET_Q),
-          fetch(BASE + '/assets/surfaces.geojson' + ASSET_Q),
-        ]);
-        if (bRes.ok) map.getSource('buildings')?.setData(await bRes.json());
-        if (sRes.ok) map.getSource('surfaces')?.setData(await sRes.json());
-      } catch {}
-    }
+    setVis('surfaces-shallow', vecLayers.buildings);
     setVis('surfaces-fill', vecLayers.buildings);
     setVis('buildings-fill', vecLayers.buildings);
     setVis('buildings-line', vecLayers.buildings);
 
-    if (vecLayers.streets && !streetsLoaded) {
+    if (vecLayers.streets && !streetsLoaded && (forceStreets || map.getZoom() >= 3.6) && navigator.onLine !== false) {
       streetsLoaded = true;
       try {
         const stRes = await fetch(BASE + '/assets/streets.geojson' + ASSET_Q);
         if (stRes.ok) map.getSource('streets')?.setData(await stRes.json());
-      } catch {}
+        else streetsLoaded = false;
+      } catch {
+        streetsLoaded = false;
+      }
     }
+    setVis('streets-casing', vecLayers.streets);
     setVis('streets-main', vecLayers.streets);
     setVis('streets-minor', vecLayers.streets);
   }
@@ -1827,6 +1943,7 @@
   function drawFilters() {
     if (!data) return;
     const presetDefs = [['secrets', 'Secrets'], ['camps', 'Camps'], ['robberies', 'Robberies'], ['vehicles', 'Cars'], ['weapons', 'Weapons']];
+    const intTotal = markerFeatures.reduce((acc, m) => acc + (m.int ? 1 : 0), 0);
     const svHtml = savedViews.length
       ? `<div class="saved-views">${savedViews.map(sv =>
           `<button type="button" class="sv-chip" data-sv-load="${esc(sv.id)}">★ ${esc(sv.n)}</button>`
@@ -1840,7 +1957,7 @@
         <button type="button" class="icon-btn" id="save-view-btn" title="Save current filter view">★</button>
         <button type="button" class="icon-btn" id="backup-btn" title="Export or import progress backup">⇅</button>
         <button type="button" class="icon-btn" id="help-open-btn" title="Keyboard &amp; controller shortcuts (H)">?</button>
-        <button type="button" class="icon-btn" id="rail-close" aria-label="Close map layers">✕</button>
+        <button type="button" class="icon-btn" id="rail-close" title="Collapse to dock (L)" aria-label="Close map layers">✕</button>
       </div>
       ${svHtml}
       <div class="rail-search-wrap">
@@ -1867,9 +1984,10 @@
       </div>
       <div class="presets" aria-label="Quick category presets">${presetDefs.map(([k, lbl]) =>
         `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`).join('')}</div>
-      <details class="more-box" ${(confirmedOnly || mediaOnly || vecLayers.buildings || vecLayers.streets) ? 'open' : ''}>
+      <details class="more-box" ${(confirmedOnly || interiorsOnly || mediaOnly) ? 'open' : ''}>
         <summary>More filters &amp; vector layers</summary>
         <div class="tools" style="margin-top:6px">
+          <button type="button" id="flt-int" aria-pressed="${interiorsOnly}">🚪 Interiors (${intTotal.toLocaleString()})</button>
           <button type="button" id="flt-conf" aria-pressed="${confirmedOnly}">Confirmed only</button>
           <button type="button" id="flt-media" aria-pressed="${mediaOnly}">Has photo/video</button>
         </div>
@@ -1882,7 +2000,7 @@
           <button type="button" data-vlayer="streets" aria-pressed="${vecLayers.streets}">Streets</button>
         </div>
       </details>
-      <div class="sec-hdr"><span>Categories</span></div>
+      <div class="sec-hdr"><span>Categories</span><button type="button" class="only-btn" id="clear-cats-link">Clear</button></div>
       <div class="stat"></div>
       <div id="fgroups-host"></div>
       <div class="mine-box">
@@ -1922,7 +2040,8 @@
       const box = document.createElement('div');
       box.className = 'fgroup';
       const supFound = foundBySup.get(f.id) || 0;
-      const cntTxt = supFound > 0 ? `${supFound} / ${f.count}` : String(f.count);
+      const isTrackGroup = f.subs.some(sb => sb.fam !== 'place');
+      const cntTxt = (supFound > 0 || isTrackGroup) ? `${supFound.toLocaleString()} / ${f.count.toLocaleString()}` : f.count.toLocaleString();
       const leadSub = f.subs[0] || {ic: SUPER_ICONS[f.id] || 'building', hue: 'pink'};
 
       const rowWrap = document.createElement('div');
@@ -2007,6 +2126,8 @@
     filters.querySelector('#defon').onclick = () => { resetDefaultCats(); drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#allon').onclick = () => { applyPreset('all'); drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#alloff').onclick = () => { activePreset = ''; cats.clear(); subs.clear(); drawFilters(); layoutMarkers(true); syncURL(); };
+    const clrCats = filters.querySelector('#clear-cats-link');
+    if (clrCats) clrCats.onclick = () => { activePreset = ''; cats.clear(); subs.clear(); drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#hide').onclick = () => { hideFound = !hideFound; drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#group-pins').onclick = () => {
       groupPins = !groupPins;
@@ -2014,6 +2135,8 @@
       drawFilters(); layoutMarkers(true); syncURL();
     };
     filters.querySelector('#spgate').onclick = () => toggleSpoilerGate();
+    const fltInt = filters.querySelector('#flt-int');
+    if (fltInt) fltInt.onclick = () => { interiorsOnly = !interiorsOnly; drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#flt-conf').onclick = () => { confirmedOnly = !confirmedOnly; drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#flt-media').onclick = () => { mediaOnly = !mediaOnly; drawFilters(); layoutMarkers(true); syncURL(); };
     filters.querySelector('#flt-saved').onclick = () => { savedOnly = !savedOnly; drawFilters(); layoutMarkers(true); syncURL(); };
@@ -2042,7 +2165,7 @@
         if (!(k in vecLayers)) return;
         vecLayers[k] = !vecLayers[k];
         btn.setAttribute('aria-pressed', String(vecLayers[k]));
-        applyVectorLayers();
+        applyVectorLayers(k === 'streets' && vecLayers[k]);
       };
     });
     syncSpoilerButtons();
@@ -2080,6 +2203,7 @@
     routePanel.hidden = !open;
     $('#route-fab')?.setAttribute('aria-expanded', String(open));
     if (open) drawRoutePanel();
+    syncLeftDrawerState();
     syncDockActive();
     renderChips();
   }
@@ -2142,12 +2266,18 @@
       .slice(0, 28);
 
     const stopsHtml = routePlan.ids.length
-      ? `<div class="sec-hdr" style="margin-top:12px"><span>Active route (${routePlan.ids.length} stops)</span><button type="button" class="only-btn" id="rp-clear">Clear</button></div>
+      ? `<div class="sec-hdr" style="margin-top:12px">
+           <span>Active route (${routePlan.ids.length} stops)</span>
+           <span style="display:flex;gap:4px">
+             <button type="button" class="only-btn" id="rp-share" title="Copy shareable route URL">Share</button>
+             <button type="button" class="only-btn" id="rp-clear">Clear</button>
+           </span>
+         </div>
          <ol class="rp-stops">${routePlan.ids.map((id, idx) => {
            const m = markerFeatures.find(x => x.id === id);
            if (!m) return '';
            const done = found.has(id);
-           return `<li class="${done ? 'is-done' : ''}"><span class="rp-num">${done ? '✓' : idx + 1}</span><button type="button" class="rp-go" data-rp-idx="${idx}">${esc(displayName(m))}</button></li>`;
+           return `<li class="${done ? 'is-done' : ''}"><span class="rp-num">${done ? '✓' : idx + 1}</span><button type="button" class="rp-go" data-rp-idx="${idx}">${esc(displayName(m))}</button><button type="button" class="only-btn" data-rp-del="${idx}" aria-label="Remove stop ${idx + 1}">✕</button></li>`;
          }).join('')}</ol>`
       : '';
 
@@ -2177,12 +2307,14 @@
           <select id="rp-start">
             <option value="center" ${rpCfg.start === 'center' ? 'selected' : ''}>Map center</option>
             <option value="selected" ${rpCfg.start === 'selected' ? 'selected' : ''}>Selected spot</option>
+            <option value="north" ${rpCfg.start === 'north' ? 'selected' : ''}>North → South</option>
+            <option value="south" ${rpCfg.start === 'south' ? 'selected' : ''}>South → North</option>
           </select>
         </label>
         <label class="rp-field">
           <span>Max stops</span>
           <select id="rp-limit">
-            ${[15, 30, 50, 100].map(n => `<option value="${n}" ${rpCfg.limit === n ? 'selected' : ''}>${n} stops</option>`).join('')}
+            ${[15, 30, 50, 100, 200].map(n => `<option value="${n}" ${rpCfg.limit === n ? 'selected' : ''}>${n} stops</option>`).join('')}
           </select>
         </label>
       </div>
@@ -2211,6 +2343,10 @@
       const selPin = activePlaceId ? markerFeatures.find(m => m.id === activePlaceId && !m.unpinned) : null;
       if (rpCfg.start === 'selected' && selPin) {
         startXY = [selPin.x, selPin.y];
+      } else if (rpCfg.start === 'north') {
+        startXY = [UNIT * 0.42, UNIT * 0.14];
+      } else if (rpCfg.start === 'south') {
+        startXY = [UNIT * 0.42, UNIT * 0.84];
       } else if (map && !legacyMode) {
         const c = map.getCenter();
         startXY = fromLL(c.lng, c.lat);
@@ -2251,7 +2387,7 @@
           {
             padding: window.innerWidth <= 760
               ? {top: 70, bottom: 260, left: 32, right: 32}
-              : {top: 64, bottom: 92, left: routePanel.hidden ? 220 : 560, right: 440},
+              : {top: 64, bottom: 92, left: routePanel.hidden ? 210 : 380, right: 440},
             maxZoom: 7.4,
             duration: reducedMotion.matches ? 0 : 380,
           }
@@ -2261,6 +2397,19 @@
       }
     };
 
+    const shr = routePanel.querySelector('#rp-share');
+    if (shr) {
+      shr.onclick = async () => {
+        const u = new URL(location.origin + BASE + '/');
+        currentFilterQuery().forEach((val, key) => u.searchParams.set(key, val));
+        u.searchParams.set('stops', routePlan.ids.join(','));
+        try {
+          await navigator.clipboard.writeText(u.href);
+          shr.textContent = 'Copied!';
+          setTimeout(() => { if (routePanel.contains(shr)) shr.textContent = 'Share'; }, 1200);
+        } catch {}
+      };
+    }
     const clr = routePanel.querySelector('#rp-clear');
     if (clr) {
       clr.onclick = () => {
@@ -2271,6 +2420,17 @@
         layoutMarkers(true);
       };
     }
+    routePanel.querySelectorAll('button[data-rp-del]').forEach(btn => {
+      btn.onclick = () => {
+        const rmIdx = Number(btn.dataset.rpDel);
+        routePlan.ids.splice(rmIdx, 1);
+        routePlan.idx = Math.min(routePlan.idx, Math.max(0, routePlan.ids.length - 1));
+        store.writeLS({gtRoute: routePlan});
+        drawRoutePanel();
+        renderRouteHud();
+        layoutMarkers(true);
+      };
+    });
     routePanel.querySelectorAll('button[data-rp-idx]').forEach(btn => {
       btn.onclick = () => {
         routePlan.idx = Number(btn.dataset.rpIdx) || 0;
@@ -2364,6 +2524,7 @@
 
   function pickHit(hit) {
     closeResults();
+    q.blur();
     if (!hit) return;
     if (hit.kind === 'layer') {
       q.value = '';
@@ -2377,6 +2538,17 @@
       layoutMarkers(true);
       recenterMap(true);
       syncURL();
+      return;
+    }
+    if (hit.kind === 'code') {
+      const sc = hit.sc;
+      if (sc.mid && focusById(sc.mid, true)) { q.value = sc.n; return; }
+      if (sc.cid && focusById(sc.cid, true)) { q.value = sc.n; return; }
+      location.href = sc.p || '/codes/';
+      return;
+    }
+    if (hit.kind === 'guide') {
+      location.href = hit.gp.p || '/';
       return;
     }
     if (hit.kind === 'camp') {
@@ -2398,12 +2570,27 @@
       .slice(0, 3)
       .map(c => ({kind: 'layer', cat: c}));
 
+    const codeHits = (data.safeCodes || [])
+      .filter(sc => !(spoilerGate && sc.sp) && (
+        sc.n.toLowerCase().includes(t) ||
+        sc.cd.toLowerCase().includes(t) ||
+        (sc.nt && sc.nt.toLowerCase().includes(t)) ||
+        (t === 'safe' || t === 'code' || t === 'codes')
+      ))
+      .slice(0, 3)
+      .map(sc => ({kind: 'code', sc}));
+
     const campHits = campsList
-      .filter(c => c.n.toLowerCase().includes(t))
+      .filter(c => c.n.toLowerCase().includes(t) || (c.cd && c.cd.toLowerCase().includes(t)))
       .slice(0, 2)
       .map(c => ({kind: 'camp', camp: c}));
 
-    const maxPins = 12 - layerHits.length - campHits.length;
+    const guideHits = (data.guidePages || [])
+      .filter(gp => !(spoilerGate && gp.sp) && (gp.t.toLowerCase().includes(t) || (gp.s && gp.s.toLowerCase().includes(t))))
+      .slice(0, 2)
+      .map(gp => ({kind: 'guide', gp}));
+
+    const maxPins = Math.max(5, 14 - layerHits.length - codeHits.length - campHits.length - guideHits.length);
     const pinHits = [];
     for (let i = 0; i < markerFeatures.length && pinHits.length < maxPins; i++) {
       const m = markerFeatures[i];
@@ -2411,6 +2598,7 @@
         if ((m.a && m.a.toLowerCase().includes(t)) || m.c.toLowerCase().includes(t)) pinHits.push({kind: 'pin', pin: m});
       } else if (
         m.n.toLowerCase().includes(t) ||
+        (m.cd && m.cd.toLowerCase().includes(t)) ||
         (m.a && m.a.toLowerCase().includes(t)) ||
         (m.d && m.d.toLowerCase().includes(t)) ||
         (m.tip && m.tip.toLowerCase().includes(t))
@@ -2419,17 +2607,17 @@
       }
     }
 
-    paletteHits = [...layerHits, ...campHits, ...pinHits];
+    paletteHits = [...layerHits, ...codeHits, ...campHits, ...pinHits, ...guideHits];
     paletteIdx = -1;
     results.hidden = false;
     q.setAttribute('aria-expanded', 'true');
 
     if (!paletteHits.length) {
-      results.innerHTML = '<button type="button" disabled>No matching spots or layers</button>';
+      results.innerHTML = '<button type="button" disabled>No matching spots, safe codes, or guide pages</button>';
       return;
     }
 
-    let htmlOut = '';
+    let htmlOut = '<div class="res-head-hint"><span>↑↓ navigate · ↵ open</span><span>esc close</span></div>';
     let idx = 0;
     if (layerHits.length) {
       htmlOut += '<div class="res-sec">Layers on the map</div>';
@@ -2442,13 +2630,27 @@
         </button>`;
       });
     }
+    if (codeHits.length) {
+      htmlOut += '<div class="res-sec">Safe &amp; keypad codes</div>';
+      codeHits.forEach(h => {
+        const sc = h.sc;
+        const myIdx = idx++;
+        htmlOut += `<div class="res-row-wrap">
+          <button type="button" role="option" aria-selected="false" data-i="${myIdx}" style="flex:1">
+            <span class="res-thumb">${pinSvgHtml('lock', 'amber', false)}</span>
+            <span class="res-body"><span class="res-title">${highlightMatch(sc.n, t)} · <b>${highlightMatch(sc.cd, t)}</b></span><small>${esc(sc.nt || 'Fixed safe / door combination')}</small></span>
+          </button>
+          <button type="button" class="res-copy-btn" data-res-copy="${esc(sc.cd)}">Copy ${esc(sc.cd)}</button>
+        </div>`;
+      });
+    }
     if (campHits.length) {
       htmlOut += '<div class="res-sec">Enemy camps</div>';
       campHits.forEach(h => {
         const c = h.camp;
         htmlOut += `<button type="button" role="option" aria-selected="false" data-i="${idx++}">
           <span class="res-thumb">${pinSvgHtml('skull', 'amber', false)}</span>
-          <span class="res-body"><span class="res-title">${highlightMatch(c.n, t)}</span><small>Enemy camp proximity hull · ${c.members} pins</small></span>
+          <span class="res-body"><span class="res-title">${highlightMatch(c.n, t)}</span><small>Enemy camp proximity hull · ${c.members} pins${c.cd ? ` · Code ${esc(c.cd)}` : ''}</small></span>
         </button>`;
       });
     }
@@ -2461,16 +2663,45 @@
         const thumbHtml = localThumb
           ? `<img class="res-thumb" src="${esc(localThumb)}" alt="" loading="lazy">`
           : `<span class="res-thumb">${pinSvgHtml(m.ic, m.hue, isF)}</span>`;
+        const tagHtml = isF
+          ? '<span class="res-tag is-found">✓ Found</span>'
+          : m.cd
+            ? `<span class="res-tag">🔐 ${esc(m.cd)}</span>`
+            : m.int
+              ? '<span class="res-tag">🚪</span>'
+              : '';
         htmlOut += `<button type="button" role="option" aria-selected="false" data-i="${idx++}">
           ${thumbHtml}
           <span class="res-body"><span class="res-title">${highlightMatch(displayName(m), t)}</span><small>${esc((catBy.get(m.c)?.name || m.c) + (m.a ? ' · ' + m.a : ''))}</small></span>
-          ${isF ? '<span class="res-tag is-found">✓ Found</span>' : ''}
+          ${tagHtml}
+        </button>`;
+      });
+    }
+    if (guideHits.length) {
+      htmlOut += '<div class="res-sec">Field Guide pages</div>';
+      guideHits.forEach(h => {
+        const gp = h.gp;
+        htmlOut += `<button type="button" role="option" aria-selected="false" data-i="${idx++}">
+          <span class="res-thumb">${pinSvgHtml('book', 'berry', false)}</span>
+          <span class="res-body"><span class="res-title">${highlightMatch(gp.t, t)}</span><small>${esc((gp.p || '/') + (gp.s ? ' · ' + gp.s.slice(0, 72) : ''))}</small></span>
+          <span class="res-tag">Guide ↗</span>
         </button>`;
       });
     }
     results.innerHTML = htmlOut;
     for (const b of results.querySelectorAll('button[data-i]')) {
       b.onclick = () => pickHit(paletteHits[Number(b.dataset.i)]);
+    }
+    for (const cpBtn of results.querySelectorAll('button[data-res-copy]')) {
+      cpBtn.onclick = async e => {
+        e.stopPropagation();
+        const val = cpBtn.dataset.resCopy;
+        try {
+          await navigator.clipboard.writeText(val);
+          cpBtn.textContent = 'Copied!';
+          setTimeout(() => { if (results.contains(cpBtn)) cpBtn.textContent = 'Copy ' + val; }, 1200);
+        } catch {}
+      };
     }
   }
 
@@ -2496,6 +2727,7 @@
 
     optMenu.querySelector('#opt-tap').onclick = () => {
       tapMark = !tapMark;
+      $('#tap-fab')?.setAttribute('aria-pressed', String(tapMark));
       renderOptMenu();
       renderChips();
       if (tapMark) showToast('Tap mode ON — tapping any pin marks it found');
@@ -2668,9 +2900,10 @@
         <button type="button" class="icon-btn" id="m-close" aria-label="Close">✕</button>
       </div>
       <div class="kbd-grid">
-        <div class="kbd-item"><span>Search spots &amp; layers</span><kbd>/</kbd></div>
+        <div class="kbd-item"><span>Search spots &amp; codes</span><kbd>/</kbd></div>
         <div class="kbd-item"><span>Toggle Map layers</span><kbd>L</kbd></div>
         <div class="kbd-item"><span>Open Route planner</span><kbd>R</kbd></div>
+        <div class="kbd-item"><span>Density heatmap</span><kbd>V</kbd></div>
         <div class="kbd-item"><span>Mark selected found</span><kbd>F</kbd></div>
         <div class="kbd-item"><span>Prev / Next in set</span><kbd>[  ]</kbd></div>
         <div class="kbd-item"><span>Next route stop</span><kbd>N</kbd></div>
@@ -2864,6 +3097,115 @@
     modalBox.querySelector('#bk-replace').onclick = () => runImport(true);
   }
 
+  function openProgressModal() {
+    if (!data) return;
+    let totalTrack = 0, totalFound = 0, maskedTrack = 0;
+    const catTotals = new Map();
+    const regTotals = new Map();
+    for (let i = 0; i < markerFeatures.length; i++) {
+      const m = markerFeatures[i];
+      if (m.unpinned || !isTrackable(m)) continue;
+      if (isMasked(m)) { maskedTrack++; continue; }
+      totalTrack++;
+      const isF = found.has(m.id);
+      if (isF) totalFound++;
+      const sup = supBy.get(m.c) || 'other';
+      const ct = catTotals.get(sup) || {tot: 0, fnd: 0};
+      ct.tot++; if (isF) ct.fnd++;
+      catTotals.set(sup, ct);
+      const regName = (data.regions || []).find(r => (m.a || '').toLowerCase().includes(r.n.toLowerCase()))?.n;
+      if (regName) {
+        const rt = regTotals.get(regName) || {tot: 0, fnd: 0};
+        rt.tot++; if (isF) rt.fnd++;
+        regTotals.set(regName, rt);
+      }
+    }
+    const pct = totalTrack ? ((totalFound / totalTrack) * 100).toFixed(1) : '0.0';
+    const trackGroups = data.filters.filter(f => catTotals.has(f.id));
+    const savedList = [...favorites].map(id => markerFeatures.find(m => m.id === id)).filter(Boolean);
+
+    modalBackdrop.hidden = false;
+    modalBox.innerHTML = `
+      <div class="modal-head">
+        <h2 id="modal-title">Leonida Completion Tracker</h2>
+        <button type="button" class="icon-btn" id="m-close" aria-label="Close">✕</button>
+      </div>
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:5px">
+          <span>${totalFound.toLocaleString()} / ${totalTrack.toLocaleString()} trackable spots found${maskedTrack ? ` <small style="font-weight:600;color:var(--mut)">(+${maskedTrack} spoilers hidden)</small>` : ''}</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="prog-bar-outer"><div class="prog-bar-inner" style="width:${Math.min(100, Number(pct))}%"></div></div>
+        <div style="display:flex;gap:6px;margin-top:9px">
+          <button type="button" class="only-btn" id="pm-open-layers" style="flex:1;min-height:34px">☰ Map layers (L)</button>
+          <button type="button" class="only-btn" id="pm-open-backup" style="flex:1;min-height:34px">⇅ Backup / Sync JSON</button>
+        </div>
+      </div>
+      <div class="sec-hdr"><span>By category</span></div>
+      ${trackGroups.map(f => {
+        const ct = catTotals.get(f.id) || {tot: 0, fnd: 0};
+        const cpct = ct.tot ? Math.round((ct.fnd / ct.tot) * 100) : 0;
+        const leadSub = f.subs[0] || {ic: SUPER_ICONS[f.id] || 'sparkle', hue: 'pink'};
+        return `<div class="prog-cat-row">
+          ${pinSvgHtml(SUPER_ICONS[f.id] || leadSub.ic, leadSub.hue, ct.fnd === ct.tot && ct.tot > 0)}
+          <div class="prog-cat-info">
+            <div class="prog-cat-top"><span>${esc(f.label)}</span><span>${ct.fnd.toLocaleString()} / ${ct.tot.toLocaleString()}</span></div>
+            <div class="prog-bar-outer" style="height:6px"><div class="prog-bar-inner" style="width:${cpct}%"></div></div>
+          </div>
+          <button type="button" class="only-btn" data-pm-iso="${esc(f.id)}" title="Show unfound ${esc(f.label)}">Hunt</button>
+          <button type="button" class="only-btn" data-pm-route="${esc(f.id)}" title="Plot route through ${esc(f.label)}">Route</button>
+        </div>`;
+      }).join('')}
+      <div class="sec-hdr" style="margin-top:12px"><span>Regions (tap to fly)</span></div>
+      <div class="prog-reg-grid">
+        ${(data.regions || []).map(r => {
+          const rt = regTotals.get(r.n) || {tot: 0, fnd: 0};
+          return `<button type="button" class="prog-reg-btn" data-pm-reg="${esc(r.n)}">
+            <b style="font-size:12.8px">${esc(r.n)}</b>
+            <small style="color:var(--mut);font-size:11.5px">${rt.fnd.toLocaleString()} / ${rt.tot.toLocaleString()} found</small>
+          </button>`;
+        }).join('')}
+      </div>
+      ${savedList.length ? `<div class="sec-hdr" style="margin-top:12px"><span>★ Saved spots (${savedList.length})</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px">${savedList.slice(0, 12).map(m =>
+          `<button type="button" class="sw-item" data-pm-spot="${esc(m.id)}" style="justify-content:flex-start;gap:8px">${pinSvgHtml(m.ic, m.hue, found.has(m.id))}<span>${esc(displayName(m))}</span></button>`
+        ).join('')}</div>` : ''}`;
+
+    modalBox.querySelector('#m-close').onclick = closeModal;
+    modalBox.querySelector('#pm-open-layers').onclick = () => { closeModal(); toggleFiltersDrawer(true); };
+    modalBox.querySelector('#pm-open-backup').onclick = () => openBackupModal();
+    modalBox.querySelectorAll('button[data-pm-iso]').forEach(btn => {
+      btn.onclick = () => {
+        activePreset = '';
+        cats.clear(); subs.clear();
+        cats.add(btn.dataset.pmIso);
+        famMode = 'find';
+        hideFound = true;
+        closeModal();
+        drawFilters(); layoutMarkers(true); recenterMap(true); syncURL();
+      };
+    });
+    modalBox.querySelectorAll('button[data-pm-route]').forEach(btn => {
+      btn.onclick = () => {
+        rpCfg.target = 'sup:' + btn.dataset.pmRoute;
+        closeModal();
+        toggleRouteDrawer(true);
+      };
+    });
+    modalBox.querySelectorAll('button[data-pm-reg]').forEach(btn => {
+      btn.onclick = () => {
+        const reg = (data.regions || []).find(r => r.n === btn.dataset.pmReg);
+        closeModal();
+        if (reg && map && !legacyMode) {
+          map.flyTo({center: toLL(reg.x, reg.y), zoom: 4.8, duration: reducedMotion.matches ? 0 : 420});
+        }
+      };
+    });
+    modalBox.querySelectorAll('button[data-pm-spot]').forEach(btn => {
+      btn.onclick = () => { closeModal(); focusById(btn.dataset.pmSpot, true); };
+    });
+  }
+
   function setDayTheme(day) {
     legacyDay = !!day;
     document.body.dataset.theme = day ? 'day' : 'night';
@@ -2883,35 +3225,42 @@
       if (map.getLayer('base-day')) map.setLayoutProperty('base-day', 'visibility', day ? 'visible' : 'none');
       if (map.getLayer('base')) map.setLayoutProperty('base', 'visibility', day ? 'none' : 'visible');
       setP('sea', 'background-color', day ? '#025a8e' : '#030a1a');
-      setP('land-fill', 'fill-color', day ? '#e8dfca' : '#0b1d2e');
-      setP('coast-line', 'line-color', day ? '#0e5878' : '#48b8dc');
-      setP('route-lines', 'line-color', day ? '#d47808' : '#f7b955');
-      setP('rail-casing', 'line-color', day ? '#4a3a31' : '#081524');
+      setP('surfaces-shallow', 'fill-opacity', day ? 0.36 : 0.12);
+      setP('land-fill', 'fill-color', day ? '#65896c' : '#0b1d2e');
+      setP('land-fill', 'fill-opacity', day ? ['interpolate', ['linear'], ['zoom'], 0.4, 0.68, 4, 0.78, 7, 0.88] : 0.0);
+      setP('surfaces-fill', 'fill-opacity', day ? ['interpolate', ['linear'], ['zoom'], 0.5, 0.48, 4, 0.64, 8, 0.74] : 0.18);
+      setP('coast-line', 'line-color', day ? '#0b4b68' : '#48b8dc');
+      setP('route-casing', 'line-color', day ? '#465748' : '#0a1626');
+      setP('route-lines', 'line-color', day ? '#f8efb8' : '#f7b955');
+      setP('rail-casing', 'line-color', day ? '#3f4943' : '#081524');
       setP('rail-ties', 'line-color', day ? '#fff8ec' : '#e6d5c3');
-      setP('county-line', 'line-color', day ? '#4e3c30' : '#c9b39c');
-      setP('buildings-fill', 'fill-color', day ? '#c7b8a5' : '#24364a');
-      setP('buildings-line', 'line-color', day ? '#7e6b58' : '#587898');
-      setP('streets-main', 'line-color', day ? '#fffdf8' : '#3d536b');
-      setP('streets-minor', 'line-color', day ? '#ffffff' : '#2c3e54');
-      setP('camp-fill', 'fill-color', day ? '#e08a00' : '#ffd23f');
-      setP('camp-fill', 'fill-opacity', day ? 0.12 : 0.09);
-      setP('camp-line', 'line-color', day ? '#c96d00' : '#ffd23f');
-      setP('region-labels', 'text-color', day ? '#1b1418' : '#faf2e8');
-      setP('region-labels', 'text-halo-color', day ? '#fffdf8' : '#140e12');
-      setP('labels', 'text-color', day ? '#362730' : '#efe5d8');
-      setP('labels', 'text-halo-color', day ? '#fffdf7' : '#140e12');
+      setP('county-line', 'line-color', day ? '#e8f0ea' : '#c9b39c');
+      setP('buildings-fill', 'fill-color', day ? '#9baab3' : '#24364a');
+      setP('buildings-line', 'line-color', day ? '#5c707c' : '#587898');
+      setP('streets-casing', 'line-color', day ? '#4c6253' : '#0b1726');
+      setP('streets-main', 'line-color', day ? '#ffffff' : '#47617d');
+      setP('streets-minor', 'line-color', day ? '#edf2ee' : '#30455c');
+      setP('camp-fill', 'fill-color', day ? '#facc15' : '#ffd23f');
+      setP('camp-fill', 'fill-opacity', day ? 0.16 : 0.1);
+      setP('camp-line', 'line-color', day ? '#eab308' : '#ffd23f');
+      setP('region-labels', 'text-color', '#ffffff');
+      setP('region-labels', 'text-halo-color', day ? '#151b22' : '#0d1017');
+      setP('neighborhood-labels', 'text-color', day ? '#f8fafc' : '#e5edf5');
+      setP('neighborhood-labels', 'text-halo-color', day ? '#182126' : '#0d1017');
+      setP('labels', 'text-color', day ? '#f4f7f5' : '#efe5d8');
+      setP('labels', 'text-halo-color', day ? '#1b2420' : '#140e12');
       setP('spider-lines', 'line-color', day ? '#d6336c' : '#ff85a8');
       setP('dots', 'circle-stroke-color', day ? '#181317' : '#0b080a');
-      setP('pin-labels', 'text-color', day ? '#1e171b' : '#fff4e0');
-      setP('pin-labels', 'text-halo-color', day ? '#fffdf8' : '#120d10');
-      setP('custom-pins', 'text-color', day ? '#1e171b' : '#fff4e0');
-      setP('custom-pins', 'text-halo-color', day ? '#fffdf8' : '#120d10');
+      setP('pin-labels', 'text-color', '#ffffff');
+      setP('pin-labels', 'text-halo-color', day ? '#18201d' : '#120d10');
+      setP('custom-pins', 'text-color', '#ffffff');
+      setP('custom-pins', 'text-halo-color', day ? '#18201d' : '#120d10');
       setP('route-shields', 'text-color', day
         ? ['match', ['get', 'kind'], 'interstate', '#0b4a78', 'us', '#754000', 'toll', '#9e1946', '#2b1e25']
         : ['match', ['get', 'kind'], 'interstate', '#8cd6ff', 'us', '#ffe082', 'toll', '#ff9db8', '#f5ece2']);
       setP('route-shields', 'text-halo-color', day ? '#fffdf8' : '#120d10');
-      setP('camp-labels', 'text-color', day ? '#522800' : '#ffe785');
-      setP('camp-labels', 'text-halo-color', day ? '#fff8de' : '#140e0a');
+      setP('camp-labels', 'text-color', day ? '#fef08a' : '#ffe785');
+      setP('camp-labels', 'text-halo-color', day ? '#2b1b04' : '#140e0a');
     }
     const btn = $('#theme');
     if (btn) {
@@ -3067,7 +3416,16 @@
       data.filters.forEach(f => { if (f.on) cats.add(f.id); });
     }
 
-    if (openLayersParam) filters.classList.add('open');
+    if (stopsParam.length) {
+      const validSet = new Set(markerFeatures.filter(m => !m.unpinned).map(m => m.id));
+      const validStops = stopsParam.filter(id => validSet.has(id));
+      if (validStops.length) routePlan = {ids: validStops, idx: 0, title: `${validStops.length}-stop shared route`};
+    }
+
+    if (openLayersParam) {
+      filters.classList.add('open');
+      syncLeftDrawerState();
+    }
 
     // Shared top-bar & global UI events
     $('#theme').onclick = () => { setDayTheme(!isDayActive()); syncURL(); };
@@ -3081,7 +3439,18 @@
       } catch {}
     };
     if (ftoggle) ftoggle.onclick = () => toggleFiltersDrawer();
-    if (progPill) progPill.onclick = () => toggleFiltersDrawer();
+    if (progPill) progPill.onclick = () => openProgressModal();
+    if ($('#heat-btn')) $('#heat-btn').onclick = () => toggleHeatmap();
+    if ($('#qr-fab')) $('#qr-fab').onclick = () => openQrModal();
+    if ($('#tap-fab')) {
+      $('#tap-fab').onclick = () => {
+        tapMark = !tapMark;
+        $('#tap-fab').setAttribute('aria-pressed', String(tapMark));
+        renderOptMenu();
+        renderChips();
+        if (tapMark) showToast('Tap mode ON — tapping any pin marks it found');
+      };
+    }
     if ($('#route-fab')) $('#route-fab').onclick = () => toggleRouteDrawer();
     if ($('#recenter-btn')) $('#recenter-btn').onclick = () => recenterMap(true);
     if (optBtn) {
@@ -3177,6 +3546,7 @@
       }
       if (kl === 'l') { e.preventDefault(); toggleFiltersDrawer(); return; }
       if (kl === 'r') { e.preventDefault(); toggleRouteDrawer(); return; }
+      if (kl === 'v') { e.preventDefault(); toggleHeatmap(); return; }
       if (kl === 'h' || k === '?') { e.preventDefault(); openHelpModal(); return; }
       if (kl === 'm') { e.preventDefault(); setConsoleMode(!consoleMode); renderOptMenu(); return; }
       if (kl === 'n' && routePlan.ids.length) { e.preventDefault(); advanceRouteStop(true); return; }
@@ -3312,7 +3682,13 @@
         if (ly.id === 'base') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'none' : 'visible'};
         else if (ly.id === 'base-day') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'visible' : 'none'};
         else if (ly.id === 'sea') ly.paint = {...(ly.paint || {}), 'background-color': initThemeDay ? '#025a8e' : '#030a1a'};
-        else if (ly.id === 'land-fill') ly.paint = {...(ly.paint || {}), 'fill-color': initThemeDay ? '#e8dfca' : '#0b1d2e'};
+        else if (ly.id === 'land-fill') {
+          ly.paint = {
+            ...(ly.paint || {}),
+            'fill-color': initThemeDay ? '#65896c' : '#0b1d2e',
+            'fill-opacity': initThemeDay ? ['interpolate', ['linear'], ['zoom'], 0.4, 0.68, 4, 0.78, 7, 0.88] : 0.0,
+          };
+        }
       });
     }
     document.body.dataset.theme = initThemeDay ? 'day' : 'night';
@@ -3380,6 +3756,10 @@
         type: 'FeatureCollection',
         features: (data.regions || []).map(l => ({type: 'Feature', properties: {n: l.n}, geometry: {type: 'Point', coordinates: toLL(l.x, l.y)}})),
       });
+      map.getSource('neighborhoods')?.setData({
+        type: 'FeatureCollection',
+        features: (data.neighborhoods || []).map(l => ({type: 'Feature', properties: {n: l.n}, geometry: {type: 'Point', coordinates: toLL(l.x, l.y)}})),
+      });
       map.getSource('labels')?.setData({
         type: 'FeatureCollection',
         features: (data.labels || []).map(l => ({type: 'Feature', properties: {n: l.n}, geometry: {type: 'Point', coordinates: toLL(l.x, l.y)}})),
@@ -3401,9 +3781,15 @@
         displacedGroups: lastDisplaced,
         spiderSpokes: lastSpokes,
         totalMarkers: markerFeatures.length,
+        neighborhoodsCount: (data.neighborhoods || []).length,
+        safeCodesCount: (data.safeCodes || []).length,
+        guidePagesCount: (data.guidePages || []).length,
+        interiorsCount: markerFeatures.reduce((a, m) => a + (m.int ? 1 : 0), 0),
         selectedCats: cats.size,
         activePreset,
         groupPins,
+        heatOn,
+        interiorsOnly,
         famMode,
         hideFound,
         spoilerGate,
@@ -3515,7 +3901,7 @@
       });
 
       map.on('move', () => { if (consoleMode) updateReticleSnap(); });
-      map.on('zoomend', () => { layoutMarkers(false); if (consoleMode) updateReticleSnap(); syncURL(); });
+      map.on('zoomend', () => { applyVectorLayers(); layoutMarkers(false); if (consoleMode) updateReticleSnap(); syncURL(); });
       map.on('moveend', () => { if (consoleMode) updateReticleSnap(); syncURL(); });
     });
   }
