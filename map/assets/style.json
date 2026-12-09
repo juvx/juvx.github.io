@@ -1,8 +1,8 @@
 {
  "version": 8,
- "name": "Leonida v2",
- "glyphs": "/map-v2/vendor/glyphs/{fontstack}/{range}.pbf",
- "sprite": "/map-v2/vendor/sprites/sprite",
+ "name": "Leonida Map",
+ "glyphs": "/map/vendor/glyphs/{fontstack}/{range}.pbf",
+ "sprite": "/map/vendor/sprites/sprite",
  "sources": {
   "base": {
    "type": "raster",
@@ -37,15 +37,15 @@
   },
   "counties": {
    "type": "geojson",
-   "data": "/map-v2/assets/counties.geojson"
+   "data": "/map/assets/counties.geojson"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map-v2/assets/camps.geojson"
+   "data": "/map/assets/camps.geojson"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map-v2/assets/camp-labels.geojson"
+   "data": "/map/assets/camp-labels.geojson"
   },
   "regions": {
    "type": "geojson",
@@ -186,8 +186,15 @@
    "maxzoom": 5.6,
    "layout": {
     "text-field": [
-     "get",
-     "n"
+     "coalesce",
+     [
+      "get",
+      "disp"
+     ],
+     [
+      "get",
+      "n"
+     ]
     ],
     "text-font": [
      "Noto Sans Medium"
@@ -472,8 +479,15 @@
    "minzoom": 7.6,
    "layout": {
     "text-field": [
-     "get",
-     "n"
+     "coalesce",
+     [
+      "get",
+      "disp"
+     ],
+     [
+      "get",
+      "n"
+     ]
     ],
     "text-font": [
      "Noto Sans Medium"
@@ -524,8 +538,15 @@
    "minzoom": 2.4,
    "layout": {
     "text-field": [
-     "get",
-     "n"
+     "coalesce",
+     [
+      "get",
+      "disp"
+     ],
+     [
+      "get",
+      "n"
+     ]
     ],
     "text-font": [
      "Noto Sans Medium"
