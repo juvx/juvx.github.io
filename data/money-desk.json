@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-08 22:36 CST",
+  "checkedAt": "2026-12-09 13:52 CST",
   "patch": "1.003.001",
   "patchAlias": "1.0.3.1",
-  "verdict": "The stash-bag dupe is dead, but the two-garage + Scooter Bros car dupe still works on 1.003.001.",
-  "summary": "Patch 1.003.001 (1.0.3.1) landed Dec 8 and killed the stash-bag crouch dupe, Andrew Node Thrax phone wall-breach, and garage first-person glitch. Post-patch hands-on tests on YouTube (Dec 8–9) and r/gtaglitches confirm the two-garage + Scooter Bros car duplication still works on 1.003.001. Sell only the outside duplicate — never your original.",
+  "verdict": "Stash dupe is gone. The new best is a Drone Race god-mode glitch: no wanted level, rob banks with zero cops.",
+  "summary": "Patch 1.003.001 killed the stash-bag dupe. A day later, players found a Top Fun Drone Race glitch that suppresses wanted levels and police calls while active. Reported by GameRant, gta6.house and multiple YouTube testers (Dec 9). Timing-sensitive; turn it off at a gas station before selling loot.",
   "chapter1Warning": "Chapter 1 wipe warning: Bank everything in BuckMe; only Family Savings up to $5,000 survives Chapter 1. Do not grind in Chapter 1 — the wipe eats pocket cash, Checking, and floor stash.",
   "footer": "Story mode, no online yet, no bans reported. Save before any exploit.",
   "reportIssueUrl": "https://github.com/juvx/GTA6-vlad/issues/new?title=Money+desk+find+(patch+1.003.001)&body=Method%3A%0APatch+tested%3A+1.003.001%0AChapter%3A%0ASource+or+proof+URL%3A",
@@ -15,24 +15,30 @@
   },
   "items": [
     {
-      "state": "PATCHED",
-      "title": "Stash-bag dupe, Thrax phone, garage first-person, Apollo loop",
-      "detail": "Verified dead on 1.003.001 (Apollo dead since 1.003.000).",
-      "verifiedAt": "2026-12-08",
-      "source": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/",
-      "sourceLabel": "VICE (2026-12-08)",
+      "state": "WORKING",
+      "title": "Drone Race god mode — rob banks with no cops",
+      "detail": "Equip sticky bombs first (weapon wheel & phone lock; D-pad right restores hidden map markers) and park a registered car outside your target bank to keep bags. Pay the Top Fun Drone Race fee, press Square/X once on the tablet NPC, and start at the van right as he shoves you — zero wanted level or police calls on vaults. Turn off via gas station Repair + hold Circle/B to quit the race, then sell loot to a fence.",
+      "verifiedAt": "2026-12-09",
+      "source": "https://gamerant.com/gta-6-money-glitch-god-mode/",
+      "sourceLabel": "GameRant (2026-12-09)",
       "extraSources": [
         {
-          "label": "Insider Gaming (2026-12-08)",
-          "date": "2026-12-08",
-          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/"
+          "label": "gta6.house (2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://gta6.house/guides/gta-6-god-mode-glitch-drone-race"
         },
         {
-          "label": "RetroBroker (2026-12-08)",
-          "date": "2026-12-08",
-          "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+          "label": "Seyko (YouTube, 2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=1eWPSWsI62I"
+        },
+        {
+          "label": "Musty Sky (YouTube, 2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=E47gxuAlk5U"
         }
-      ]
+      ],
+      "retestLabel": "Timing-sensitive · reported, not Rockstar-acknowledged"
     },
     {
       "state": "WORKING",
@@ -61,6 +67,26 @@
       ]
     },
     {
+      "state": "PATCHED",
+      "title": "Stash-bag dupe, Thrax phone, garage first-person, Apollo loop",
+      "detail": "Verified dead on 1.003.001 (Apollo dead since 1.003.000).",
+      "verifiedAt": "2026-12-08",
+      "source": "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/",
+      "sourceLabel": "VICE (2026-12-08)",
+      "extraSources": [
+        {
+          "label": "Insider Gaming (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://insider-gaming.com/gta-6-glitch-quietly-patched-rockstar-games-seems/"
+        },
+        {
+          "label": "RetroBroker (2026-12-08)",
+          "date": "2026-12-08",
+          "url": "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"
+        }
+      ]
+    },
+    {
       "state": "WORKING",
       "badgeLabel": "WORKING",
       "title": "Best legit path by chapter",
@@ -83,6 +109,96 @@
     }
   ],
   "methods": [
+    {
+      "id": "drone-god-mode",
+      "state": "WORKING",
+      "title": "Drone Race god mode (no cops, rob banks)",
+      "chapter": "Any (needs drone activity + cash fee)",
+      "payout": "Bank vaults up to $205,000 each; jewellery ~$20,000. Loot must be sold after turning it off.",
+      "detail": "Top Fun Drone Race state-desync suppresses wanted levels and police calls across banks and jewelry stores on patch 1.003.001. Timing-sensitive and community-reported (not Rockstar-acknowledged). Key caveats: weapon wheel and phone lock while active (equip sticky bombs beforehand), map markers hide (press D-pad Right to restore), park a registered vehicle at the bank so stashed loot bags persist, and exit the state via gas station Repair + hold Circle/B before selling to a fence.",
+      "verifiedAt": "2026-12-09",
+      "sources": [
+        {
+          "label": "GameRant (2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://gamerant.com/gta-6-money-glitch-god-mode/"
+        },
+        {
+          "label": "gta6.house (2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://gta6.house/guides/gta-6-god-mode-glitch-drone-race"
+        },
+        {
+          "label": "Seyko (YouTube, 2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=1eWPSWsI62I"
+        },
+        {
+          "label": "Musty Sky (YouTube, 2026-12-09)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=E47gxuAlk5U"
+        }
+      ],
+      "retestLabel": "Timing-sensitive · reported Dec 9, not Rockstar-acknowledged",
+      "steps": [
+        "Make a manual backup save, equip sticky bombs in your active slot first (the weapon wheel locks once active), and park a registered personal vehicle at your target bank so stashed loot bags do not despawn.",
+        "Go to any Top Fun Drone Race van and pay the cash entry fee.",
+        "Walk to the tablet NPC and press Square (PS5) / X (Xbox) once to annoy him.",
+        "Immediately run back to the van and press Cross (PS5) / A (Xbox) to start the race at the exact moment he shoves you (timing-sensitive — retry if the race launches normally).",
+        "God mode active: no wanted level triggers and NPCs do not call cops — walk into banks or jewelry stores, blow/open the vault with your pre-equipped sticky bombs, and load bags into your parked registered vehicle. Note: phone and weapon wheel stay locked; press D-pad Right whenever map markers hide.",
+        "Turn off before fencing: drive to any gas station, choose Repair, then hold Circle (PS5) / B (Xbox) to quit the drone race, and sell your loot to the fence."
+      ]
+    },
+    {
+      "id": "car-dupe-two-garages",
+      "state": "WORKING",
+      "title": "Car duplication via two garages + Scooter Bros",
+      "chapter": "Chapter 2+ (after Moses)",
+      "payout": "$30k–$50k+ per car (daily sell limit)",
+      "detail": "Confirmed still working on patch 1.003.001 via Dec 8–9 YouTube hands-on tests (Mon Facts, LUK3R PS5) and r/gtaglitches. Requires two owned garages, two registered cars, and Jason + Lucia together at Garage 1. Make a manual save first and sell only the unregistered outside copy — never the registered original back inside Garage 1.",
+      "verifiedAt": "2026-12-09",
+      "steps": [
+        "Make a manual backup save first — players have accidentally sold their only original car when mixing up the copy.",
+        "Own two garages (Chapter 2+, after Moses; cheapest second garage is ~$5,000 on the real estate app). Store your expensive registered target car in Garage 1 and any second registered car (bait) in Garage 2, with no personal cars left on the street.",
+        "Bring Jason and Lucia physically together at Garage 1 (hold Right on the D-pad to summon your partner). Solo will fail.",
+        "Get into the target car with both characters, drive just outside Garage 1, and wait until the shutter closes completely. Stay seated in the driver's seat.",
+        "Open your phone → Scooter Bros → Garage and request the second registered car from Garage 2.",
+        "After the delivery transition glitches you onto the roof/outside, walk back to Garage 1: your registered original is back inside, and the car parked outside is the unregistered duplicate.",
+        "Drive the outside duplicate to Pay 'N' Spray to sell (rotate to another Pay 'N' Spray if a shop hits cooldown, respect the daily sell limit, and sell one copy per cycle so it does not despawn)."
+      ],
+      "sources": [
+        {
+          "label": "Mon Facts post-patch 1.003.001 video",
+          "date": "2026-12-08",
+          "url": "https://www.youtube.com/watch?v=zr47wwOGo6I"
+        },
+        {
+          "label": "1:38 English walkthrough ($50K sale)",
+          "date": "2026-12-08",
+          "url": "https://youtu.be/d9tKwJls_eo"
+        },
+        {
+          "label": "SixStash step-by-step guide",
+          "date": "2026-12-07",
+          "url": "https://www.youtube.com/watch?v=f2PhpHGVQpY"
+        },
+        {
+          "label": "LUK3R PS5 1.003.001 test (PT)",
+          "date": "2026-12-09",
+          "url": "https://www.youtube.com/watch?v=NS_A5a2XTwU"
+        },
+        {
+          "label": "r/gtaglitches car dupe thread",
+          "date": "2026-12-08",
+          "url": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
+        },
+        {
+          "label": "RetroBroker written guide",
+          "date": "2026-12-03",
+          "url": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide"
+        }
+      ]
+    },
     {
       "id": "stash-bag-dupe",
       "state": "PATCHED",
@@ -175,56 +291,6 @@
           "label": "Rockstar Report tracker (checked 2026-12-08)",
           "date": "2026-12-08",
           "url": "https://rockstarreport.com/features/gta-6-updates-patch-notes-tracker"
-        }
-      ]
-    },
-    {
-      "id": "car-dupe-two-garages",
-      "state": "WORKING",
-      "title": "Car duplication via two garages + Scooter Bros",
-      "chapter": "Chapter 2+ (after Moses)",
-      "payout": "$30k–$50k+ per car (daily sell limit)",
-      "detail": "Confirmed still working on patch 1.003.001 via Dec 8–9 YouTube hands-on tests (Mon Facts, LUK3R PS5) and r/gtaglitches. Requires two owned garages, two registered cars, and Jason + Lucia together at Garage 1. Make a manual save first and sell only the unregistered outside copy — never the registered original back inside Garage 1.",
-      "verifiedAt": "2026-12-09",
-      "steps": [
-        "Make a manual backup save first — players have accidentally sold their only original car when mixing up the copy.",
-        "Own two garages (Chapter 2+, after Moses; cheapest second garage is ~$5,000 on the real estate app). Store your expensive registered target car in Garage 1 and any second registered car (bait) in Garage 2, with no personal cars left on the street.",
-        "Bring Jason and Lucia physically together at Garage 1 (hold Right on the D-pad to summon your partner). Solo will fail.",
-        "Get into the target car with both characters, drive just outside Garage 1, and wait until the shutter closes completely. Stay seated in the driver's seat.",
-        "Open your phone → Scooter Bros → Garage and request the second registered car from Garage 2.",
-        "After the delivery transition glitches you onto the roof/outside, walk back to Garage 1: your registered original is back inside, and the car parked outside is the unregistered duplicate.",
-        "Drive the outside duplicate to Pay 'N' Spray to sell (rotate to another Pay 'N' Spray if a shop hits cooldown, respect the daily sell limit, and sell one copy per cycle so it does not despawn)."
-      ],
-      "sources": [
-        {
-          "label": "Mon Facts post-patch 1.003.001 video",
-          "date": "2026-12-08",
-          "url": "https://www.youtube.com/watch?v=zr47wwOGo6I"
-        },
-        {
-          "label": "1:38 English walkthrough ($50K sale)",
-          "date": "2026-12-08",
-          "url": "https://youtu.be/d9tKwJls_eo"
-        },
-        {
-          "label": "SixStash step-by-step guide",
-          "date": "2026-12-07",
-          "url": "https://www.youtube.com/watch?v=f2PhpHGVQpY"
-        },
-        {
-          "label": "LUK3R PS5 1.003.001 test (PT)",
-          "date": "2026-12-09",
-          "url": "https://www.youtube.com/watch?v=NS_A5a2XTwU"
-        },
-        {
-          "label": "r/gtaglitches car dupe thread",
-          "date": "2026-12-08",
-          "url": "https://www.reddit.com/r/gtaglitches/comments/1y8rhg2/gta_6_unlimited_car_duplication_glitch/"
-        },
-        {
-          "label": "RetroBroker written guide",
-          "date": "2026-12-03",
-          "url": "https://retrobroker.com/en-GB/us/blog/gta-6-car-duplication-glitch-guide"
         }
       ]
     },
@@ -359,6 +425,26 @@
     "Make a manual save before any exploit; a future patch can remove it without a patch note."
   ],
   "sources": [
+    {
+      "label": "GameRant god mode",
+      "date": "2026-12-09",
+      "url": "https://gamerant.com/gta-6-money-glitch-god-mode/"
+    },
+    {
+      "label": "gta6.house drone god mode",
+      "date": "2026-12-09",
+      "url": "https://gta6.house/guides/gta-6-god-mode-glitch-drone-race"
+    },
+    {
+      "label": "Seyko drone god mode test (YouTube)",
+      "date": "2026-12-09",
+      "url": "https://www.youtube.com/watch?v=1eWPSWsI62I"
+    },
+    {
+      "label": "Musty Sky drone god mode test (YouTube)",
+      "date": "2026-12-09",
+      "url": "https://www.youtube.com/watch?v=E47gxuAlk5U"
+    },
     {
       "label": "VICE",
       "date": "2026-12-08 11:10",

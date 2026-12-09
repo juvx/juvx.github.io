@@ -37,39 +37,39 @@
   },
   "land": {
    "type": "geojson",
-   "data": "/map/assets/land.geojson?v=55dc88f297"
+   "data": "/map/assets/land.geojson?v=7c38d78bcb"
   },
   "rails": {
    "type": "geojson",
-   "data": "/map/assets/rails.geojson?v=55dc88f297"
+   "data": "/map/assets/rails.geojson?v=7c38d78bcb"
   },
   "routes": {
    "type": "geojson",
-   "data": "/map/assets/routes.geojson?v=55dc88f297"
+   "data": "/map/assets/routes.geojson?v=7c38d78bcb"
   },
   "route-shields": {
    "type": "geojson",
-   "data": "/map/assets/route-shields.geojson?v=55dc88f297"
+   "data": "/map/assets/route-shields.geojson?v=7c38d78bcb"
   },
   "counties": {
    "type": "geojson",
-   "data": "/map/assets/counties.geojson?v=55dc88f297"
+   "data": "/map/assets/counties.geojson?v=7c38d78bcb"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map/assets/camps.geojson?v=55dc88f297"
+   "data": "/map/assets/camps.geojson?v=7c38d78bcb"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map/assets/camp-labels.geojson?v=55dc88f297"
+   "data": "/map/assets/camp-labels.geojson?v=7c38d78bcb"
   },
   "surfaces": {
    "type": "geojson",
-   "data": "/map/assets/surfaces.geojson?v=55dc88f297"
+   "data": "/map/assets/surfaces.geojson?v=7c38d78bcb"
   },
   "buildings": {
    "type": "geojson",
-   "data": "/map/assets/buildings.geojson?v=55dc88f297"
+   "data": "/map/assets/buildings.geojson?v=7c38d78bcb"
   },
   "streets": {
    "type": "geojson",
