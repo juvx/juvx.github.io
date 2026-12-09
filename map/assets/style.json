@@ -11,7 +11,7 @@
    ],
    "tileSize": 512,
    "minzoom": 0,
-   "maxzoom": 6,
+   "maxzoom": 7,
    "bounds": [
     -135.0,
     -79.171335,
@@ -27,13 +27,29 @@
    ],
    "tileSize": 512,
    "minzoom": 0,
-   "maxzoom": 4,
+   "maxzoom": 7,
    "bounds": [
     -135.0,
     -79.171335,
     45.0,
     79.171335
    ]
+  },
+  "land": {
+   "type": "geojson",
+   "data": "/map/assets/land.geojson"
+  },
+  "rails": {
+   "type": "geojson",
+   "data": "/map/assets/rails.geojson"
+  },
+  "routes": {
+   "type": "geojson",
+   "data": "/map/assets/routes.geojson"
+  },
+  "route-shields": {
+   "type": "geojson",
+   "data": "/map/assets/route-shields.geojson"
   },
   "counties": {
    "type": "geojson",
@@ -103,6 +119,15 @@
    }
   },
   {
+   "id": "land-fill",
+   "type": "fill",
+   "source": "land",
+   "paint": {
+    "fill-color": "#0b1d2e",
+    "fill-opacity": 0.95
+   }
+  },
+  {
    "id": "base",
    "type": "raster",
    "source": "base",
@@ -119,6 +144,176 @@
    },
    "paint": {
     "raster-fade-duration": 180
+   }
+  },
+  {
+   "id": "coast-line",
+   "type": "line",
+   "source": "land",
+   "minzoom": 1.5,
+   "maxzoom": 8.2,
+   "paint": {
+    "line-color": "#48b8dc",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1.5,
+     0.7,
+     5,
+     1.1,
+     8,
+     0.6
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     1.5,
+     0.34,
+     5,
+     0.28,
+     8.2,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "route-lines",
+   "type": "line",
+   "source": "routes",
+   "minzoom": 2.0,
+   "maxzoom": 7.5,
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#f7b955",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     1.0,
+     5,
+     2.0,
+     7.5,
+     2.6
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2,
+     0.35,
+     5,
+     0.42,
+     7.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "rail-casing",
+   "type": "line",
+   "source": "rails",
+   "minzoom": 2.6,
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#081524",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.6,
+     2.0,
+     6,
+     3.2,
+     9,
+     4.4
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.6,
+     0.6,
+     5,
+     0.85
+    ]
+   }
+  },
+  {
+   "id": "rail-ties",
+   "type": "line",
+   "source": "rails",
+   "minzoom": 2.6,
+   "layout": {
+    "line-cap": "butt",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#b8d7f0",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.6,
+     1.1,
+     6,
+     1.8,
+     9,
+     2.4
+    ],
+    "line-dasharray": [
+     2.2,
+     2.4
+    ],
+    "line-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.6,
+     0.7,
+     5,
+     0.9
+    ]
    }
   },
   {
@@ -529,6 +724,57 @@
      0.42,
      0.95
     ]
+   }
+  },
+  {
+   "id": "route-shields",
+   "type": "symbol",
+   "source": "route-shields",
+   "minzoom": 2.5,
+   "maxzoom": 8.5,
+   "layout": {
+    "text-field": [
+     "get",
+     "ref"
+    ],
+    "text-font": [
+     "Noto Sans Medium"
+    ],
+    "text-size": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     2.5,
+     10,
+     5.5,
+     12,
+     8,
+     13
+    ],
+    "text-padding": 4,
+    "text-allow-overlap": false
+   },
+   "paint": {
+    "text-color": [
+     "match",
+     [
+      "get",
+      "kind"
+     ],
+     "interstate",
+     "#84d8ff",
+     "us",
+     "#ffe082",
+     "toll",
+     "#ff9db8",
+     "#e8f1fa"
+    ],
+    "text-halo-color": "#04101f",
+    "text-halo-width": 1.8
    }
   },
   {

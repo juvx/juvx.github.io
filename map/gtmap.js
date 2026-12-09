@@ -58,6 +58,7 @@
   let spoilerGate = false;
   const revealed = new Set();
   let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = false;
+  const vecLayers = {rails: true, routes: true, coast: true};
   let activePlaceId = '', activePreset = '', lastSpiderKey = '', spiderRunCount = 0, lastDisplaced = 0, lastSpokes = 0;
 
   // Dual-store progress persistence: delta-safe across tabs, preserves newer IDB favorites & notes,
@@ -493,7 +494,7 @@
     const vidHref = safeHref(f.vid);
     const phHref = safeHref(f.ph);
     const localImgs = Array.isArray(f.imgs) ? f.imgs.filter(im => im && typeof im.src === 'string' && im.src.startsWith('/')) : [];
-    const inlinePh = !localImgs.length && phHref && isSameOrigin(phHref) ? [{src: phHref, alt: f.n, cap: ''}] : [];
+    const inlinePh = !localImgs.length && phHref && isSameOrigin(phHref) ? [{src: new URL(phHref).pathname, alt: f.n, cap: ''}] : [];
     const allLocalImgs = [...localImgs, ...inlinePh];
     const extShotLink = phHref && !isSameOrigin(phHref) ? `<a href="${esc(phHref)}" target="_blank" rel="noopener noreferrer">View external screenshot ↗</a>` : '';
 
@@ -625,6 +626,11 @@
     <div class="presets" aria-label="Quick category presets">${presetDefs.map(([k, lbl]) =>
       `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`
     ).join('')}</div>
+    <div class="layers-row" aria-label="Vector map overlays">
+      <button type="button" data-vlayer="rails" aria-pressed="${vecLayers.rails}">Rails</button>
+      <button type="button" data-vlayer="routes" aria-pressed="${vecLayers.routes}">Routes</button>
+      <button type="button" data-vlayer="coast" aria-pressed="${vecLayers.coast}">Coast</button>
+    </div>
     <div class="stat"></div>`;
 
     const sortedGroups = [...groups].sort((a, b) => {
@@ -685,7 +691,26 @@
         drawFilters(); layoutMarkers(true); syncURL();
       };
     });
+    filters.querySelectorAll('.layers-row button[data-vlayer]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.vlayer;
+        if (!(k in vecLayers)) return;
+        vecLayers[k] = !vecLayers[k];
+        btn.setAttribute('aria-pressed', String(vecLayers[k]));
+        applyVectorLayers();
+      };
+    });
     updateStat();
+  }
+
+  function applyVectorLayers() {
+    if (!map || legacyMode) return;
+    const setVis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
+    setVis('rail-casing', vecLayers.rails);
+    setVis('rail-ties', vecLayers.rails);
+    setVis('route-lines', vecLayers.routes);
+    setVis('route-shields', vecLayers.routes);
+    setVis('coast-line', vecLayers.coast);
   }
 
   let paletteHits = [];
@@ -735,6 +760,8 @@
     } else if (map) {
       map.setLayoutProperty('base-day', 'visibility', day ? 'visible' : 'none');
       map.setPaintProperty('sea', 'background-color', day ? '#025a8e' : '#030a1a');
+      if (map.getLayer('land-fill')) map.setPaintProperty('land-fill', 'fill-color', day ? '#195443' : '#0b1d2e');
+      if (map.getLayer('coast-line')) map.setPaintProperty('coast-line', 'line-color', day ? '#0a3f5c' : '#48b8dc');
     }
     const btn = $('#theme');
     if (btn) {
@@ -946,7 +973,7 @@
     Object.entries(tilesMeta.available || {}).forEach(([z, arr]) => { availNight[z] = new Set(arr); });
     Object.entries(tilesMeta.availableDay || {}).forEach(([z, arr]) => { availDay[z] = new Set(arr); });
     const blankPng = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='), c => c.charCodeAt(0));
-    let tileRequests = 0, oobSkipped = 0;
+    let tileRequests = 0, oobSkipped = 0, z7TileRequests = 0;
 
     maplibregl.addProtocol('gtatile', async (p, abortCtrl) => {
       const rest = String(p.url || '').replace(/^gtatile:\/\//, '');
@@ -968,6 +995,7 @@
           tileRequests++;
           const res = await fetch(fetchUrl, {signal: abortCtrl?.signal});
           if (res.ok) {
+            if (zStr === '7') z7TileRequests++;
             const buf = await res.arrayBuffer();
             if (!basemapLoaded) {
               basemapLoaded = true;
@@ -991,8 +1019,8 @@
     const dprTileSize = (window.devicePixelRatio || 1) > 1.25 ? 256 : 512;
     styleJson.sources.base.tileSize = dprTileSize;
     styleJson.sources.baseDay.tileSize = dprTileSize;
-    styleJson.sources.base.maxzoom = tilesMeta.nightMaxZoom || 6;
-    styleJson.sources.baseDay.maxzoom = tilesMeta.dayMaxZoom || 4;
+    styleJson.sources.base.maxzoom = tilesMeta.nightMaxZoom || 7;
+    styleJson.sources.baseDay.maxzoom = tilesMeta.dayMaxZoom || 7;
     if (tilesMeta.bounds) {
       styleJson.sources.base.bounds = tilesMeta.bounds;
       styleJson.sources.baseDay.bounds = tilesMeta.bounds;
@@ -1003,9 +1031,9 @@
         container: 'map',
         style: styleJson,
         center: v.length === 3 && v.every(Number.isFinite) ? [v[0], v[1]] : [-39.24, 8.6],
-        zoom: v.length === 3 && Number.isFinite(v[2]) ? Math.max(0, Math.min(9, v[2])) : 2.6,
+        zoom: v.length === 3 && Number.isFinite(v[2]) ? Math.max(0, Math.min(10, v[2])) : 2.6,
         minZoom: 0,
-        maxZoom: 9,
+        maxZoom: tilesMeta.mapMaxZoom || 10,
         maxBounds: [[-165, -80], [110, 82]],
         dragRotate: false,
         pitchWithRotate: false,
@@ -1041,6 +1069,7 @@
 
       ready = true;
       drawFilters();
+      applyVectorLayers();
       layoutMarkers(true);
 
       if (focusParam) focusById(focusParam, false);
@@ -1080,7 +1109,9 @@
         nightMaxZoom: tilesMeta.nightMaxZoom,
         dayMaxZoom: tilesMeta.dayMaxZoom,
         tileRequests,
+        z7TileRequests,
         oobSkipped,
+        vecLayers: {...vecLayers},
         spiderRunCount,
         displacedGroups: lastDisplaced,
         spiderSpokes: lastSpokes,
