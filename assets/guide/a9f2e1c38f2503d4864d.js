@@ -1,893 +1,3 @@
-(()=>{'use strict';
-const $=x=>document.getElementById(x), CHECK='vlad-gta6-checks-v1', PREF='vlad-gta6-gpt-ui-v1';
-const data=JSON.parse($('guide-search-index').textContent), origin=JSON.parse($('guide-state').textContent).web_url;
-const url=p=>location.protocol==='file:'?origin+p:(location.pathname==='/complete/'?origin+p:p);
-let toastTimer;function say(t){if(!$('toast'))return;clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
-function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{say('Storage unavailable. Changes last only while this page stays open.');return false}}
-let saved=read(CHECK,{}),prefs=read(PREF,{large:false,favorites:[]});if(!saved||Array.isArray(saved)||typeof saved!=='object')saved={};if(!prefs||typeof prefs!=='object')prefs={};if(!Array.isArray(prefs.favorites))prefs.favorites=[];
-function progress(){document.querySelectorAll('[data-save]').forEach(x=>x.checked=saved[x.dataset.save]===true);[['sessionChecklist','checkProgress',' complete'],['chapterExitChecklist','exitProgress',' chapter-exit checks complete']].forEach(([a,b,c])=>{const x=[...document.querySelectorAll('#'+a+' [data-save]')];if($(b))$(b).textContent=x.filter(i=>i.checked).length+' of '+x.length+c});renderFocus()}
-document.querySelectorAll('[data-save]').forEach(x=>x.addEventListener('change',()=>{saved[x.dataset.save]=x.checked;write(CHECK,saved);progress()}));
-let focusIndex=0;const tasks=[...document.querySelectorAll('#sessionChecklist label')].map(l=>({key:l.querySelector('[data-save]').dataset.save,text:l.textContent.trim()}));
-if(tasks.length){const block=document.createElement('section');block.className='gpt-focus';block.setAttribute('aria-label','Playing now checklist');block.innerHTML='<span class="num">PLAYING NOW</span><h3>One thing at a time.</h3><p class="note">Your session checklist, in a comfortable step-by-step view.</p><progress class="focus-meter" id="focusMeter" max="'+tasks.length+'" value="0" aria-label="Session checklist completion"></progress><p id="focusPosition" class="note"></p><p id="focusTask" class="focus-task" aria-live="polite"></p><div class="focus-controls"><button id="focusPrev" type="button">Previous</button><button id="focusDone" class="focus-complete" type="button">Mark complete</button><button id="focusNext" type="button">Next</button></div>';$('sessionChecklist').before(block);$('focusPrev').onclick=()=>{focusIndex=Math.max(0,focusIndex-1);renderFocus()};$('focusNext').onclick=()=>{focusIndex=Math.min(tasks.length-1,focusIndex+1);renderFocus()};$('focusDone').onclick=()=>{const k=tasks[focusIndex].key;saved[k]=!saved[k];write(CHECK,saved);progress()}}
-function renderFocus(){if(!tasks.length)return;const t=tasks[focusIndex];$('focusTask').textContent=t.text;$('focusPosition').textContent='Task '+(focusIndex+1)+' of '+tasks.length+(saved[t.key]?' · Completed':'');$('focusMeter').value=tasks.filter(t=>saved[t.key]).length;$('focusDone').textContent=saved[t.key]?'Mark incomplete':'Mark complete';$('focusPrev').disabled=focusIndex===0;$('focusNext').disabled=focusIndex===tasks.length-1}progress();
-function calc(){if(!$('cashInput'))return;const a=Number($('cashInput').value),b=Number($('minutesInput').value),cost=Number($('costInput').value||0);const ok=$('cashInput').value!==''&&Number.isFinite(a)&&a>=0&&Number.isFinite(b)&&b>0&&Number.isFinite(cost)&&cost>=0;$('cashOutput').textContent=ok?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format((a-cost)*60/b):'—';$('netOutput').textContent=ok?'Net this cycle: '+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(a-cost):'Enter a payout, non-negative costs and a duration above zero.'}['cashInput','minutesInput','costInput'].forEach(x=>{if($(x))$(x).addEventListener('input',calc)});calc();
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);say('Copied '+b.dataset.copy)}catch{say('Copy unavailable here. Long-press the visible code: '+b.dataset.copy)}}));
-function sources(){if(!$('sourceSearch'))return;const q=$('sourceSearch').value.toLowerCase().trim();let n=0;document.querySelectorAll('.sourcecard').forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);if(!c.hidden)n++});$('sourceCount').textContent=n+' source groups shown'}if($('sourceSearch'))$('sourceSearch').addEventListener('input',sources);sources();
-const large=()=>{document.documentElement.classList.toggle('large-type',!!prefs.large);document.body.classList.toggle('large-type',!!prefs.large);$('largeText').setAttribute('aria-pressed',String(!!prefs.large));$('largeText').textContent=prefs.large?'Standard text':'Larger text'};large();$('largeText').onclick=()=>{prefs.large=!prefs.large;write(PREF,prefs);large()};
-let page=location.protocol==='file:'?'/complete/':location.pathname;if(!page.endsWith('/'))page+='/';const current=data.pages.find(p=>p.path===page)||data.pages.find(p=>p.path==='/complete/');
-function favorites(){const list=$('favoriteList');list.replaceChildren();const set=new Set(prefs.favorites);data.pages.filter(p=>set.has(p.path)).forEach(p=>{const li=document.createElement('li'),a=document.createElement('a');a.href=url(p.path);a.textContent=p.title;li.append(a);list.append(li)});if(!list.children.length){const li=document.createElement('li');li.textContent='No saved pages yet.';list.append(li)}$('favoritePage').setAttribute('aria-pressed',String(set.has(current.path)));$('favoritePage').textContent=set.has(current.path)?'Remove saved page':'Save this page'}favorites();$('favoritePage').onclick=()=>{const s=new Set(prefs.favorites);s.has(current.path)?s.delete(current.path):s.add(current.path);prefs.favorites=[...s];write(PREF,prefs);favorites()};
-function search(){const q=$('guideSearch').value.trim().toLowerCase(),ch=$('chapterFilter').value,list=$('guideSearchResults');list.replaceChildren();if(!q){$('guideSearchStatus').textContent='Type to search the full guide — secrets, camp safe codes, robberies, cars, weapons & all chapters.';return}const matches=data.entries.filter(e=>(ch==='all'||String(e.chapter)===ch)&&q.split(/\s+/).every(w=>(e.title+' '+e.text).toLowerCase().includes(w)));$('guideSearchStatus').textContent=matches.length?matches.length+' matching sections'+(matches.length>30?' · showing the first 30':''):'No matches. Try fewer words or switch the filter to Entire guide.';matches.slice(0,30).forEach(e=>{const a=document.createElement('a');a.className='result-link';a.href=url(e.path);const small=document.createElement('small');small.textContent=e.chapter==='post'?'Post-story':e.chapter==='secrets'?'Secret Missions':e.chapter==='camps'?'Enemy Camps':e.chapter==='robberies'?'Robberies':e.chapter?'Chapter '+e.chapter:'Reference';const strong=document.createElement('strong');strong.textContent=e.title;const p=document.createElement('p');let at=e.text.toLowerCase().indexOf(q.split(/\s+/)[0]);at=Math.max(0,at-45);p.textContent=(at?'…':'')+e.text.slice(at,at+220)+(e.text.length>at+220?'…':'');a.append(small,strong,p);list.append(a)})}['guideSearch','chapterFilter'].forEach(x=>{if($(x))$(x).addEventListener(x==='guideSearch'?'input':'change',search)});
-const campTable=$('campsTable');if(campTable){let activeGang='all';const rows=[...campTable.querySelectorAll('tbody tr')];const updateCamps=()=>{const q=($('campSearch')?.value||'').trim().toLowerCase(),hide=!!$('campHideDone')?.checked;let shown=0,done=0;rows.forEach(tr=>{const cb=tr.querySelector('input[type=checkbox]');const isDone=!!cb?.checked;if(isDone)done++;const ok=(activeGang==='all'||tr.dataset.gang===activeGang)&&(!hide||!isDone)&&(!q||q.split(/\s+/).every(w=>(tr.dataset.campSearch||'').includes(w)));tr.hidden=!ok;if(ok)shown++});if($('campCountStatus'))$('campCountStatus').textContent='Showing '+shown+' of '+rows.length+' camps · '+done+' cleared on this device.'};document.querySelectorAll('[data-gang-filter]').forEach(btn=>btn.addEventListener('click',()=>{activeGang=btn.dataset.gangFilter;document.querySelectorAll('[data-gang-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));updateCamps()}));$('campSearch')?.addEventListener('input',updateCamps);$('campHideDone')?.addEventListener('change',updateCamps);campTable.addEventListener('change',updateCamps);updateCamps();}
-$('exportProgress').onclick=()=>{const safe={};data.keys.forEach(k=>{if(typeof saved[k]==='boolean')safe[k]=saved[k]});$('progressTransfer').value=JSON.stringify({format:'vlad-gta6-gpt-progress',version:1,checks:safe,favorites:prefs.favorites,large:!!prefs.large},null,2);$('transferStatus').textContent='Backup ready. Copy it to your other device.'};
-$('copyProgress').onclick=async()=>{if(!$('progressTransfer').value){$('transferStatus').textContent='Create a backup first.';return}try{await navigator.clipboard.writeText($('progressTransfer').value);$('transferStatus').textContent='Backup copied.'}catch{$('progressTransfer').focus();$('progressTransfer').select();$('transferStatus').textContent='Text selected. Use your device’s Copy command.'}};
-$('importProgress').onclick=()=>{try{const text=$('progressTransfer').value;if(text.length>100000)throw Error();const d=JSON.parse(text);if(d.format!=='vlad-gta6-gpt-progress'||d.version!==1||!d.checks||typeof d.checks!=='object'||Array.isArray(d.checks)||Object.entries(d.checks).some(([k,v])=>!data.keys.includes(k)||typeof v!=='boolean')||!Array.isArray(d.favorites)||d.favorites.some(p=>!data.pages.some(x=>x.path===p))||typeof d.large!=='boolean')throw Error();saved={...saved,...d.checks};prefs={...prefs,large:d.large,favorites:[...new Set([...prefs.favorites,...d.favorites])]};const a=write(CHECK,saved),b=write(PREF,prefs);progress();favorites();large();$('transferStatus').textContent=a&&b?'Progress imported and saved. Your current chapter is preserved.':'Imported for this page only; browser storage is unavailable.'}catch{$('transferStatus').textContent='Invalid backup. Nothing changed. Paste a complete GPT guide progress backup.'}};
-window.addEventListener('storage',e=>{if(e.key===CHECK){saved=read(CHECK,{});progress()}if(e.key===PREF){prefs=read(PREF,{favorites:[]});favorites();large()}});
-const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'))$('printBtn').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{states=ds.map(d=>d.open);ds.forEach(d=>{if(!d.closest('.gpt-tools'))d.open=true})});window.addEventListener('afterprint',()=>ds.forEach((d,i)=>d.open=!!states[i]));
-})();
-
-(() => {
-  if (typeof HTMLDialogElement === 'undefined') return;
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a.loc-frame,button.media-trigger');
-    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const dialog = document.createElement('dialog');
-    if (!dialog.showModal) return;
-    event.preventDefault();
-    dialog.className = 'loc-light';
-    const caption = link.matches('.media-trigger') ? link.querySelector('img').alt : (link.closest('figure')?.querySelector('figcaption')?.textContent || link.querySelector('img')?.alt || 'Location image');
-    dialog.setAttribute('aria-label', caption);
-    dialog.innerHTML = '<div class="loc-bar"><button type="button" class="loc-zoom" aria-pressed="false">Zoom in</button><button type="button" class="loc-close">Close</button></div><div class="loc-canvas"><div class="loc-frame"></div></div><p class="loc-caption"></p>';
-    const frame = dialog.querySelector('.loc-frame');
-    for (const child of link.children) frame.append(child.cloneNode(true));
-    frame.querySelector('img').loading = 'eager';
-    dialog.querySelector('.loc-caption').textContent = caption;
-    const zoom = dialog.querySelector('.loc-zoom');
-    zoom.onclick = () => {
-      const large = frame.classList.toggle('loc-expanded');
-      zoom.setAttribute('aria-pressed', String(large));
-      zoom.textContent = large ? 'Fit image' : 'Zoom in';
-      const canvas = frame.parentElement;
-      const ring = frame.querySelector('.loc-ring');
-      const fraction = ring ? parseFloat(ring.style.left) / 100 : 0.5;
-      canvas.scrollLeft = frame.clientWidth * fraction - canvas.clientWidth / 2;
-      const vertical = ring ? parseFloat(ring.style.top) / 100 : 0.5;
-      canvas.scrollTop = frame.clientHeight * vertical - canvas.clientHeight / 2;
-    };
-    dialog.querySelector('.loc-close').onclick = () => dialog.close();
-    dialog.addEventListener('close', () => { dialog.remove(); link.focus({preventScroll:true}); }, {once:true});
-    document.body.append(dialog);
-    dialog.showModal();
-    dialog.querySelector('.loc-close').focus();
-  });
-})();
-
-
-(() => {
-  document.documentElement.classList.add('source-copy-enabled');
-  document.addEventListener('click', async event => {
-    const button = event.target.closest('.copy-source-url');
-    if (!button) return;
-    const input = button.parentElement.querySelector('input');
-    const status = button.closest('details').querySelector('[role=status]');
-    try {
-      await navigator.clipboard.writeText(input.value);
-      status.textContent = 'Copied. Paste the address into Safari.';
-    } catch {
-      input.focus();
-      input.select();
-      input.setSelectionRange(0, input.value.length);
-      status.textContent = 'Address selected. Use Copy, then paste it into Safari.';
-    }
-  });
-})();
-
-(() => {
-  if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
-  const selectors = '.maprow img,.hunt figure img,.spot figure img,.images figure img';
-  document.querySelectorAll('.atlas-layout').forEach(atlas => {
-    atlas.querySelectorAll(selectors).forEach(img => {
-      const link = img.closest('a');
-      const parent = link || img;
-      const control = document.createElement('button');
-      control.className = 'media-trigger';
-      control.type = 'button';
-      control.setAttribute('aria-label', 'Enlarge ' + (img.alt || 'location image'));
-      parent.before(control);
-      control.append(img);
-      if (link) {
-        const row = control.closest('.maprow');
-        const figure = control.closest('figure');
-        const credit = row?.querySelector(':scope > div') || figure?.querySelector('figcaption');
-        link.className = 'media-credit';
-        link.textContent = row ? 'Open location source' : 'Original map';
-        link.setAttribute('aria-label', link.textContent + ' · ' + img.alt);
-        if (credit) credit.append(' ',link);
-      }
-    });
-  });
-  const size = document.querySelector('.atlas-size');
-  if (!size) return;
-  const key = 'vlad-gta6-gpt-ui-v1';
-  function read() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } }
-  function render(large) {
-    document.documentElement.classList.toggle('large-type',large);
-    size.setAttribute('aria-pressed',String(large));
-    size.textContent = large ? 'Standard text' : 'Larger text';
-    size.hidden = false;
-  }
-  render(!!read().large);
-  size.onclick = () => {
-    const prefs = read();
-    prefs.large = !document.documentElement.classList.contains('large-type');
-    try { localStorage.setItem(key,JSON.stringify(prefs)); } catch {}
-    render(prefs.large);
-  };
-  window.addEventListener('storage', e => { if(e.key===key) render(!!read().large); });
-})();
-
-/* Leonida Map Module: URL state codec (?v, cat, type, show, found, all, sub, heat, focus, legacy) & offline SVG QR encoder. */
-(() => {
-  'use strict';
-
-  function parseUrlState(searchStr, hashStr) {
-    const q = new URLSearchParams(searchStr || '');
-    const state = {
-      hasExplicitQuery: false,
-      legacy: q.get('legacy') === '1' || q.get('legacy') === 'true' || q.get('engine') === 'dom',
-      v: null,
-      cat: null,
-      type: q.get('type') || '',
-      show: null,
-      found: q.get('found') || '',
-      all: q.get('all') === '1' || q.get('all') === 'true' || q.get('show') === 'all',
-      sub: null,
-      heat: q.get('heat') === '1' || q.get('heat') === 'true',
-      focus: q.get('focus') || q.get('place') || '',
-      preset: q.get('preset') || '',
-    };
-
-    const rawV = q.get('v');
-    if (rawV) {
-      const parts = rawV.split(',').map(Number);
-      if (parts.length === 3 && parts.every(Number.isFinite)) {
-        state.v = {lng: parts[0], lat: parts[1], zoom: parts[2]};
-        state.hasExplicitQuery = true;
-      }
-    }
-    if (q.has('cat')) {
-      state.cat = q.get('cat').split(',').map(s => s.trim()).filter(Boolean);
-      state.hasExplicitQuery = true;
-    }
-    if (q.has('sub')) {
-      state.sub = q.get('sub').split(',').map(s => s.trim()).filter(Boolean);
-      state.hasExplicitQuery = true;
-    }
-    if (q.has('show') && q.get('show') !== 'all') {
-      state.show = q.get('show').split(',').map(s => s.trim()).filter(Boolean);
-      state.hasExplicitQuery = true;
-    }
-    if (state.type || state.found || state.all || state.heat || state.focus || state.preset) {
-      state.hasExplicitQuery = true;
-    }
-
-    // Legacy hash fallback (#z=..&lat=..&lng=..&sel=.. or #map-<id>)
-    const cleanHash = String(hashStr || '').replace(/^#/, '');
-    if (cleanHash) {
-      if (cleanHash.includes('=')) {
-        const qp = cleanHash.startsWith('read/field-map?') ? cleanHash.slice('read/field-map?'.length) : cleanHash;
-        if (!cleanHash.startsWith('read/') || cleanHash.startsWith('read/field-map?')) {
-          const hp = new URLSearchParams(qp);
-          if (!state.v && hp.has('z') && hp.has('lat') && hp.has('lng')) {
-            const lng = Number(hp.get('lng')), lat = Number(hp.get('lat')), zoom = Number(hp.get('z'));
-            if (Number.isFinite(lng) && Number.isFinite(lat) && Number.isFinite(zoom)) {
-              state.v = {lng, lat, zoom};
-            }
-          }
-          if (!state.focus && (hp.get('sel') || hp.get('place'))) state.focus = hp.get('sel') || hp.get('place');
-          if (!state.preset && hp.get('preset')) state.preset = hp.get('preset');
-          if (!state.type && hp.get('confirmed') === '1') state.type = 'confirmed';
-        }
-      } else if (/^(?:read\/)?map-/.test(cleanHash) && !state.focus) {
-        state.focus = cleanHash.replace(/^(?:read\/)?map-/, '');
-      }
-    }
-    return state;
-  }
-
-  function serializeUrlState(opts) {
-    const q = new URLSearchParams();
-    if (opts.legacy) q.set('legacy', '1');
-    if (opts.v && Number.isFinite(opts.v.lng) && Number.isFinite(opts.v.lat) && Number.isFinite(opts.v.zoom)) {
-      q.set('v', opts.v.lng.toFixed(2) + ',' + opts.v.lat.toFixed(2) + ',' + opts.v.zoom.toFixed(2));
-    }
-    if (opts.all) {
-      q.set('all', '1');
-    } else if (Array.isArray(opts.cat) && opts.cat.length && !opts.isDefaultCats) {
-      q.set('cat', opts.cat.join(','));
-    }
-    if (opts.type && opts.type !== 'all') q.set('type', opts.type);
-    if (Array.isArray(opts.show) && !opts.isDefaultShow) q.set('show', opts.show.join(','));
-    if (opts.found && opts.found !== 'fade') q.set('found', opts.found);
-    if (Array.isArray(opts.sub) && opts.sub.length) q.set('sub', opts.sub.join(','));
-    if (opts.heat) q.set('heat', '1');
-    if (opts.focus) q.set('focus', opts.focus);
-    return q.toString();
-  }
-
-  // Zero-dependency ISO/IEC 18004 QR Code SVG generator (Byte mode, ECC Level L, V1..V10)
-  const QR_SPEC = [
-    null,
-    [1, 21, 19, 7, 1, 19, []],
-    [2, 25, 34, 10, 1, 34, [6, 18]],
-    [3, 29, 55, 15, 1, 55, [6, 22]],
-    [4, 33, 80, 20, 1, 80, [6, 26]],
-    [5, 37, 108, 26, 1, 108, [6, 30]],
-    [6, 41, 136, 18, 2, 68, [6, 34]],
-    [7, 45, 156, 20, 2, 78, [6, 22, 38]],
-    [8, 49, 194, 24, 2, 97, [6, 24, 42]],
-    [9, 53, 232, 30, 2, 116, [6, 26, 46]],
-    [10, 57, 274, 18, 4, 68, [6, 28, 50]],
-  ];
-
-  const GF_EXP = new Uint8Array(512);
-  const GF_LOG = new Uint8Array(256);
-  (() => {
-    let x = 1;
-    for (let i = 0; i < 255; i++) {
-      GF_EXP[i] = x;
-      GF_LOG[x] = i;
-      x <<= 1;
-      if (x & 0x100) x ^= 0x11d;
-    }
-    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
-  })();
-
-  function gfMul(a, b) {
-    return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
-  }
-
-  function rsGenerator(degree) {
-    let poly = [1];
-    for (let i = 0; i < degree; i++) {
-      const next = new Array(poly.length + 1).fill(0);
-      for (let j = 0; j < poly.length; j++) {
-        next[j] ^= poly[j];
-        next[j + 1] ^= gfMul(poly[j], GF_EXP[i]);
-      }
-      poly = next;
-    }
-    return poly;
-  }
-
-  function rsEncode(data, ecLen) {
-    const gen = rsGenerator(ecLen);
-    const out = new Uint8Array(data.length + ecLen);
-    out.set(data);
-    for (let i = 0; i < data.length; i++) {
-      const factor = out[i];
-      if (factor !== 0) {
-        for (let j = 0; j < gen.length; j++) out[i + j] ^= gfMul(gen[j], factor);
-      }
-    }
-    return out.slice(data.length);
-  }
-
-  function bchFormat(bits5) {
-    let d = bits5 << 10;
-    for (let i = 14; i >= 10; i--) if ((d >> i) & 1) d ^= 0x537 << (i - 10);
-    return ((bits5 << 10) | d) ^ 0x5412;
-  }
-
-  function bchVersion(ver) {
-    let d = ver << 12;
-    for (let i = 17; i >= 12; i--) if ((d >> i) & 1) d ^= 0x1f25 << (i - 12);
-    return (ver << 12) | d;
-  }
-
-  function renderQrSvg(text, label = 'QR code for map share link') {
-    const bytes = new TextEncoder().encode(String(text || ''));
-    let ver = 0;
-    for (let v = 1; v <= 10; v++) {
-      const headerBytes = v < 10 ? 2 : 3;
-      if (bytes.length + headerBytes <= QR_SPEC[v][2]) { ver = v; break; }
-    }
-    if (!ver) return '';
-
-    const [, size, totalData, ecPerBlock, numBlocks, blockLen, align] = QR_SPEC[ver];
-    const bits = [];
-    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-    pushBits(0b0100, 4);
-    pushBits(bytes.length, ver < 10 ? 8 : 16);
-    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
-    const maxBits = totalData * 8;
-    pushBits(0, Math.min(4, maxBits - bits.length));
-    while (bits.length % 8) bits.push(0);
-    const codewords = new Uint8Array(totalData);
-    let cwIdx = 0;
-    for (let i = 0; i < bits.length; i += 8) {
-      let b = 0;
-      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-      codewords[cwIdx++] = b;
-    }
-    const pad = [0xec, 0x11];
-    let pIdx = 0;
-    while (cwIdx < totalData) codewords[cwIdx++] = pad[pIdx++ & 1];
-
-    const dataBlocks = [];
-    const ecBlocks = [];
-    let offset = 0;
-    const longBlocks = totalData % numBlocks;
-    const shortBlocks = numBlocks - longBlocks;
-    for (let b = 0; b < numBlocks; b++) {
-      const len = b < shortBlocks ? blockLen : blockLen + 1;
-      const slice = codewords.slice(offset, offset + len);
-      offset += len;
-      dataBlocks.push(slice);
-      ecBlocks.push(rsEncode(slice, ecPerBlock));
-    }
-
-    const interleaved = [];
-    const maxDataLen = blockLen + (longBlocks ? 1 : 0);
-    for (let i = 0; i < maxDataLen; i++) {
-      for (let b = 0; b < numBlocks; b++) if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
-    }
-    for (let i = 0; i < ecPerBlock; i++) {
-      for (let b = 0; b < numBlocks; b++) interleaved.push(ecBlocks[b][i]);
-    }
-
-    const grid = Array.from({length: size}, () => new Int8Array(size).fill(-1));
-    const reserved = Array.from({length: size}, () => new Uint8Array(size));
-    const setMod = (r, c, v) => {
-      if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = v ? 1 : 0; reserved[r][c] = 1; }
-    };
-
-    const drawFinder = (r0, c0) => {
-      for (let r = -1; r <= 7; r++) {
-        for (let c = -1; c <= 7; c++) {
-          const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
-            (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-          setMod(r0 + r, c0 + c, on);
-        }
-      }
-    };
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    for (let i = 0; i < align.length; i++) {
-      for (let j = 0; j < align.length; j++) {
-        const ar = align[i], ac = align[j];
-        if (reserved[ar][ac]) continue;
-        for (let dr = -2; dr <= 2; dr++) {
-          for (let dc = -2; dc <= 2; dc++) {
-            setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-          }
-        }
-      }
-    }
-
-    for (let i = 8; i < size - 8; i++) {
-      setMod(6, i, (i & 1) === 0);
-      setMod(i, 6, (i & 1) === 0);
-    }
-    setMod(size - 8, 8, 1);
-
-    for (let i = 0; i < 9; i++) {
-      if (!reserved[8][i]) reserved[8][i] = 1;
-      if (!reserved[i][8]) reserved[i][8] = 1;
-    }
-    for (let i = size - 8; i < size; i++) {
-      reserved[8][i] = 1;
-      reserved[i][8] = 1;
-    }
-    if (ver >= 7) {
-      const vBits = bchVersion(ver);
-      for (let i = 0; i < 18; i++) {
-        const bit = (vBits >> i) & 1;
-        const r = Math.floor(i / 3), c = size - 11 + (i % 3);
-        setMod(r, c, bit);
-        setMod(c, r, bit);
-      }
-    }
-
-    const msgBits = [];
-    for (let i = 0; i < interleaved.length; i++) {
-      for (let b = 7; b >= 0; b--) msgBits.push((interleaved[i] >> b) & 1);
-    }
-    let bi = 0, up = true;
-    for (let col = size - 1; col > 0; col -= 2) {
-      if (col === 6) col--;
-      for (let step = 0; step < size; step++) {
-        const r = up ? size - 1 - step : step;
-        for (let dc = 0; dc < 2; dc++) {
-          const c = col - dc;
-          if (!reserved[r][c]) {
-            const bit = bi < msgBits.length ? msgBits[bi++] : 0;
-            grid[r][c] = bit ^ (((r + c) & 1) === 0 ? 1 : 0);
-          }
-        }
-      }
-      up = !up;
-    }
-
-    const fmt = bchFormat(0b01000);
-    const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-    for (let i = 0; i < 15; i++) {
-      const bit = (fmt >> (14 - i)) & 1;
-      const [r1, c1] = fmtCoords1[i];
-      grid[r1][c1] = bit;
-      if (i < 7) grid[size - 1 - i][8] = bit;
-      else grid[8][size - 15 + i] = bit;
-    }
-
-    const qz = 3;
-    const vb = size + qz * 2;
-    let d = '';
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (grid[r][c] === 1) d += `M${c + qz},${r + qz}h1v1h-1z`;
-      }
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="176" height="176" role="img" aria-label="${label.replace(/"/g, '&quot;')}"><rect width="${vb}" height="${vb}" fill="#ffffff" rx="2"/><path d="${d}" fill="#0a0f14"/></svg>`;
-  }
-
-  const ns = (window.LeonidaMap = window.LeonidaMap || {});
-  ns.url = {parseUrlState, serializeUrlState, renderQrSvg};
-  window.LeonidaMapCore = Object.assign(window.LeonidaMapCore || {}, ns.url);
-})();
-
-/* Leonida Map Module: Grid-bucket clustering, concentric ring displacement, spiderfy, Mercator math, and compact marker unpacker. */
-(() => {
-  'use strict';
-
-  const OVERLAP_FROM = 6.0;
-  const SPIDER_TIGHT_AT = 8.0;
-  const CELL_PX = 26;
-  const CELL_PX_STREET = 18;
-  const CLUSTER_CELL_PX = 44;
-  const RING_RAD_PX = 22;
-
-  const xyToLngLat = (x, y) => [
-    x * 360 - 180,
-    (180 / Math.PI) * Math.atan(Math.sinh(Math.PI * (1 - 2 * y)))
-  ];
-
-  const lngLatToXy = (lng, lat) => {
-    const sin = Math.sin((lat * Math.PI) / 180);
-    return [
-      (lng + 180) / 360,
-      0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)
-    ];
-  };
-
-  function tierForZoom(z) {
-    if (z < 1.8) return 0; // Counties + Tier-1 labels
-    if (z < 3.8) return 1; // Counties + labels + colored dots + regional clusters
-    if (z < OVERLAP_FROM) return 2; // Grid clusters + unclustered single pins
-    return 3; // Full pins with O(n) grid-bucket ring displacement / spiderfy (tight street grid at z >= 8)
-  }
-
-  function tierLabel(tier) {
-    if (tier === 0) return 'Counties & regions';
-    if (tier === 1) return 'Overview dots';
-    if (tier === 2) return 'Grid clusters';
-    return 'Displaced pins';
-  }
-
-  // Unpack compact markers.json rows via its dynamic `fields` schema
-  function unpackMarkers(payload) {
-    if (!payload || !Array.isArray(payload.fields) || !Array.isArray(payload.rows)) return null;
-    const f = payload.fields;
-    const idx = {};
-    for (let i = 0; i < f.length; i++) idx[f[i]] = i;
-    const space = Number(payload.coordSpace) || 65536;
-    const cats = payload.categories || {};
-    const places = new Array(payload.rows.length);
-
-    for (let i = 0; i < payload.rows.length; i++) {
-      const r = payload.rows[i];
-      const flags = Number(r[idx.flags] || 0);
-      const ix = r[idx.x];
-      const iy = r[idx.y];
-      const catId = r[idx.cat] || 'other';
-      const cm = cats[catId] || {};
-      const chapter = (flags >> 6) & 7;
-      const isFlagged = !!(flags & 4);
-      const isConfirmed = !!(flags & 1) && !isFlagged;
-      places[i] = {
-        id: r[idx.id],
-        slug: r[idx.slug] || r[idx.id],
-        category: catId,
-        group: cm.group || 'Other',
-        name: r[idx.name] || r[idx.id],
-        x: typeof ix === 'number' ? ix / space : undefined,
-        y: typeof iy === 'number' ? iy / space : undefined,
-        district: r[idx.area] || '',
-        evidence: isConfirmed ? 'confirmed' : 'likely',
-        spoiler: !!(flags & 2),
-        verificationFlags: isFlagged ? ['flagged'] : undefined,
-        interiorSnapped: !!(flags & 8),
-        hasPhoto: !!(flags & 16),
-        origin: (flags & 32) ? 'guide' : 'community',
-        chapter: chapter || undefined,
-        page: r[idx.page] || '',
-        photo: r[idx.photo] || '',
-        subtype: r[idx.sub] || 'other',
-        video: r[idx.vid] || '',
-        description: r[idx.note] || '',
-        source: r[idx.go] || '',
-        _color: cm.color || '#7ff6dd',
-        _icon: cm.icon || 'pin-place',
-      };
-    }
-    return {
-      places,
-      categories: cats,
-      subtypes: payload.subtypes || {},
-      coordSpace: space,
-    };
-  }
-
-  function ringOffsetPx(k, n, baseR = RING_RAD_PX) {
-    if (n <= 1) return [0, 0];
-    if (n <= 8) {
-      const a = (2 * Math.PI * k) / n - Math.PI / 2;
-      const r = Math.max(baseR, (26 * n) / (2 * Math.PI));
-      return [Math.cos(a) * r, Math.sin(a) * r];
-    }
-    const r1 = Math.max(baseR, (26 * 8) / (2 * Math.PI));
-    if (k < 8) {
-      const a = (2 * Math.PI * k) / 8 - Math.PI / 2;
-      return [Math.cos(a) * r1, Math.sin(a) * r1];
-    }
-    const rem = k - 8;
-    const ring2Count = Math.min(14, n - 8);
-    const r2 = Math.max(r1 + 28, (26 * ring2Count) / (2 * Math.PI));
-    if (rem < 14) {
-      const a = (2 * Math.PI * rem) / ring2Count - Math.PI / 2 + 0.22;
-      return [Math.cos(a) * r2, Math.sin(a) * r2];
-    }
-    const rem2 = rem - 14;
-    const ring3Count = Math.max(1, n - 22);
-    const r3 = Math.max(r2 + 28, (26 * ring3Count) / (2 * Math.PI));
-    const a = (2 * Math.PI * rem2) / ring3Count - Math.PI / 2;
-    return [Math.cos(a) * r3, Math.sin(a) * r3];
-  }
-
-  function makePinFeature(place, lng, lat, opts) {
-    const isFound = opts.foundSet.has(place.id);
-    return {
-      type: 'Feature',
-      id: place._featId,
-      geometry: {type: 'Point', coordinates: [lng, lat]},
-      properties: {
-        placeId: place.id,
-        name: opts.displayName(place),
-        icon: opts.iconFor(place),
-        color: opts.colorFor(place),
-        found: isFound,
-        evidence: place.evidence || 'likely',
-        displaced: !!opts.displaced,
-        groupSize: opts.groupSize || 1,
-      },
-    };
-  }
-
-  function layoutGridPins(items, zoom, opts) {
-    const z = Math.max(0, Math.min(9, Number(zoom) || 2.3));
-    const tier = tierForZoom(z);
-    const ws = 512 * Math.pow(2, z);
-    const dots = [];
-    const clusters = [];
-    const markers = [];
-    const spiderLines = [];
-    const spiderCenters = [];
-    let displacedGroups = 0;
-
-    const activeSpiderIds = new Set(opts.activeSpider?.ids || []);
-    const activeSpiderItems = [];
-
-    if (tier <= 1) {
-      for (let i = 0; i < items.length; i++) {
-        const p = items[i];
-        const [lng, lat] = xyToLngLat(p.x, p.y);
-        dots.push({
-          type: 'Feature',
-          id: p._featId,
-          geometry: {type: 'Point', coordinates: [lng, lat]},
-          properties: {
-            placeId: p.id,
-            color: opts.colorFor(p),
-            found: opts.foundSet.has(p.id),
-          },
-        });
-      }
-      if (tier === 0) {
-        return {
-          tier,
-          displacedGroups: 0,
-          dotsFc: {type: 'FeatureCollection', features: dots},
-          clustersFc: {type: 'FeatureCollection', features: []},
-          markersFc: {type: 'FeatureCollection', features: []},
-          spiderLinesFc: {type: 'FeatureCollection', features: []},
-          spiderCentersFc: {type: 'FeatureCollection', features: []},
-        };
-      }
-    }
-
-    const normalItems = [];
-    for (let i = 0; i < items.length; i++) {
-      const p = items[i];
-      if (activeSpiderIds.has(p.id)) activeSpiderItems.push(p);
-      else normalItems.push(p);
-    }
-
-    const cellPx = tier >= 3 ? (z >= SPIDER_TIGHT_AT ? CELL_PX_STREET : CELL_PX) : (tier === 2 ? CLUSTER_CELL_PX : 56);
-    const buckets = new Map();
-    for (let i = 0; i < normalItems.length; i++) {
-      const p = normalItems[i];
-      const gx = Math.floor((p.x * ws) / cellPx);
-      const gy = Math.floor((p.y * ws) / cellPx);
-      const key = gx + ':' + gy;
-      let list = buckets.get(key);
-      if (!list) { list = []; buckets.set(key, list); }
-      list.push(p);
-    }
-
-    let clusterSeq = 1;
-    buckets.forEach((group, cellKey) => {
-      if (group.length === 1) {
-        if (tier >= 2) {
-          const p = group[0];
-          const [lng, lat] = xyToLngLat(p.x, p.y);
-          markers.push(makePinFeature(p, lng, lat, opts));
-        }
-        return;
-      }
-
-      let sx = 0, sy = 0, foundCount = 0;
-      for (let i = 0; i < group.length; i++) {
-        sx += group[i].x;
-        sy += group[i].y;
-        if (opts.foundSet.has(group[i].id)) foundCount++;
-      }
-      const cx = sx / group.length;
-      const cy = sy / group.length;
-      const [clng, clat] = xyToLngLat(cx, cy);
-
-      if (tier >= 3) {
-        displacedGroups++;
-        const centerPxX = cx * ws;
-        const centerPxY = cy * ws;
-        spiderCenters.push({
-          type: 'Feature',
-          geometry: {type: 'Point', coordinates: [clng, clat]},
-          properties: {count: group.length, cellKey},
-        });
-        for (let k = 0; k < group.length; k++) {
-          const p = group[k];
-          const [dx, dy] = ringOffsetPx(k, group.length, RING_RAD_PX);
-          const nx = Math.max(0.0001, Math.min(0.9999, (centerPxX + dx) / ws));
-          const ny = Math.max(0.0001, Math.min(0.9999, (centerPxY + dy) / ws));
-          const [plng, plat] = xyToLngLat(nx, ny);
-          markers.push(makePinFeature(p, plng, plat, {...opts, displaced: true, groupSize: group.length}));
-          spiderLines.push({
-            type: 'Feature',
-            geometry: {type: 'LineString', coordinates: [[clng, clat], [plng, plat]]},
-            properties: {placeId: p.id},
-          });
-        }
-      } else {
-        clusters.push({
-          type: 'Feature',
-          id: 500000 + clusterSeq++,
-          geometry: {type: 'Point', coordinates: [clng, clat]},
-          properties: {
-            cluster: true,
-            cellKey,
-            point_count: group.length,
-            foundCount,
-            cx,
-            cy,
-            memberIds: group.map(p => p.id).join(','),
-          },
-        });
-      }
-    });
-
-    if (activeSpiderItems.length >= 2) {
-      displacedGroups++;
-      const cx = opts.activeSpider.cx ?? (activeSpiderItems.reduce((a, p) => a + p.x, 0) / activeSpiderItems.length);
-      const cy = opts.activeSpider.cy ?? (activeSpiderItems.reduce((a, p) => a + p.y, 0) / activeSpiderItems.length);
-      const [clng, clat] = xyToLngLat(cx, cy);
-      const centerPxX = cx * ws;
-      const centerPxY = cy * ws;
-      spiderCenters.push({
-        type: 'Feature',
-        geometry: {type: 'Point', coordinates: [clng, clat]},
-        properties: {count: activeSpiderItems.length, active: true},
-      });
-      for (let k = 0; k < activeSpiderItems.length; k++) {
-        const p = activeSpiderItems[k];
-        const [dx, dy] = ringOffsetPx(k, activeSpiderItems.length, RING_RAD_PX + 4);
-        const nx = Math.max(0.0001, Math.min(0.9999, (centerPxX + dx) / ws));
-        const ny = Math.max(0.0001, Math.min(0.9999, (centerPxY + dy) / ws));
-        const [plng, plat] = xyToLngLat(nx, ny);
-        markers.push(makePinFeature(p, plng, plat, {...opts, displaced: true, groupSize: activeSpiderItems.length}));
-        spiderLines.push({
-          type: 'Feature',
-          geometry: {type: 'LineString', coordinates: [[clng, clat], [plng, plat]]},
-          properties: {placeId: p.id, active: true},
-        });
-      }
-    } else if (activeSpiderItems.length === 1) {
-      const p = activeSpiderItems[0];
-      const [lng, lat] = xyToLngLat(p.x, p.y);
-      markers.push(makePinFeature(p, lng, lat, opts));
-    }
-
-    return {
-      tier,
-      displacedGroups,
-      dotsFc: {type: 'FeatureCollection', features: dots},
-      clustersFc: {type: 'FeatureCollection', features: clusters},
-      markersFc: {type: 'FeatureCollection', features: markers},
-      spiderLinesFc: {type: 'FeatureCollection', features: spiderLines},
-      spiderCentersFc: {type: 'FeatureCollection', features: spiderCenters},
-    };
-  }
-
-  const ns = (window.LeonidaMap = window.LeonidaMap || {});
-  ns.cluster = {
-    OVERLAP_FROM,
-    SPIDER_TIGHT_AT,
-    CELL_PX,
-    CELL_PX_STREET,
-    CLUSTER_CELL_PX,
-    RING_RAD_PX,
-    xyToLngLat,
-    lngLatToXy,
-    tierForZoom,
-    tierLabel,
-    unpackMarkers,
-    layoutGridPins,
-  };
-  window.LeonidaMapCore = Object.assign(window.LeonidaMapCore || {}, ns.cluster);
-})();
-
-/* Leonida Map Module: Layer stack order, theme/visibility sync, feature-state found/hide sync, and styleimagemissing SDF resolver. */
-(() => {
-  'use strict';
-
-  const LAYER_ORDER = [
-    'ocean-bg',
-    'basemap-night-layer', 'basemap-day-layer',
-    'basemap-relief-night', 'basemap-relief-day',
-    'detail-surfaces-fill',
-    'counties-fill', 'counties-border',
-    'detail-buildings-fill', 'detail-buildings-line',
-    'detail-roads-minor', 'detail-roads-street', 'detail-roads-main', 'detail-roads-highway',
-    'markers-heat-layer',
-    'labels-tier-1', 'labels-tier-2', 'detail-building-labels',
-    'markers-dots',
-    'detail-camps-fill', 'detail-camps-outline',
-    'interiors-clusters', 'interiors-cluster-count', 'interiors-highlight', 'interiors-unclustered',
-    'spider-lines', 'spider-centers',
-    'clusters-circle', 'clusters-count',
-    'pins-highlight', 'pins-unclustered',
-    'detail-camps-labels',
-    'hunt-route-line', 'hunt-route-stop-circle', 'hunt-route-stop-num',
-  ];
-
-  function registerMissingImages(glMap) {
-    glMap.on('styleimagemissing', event => {
-      const id = event && event.id;
-      if (!id || glMap.hasImage(id)) return;
-      const size = 48;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const isSdf = id.startsWith('sdf-');
-      ctx.clearRect(0, 0, size, size);
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.38, 0, Math.PI * 2);
-      ctx.fillStyle = isSdf ? '#ffffff' : (id.startsWith('cl-') ? '#1f425a' : '#ff6b8b');
-      ctx.fill();
-      if (!isSdf) {
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#0b1824';
-        ctx.stroke();
-        const numMatch = /^(?:cl-|nbo-)(\d+\+?)$/.exec(id);
-        if (numMatch) {
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 18px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(numMatch[1], size / 2, size / 2 + 1);
-        }
-      }
-      const imgData = ctx.getImageData(0, 0, size, size);
-      try {
-        glMap.addImage(id, {width: size, height: size, data: imgData.data}, {pixelRatio: 2, sdf: isSdf});
-      } catch (_) {}
-    });
-  }
-
-  function syncThemeLayers(glMap, isDay, showRelief, oceanColors) {
-    const vis = (id, on) => { if (glMap.getLayer(id)) glMap.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
-    const setPaint = (id, prop, val) => { if (glMap.getLayer(id)) try { glMap.setPaintProperty(id, prop, val); } catch (_) {} };
-    vis('basemap-night-layer', !isDay);
-    vis('basemap-day-layer', isDay);
-    vis('basemap-relief-night', !isDay && showRelief);
-    vis('basemap-relief-day', isDay && showRelief);
-    setPaint('ocean-bg', 'background-color', isDay ? (oceanColors?.day || '#025a8e') : (oceanColors?.night || '#030a1a'));
-    setPaint('detail-roads-highway', 'line-color', isDay ? '#9b5d00' : '#f5d49f');
-    setPaint('detail-roads-main', 'line-color', isDay ? '#334c5c' : '#d7e3eb');
-    setPaint('detail-roads-street', 'line-color', isDay ? '#466173' : '#b7ccd8');
-    setPaint('detail-roads-minor', 'line-color', isDay ? '#5b7485' : '#9fb5c2');
-    setPaint('detail-buildings-fill', 'fill-color', isDay ? '#263f54' : '#c7dcf0');
-    setPaint('detail-buildings-line', 'line-color', isDay ? '#1f384c' : '#9fc8e8');
-    setPaint('detail-camps-outline', 'line-color', isDay ? '#d49a00' : '#ffd23f');
-    setPaint('detail-camps-fill', 'fill-color', isDay ? '#e6a800' : '#ffd23f');
-    setPaint('labels-tier-1', 'text-color', isDay ? '#071b2b' : '#e9f6ff');
-    setPaint('labels-tier-1', 'text-halo-color', isDay ? '#e6f4fc' : '#06111c');
-    setPaint('labels-tier-2', 'text-color', isDay ? '#122b3e' : '#bfd9ea');
-    setPaint('labels-tier-2', 'text-halo-color', isDay ? '#e6f4fc' : '#06111c');
-  }
-
-  function syncLayerVisibility(glMap, f) {
-    const vis = (id, on) => { if (glMap.getLayer(id)) glMap.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
-    vis('basemap-relief-night', !f.isDay && f.showRelief);
-    vis('basemap-relief-day', f.isDay && f.showRelief);
-    vis('markers-heat-layer', f.showHeat);
-    vis('labels-tier-1', f.showLbls);
-    vis('labels-tier-2', f.showLbls);
-    vis('detail-surfaces-fill', f.showSurfs);
-    vis('detail-buildings-fill', f.showBldgs);
-    vis('detail-buildings-line', f.showBldgs);
-    vis('detail-building-labels', f.showBldgs && f.showLbls);
-    vis('detail-roads-highway', f.showRoads);
-    vis('detail-roads-main', f.showRoads);
-    vis('detail-roads-street', f.showRoads);
-    vis('detail-roads-minor', f.showRoads);
-    vis('detail-camps-fill', f.showCamps);
-    vis('detail-camps-outline', f.showCamps);
-    vis('detail-camps-labels', f.showCamps && f.showLbls);
-    vis('interiors-clusters', f.showInts);
-    vis('interiors-cluster-count', f.showInts);
-    vis('interiors-highlight', f.showInts);
-    vis('interiors-unclustered', f.showInts);
-  }
-
-  function syncFeatureStates(glMap, foundSet, hideFound, idToNum, numToPlace, glFoundIds, glHiddenIds) {
-    const sources = ['markers', 'markers-dots'];
-    glFoundIds.forEach(nid => {
-      const place = numToPlace.get(nid);
-      if (!place || !foundSet.has(place.id)) {
-        sources.forEach(s => { try { glMap.setFeatureState({source: s, id: nid}, {found: false, hide: false}); } catch (_) {} });
-        glFoundIds.delete(nid);
-        glHiddenIds.delete(nid);
-      }
-    });
-    foundSet.forEach(id => {
-      const nid = idToNum.get(id);
-      if (nid) {
-        sources.forEach(s => { try { glMap.setFeatureState({source: s, id: nid}, {found: true, hide: hideFound}); } catch (_) {} });
-        glFoundIds.add(nid);
-        if (hideFound) glHiddenIds.add(nid);
-        else glHiddenIds.delete(nid);
-      }
-    });
-  }
-
-  const ns = (window.LeonidaMap = window.LeonidaMap || {});
-  ns.layers = {LAYER_ORDER, registerMissingImages, syncThemeLayers, syncLayerVisibility, syncFeatureStates};
-  window.LeonidaMapCore = Object.assign(window.LeonidaMapCore || {}, ns.layers);
-})();
-
 (async () => {
   'use strict';
   const map = document.getElementById('field-map');
@@ -1163,82 +273,86 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
     });
   }
   async function reconcileProgressDb() {
-    const db = await openProgressDb();
-    if (!db) return;
-    idb = db;
-    await new Promise(resolve => {
-      try {
-        const tx = db.transaction(['progress', 'meta'], 'readonly');
-        const rowsReq = tx.objectStore('progress').getAll();
-        const metaReq = tx.objectStore('meta').get('updatedAt');
-        tx.oncomplete = () => {
-          const rows = rowsReq.result || [];
-          const idbStamp = Number(metaReq.result?.value) || (rows.length ? Math.max(...rows.map(r => Number(r.at) || 1)) : 0);
-          const hasLocalProgress = found.size > 0 || favorites.size > 0 || Object.values(notes).some(v => typeof v === 'string' && v.length > 0);
-          if (idbStamp > progressUpdatedAt && rows.length) {
-            found.clear();
-            favorites.clear();
-            Object.keys(notes).forEach(k => delete notes[k]);
-            rows.forEach(row => {
-              if (!row?.id || !validTrackId(row.id)) return;
-              if (row.found) found.add(row.id);
-              if (row.favorite) favorites.add(row.id);
-              if (typeof row.note === 'string' && row.note) notes[row.id] = row.note;
-            });
-            progressUpdatedAt = idbStamp;
-            writeLocalProgress();
-          } else if (progressUpdatedAt > idbStamp || (hasLocalProgress && !rows.length)) {
-            if (!progressUpdatedAt) { progressUpdatedAt = Date.now(); writeLocalProgress(); }
-            syncIdbAll(progressUpdatedAt);
-          }
-          resolve();
-        };
-        tx.onerror = () => resolve();
-      } catch (_) { resolve(); }
-    });
-    // One-time import of any legacy /map-v2 IndexedDB ('vlad-gta6-map-v1' -> kv/'found'), then clear it so unmarks never resurrect
-    if (!state.v2Migrated && 'indexedDB' in window && location.protocol !== 'file:') {
+    return withProgressLock(async () => {
+      const db = await openProgressDb();
+      if (!db) return;
+      idb = db;
+      let needSyncIdb = false;
       await new Promise(resolve => {
         try {
-          const req = indexedDB.open('vlad-gta6-map-v1');
-          req.onupgradeneeded = () => { try { req.transaction.abort(); } catch (_) {} };
-          req.onsuccess = () => {
-            const v2db = req.result;
-            if (!v2db.objectStoreNames.contains('kv')) {
-              state.v2Migrated = true;
+          const tx = db.transaction(['progress', 'meta'], 'readonly');
+          const rowsReq = tx.objectStore('progress').getAll();
+          const metaReq = tx.objectStore('meta').get('updatedAt');
+          tx.oncomplete = () => {
+            const rows = rowsReq.result || [];
+            const idbStamp = Number(metaReq.result?.value) || (rows.length ? Math.max(...rows.map(r => Number(r.at) || 1)) : 0);
+            const hasLocalProgress = found.size > 0 || favorites.size > 0 || Object.values(notes).some(v => typeof v === 'string' && v.length > 0);
+            if (idbStamp > progressUpdatedAt) {
+              found.clear();
+              favorites.clear();
+              Object.keys(notes).forEach(k => delete notes[k]);
+              rows.forEach(row => {
+                if (!row?.id || !validTrackId(row.id)) return;
+                if (row.found) found.add(row.id);
+                if (row.favorite) favorites.add(row.id);
+                if (typeof row.note === 'string' && row.note) notes[row.id] = row.note;
+              });
+              progressUpdatedAt = idbStamp;
               writeLocalProgress();
-              v2db.close();
-              resolve();
-              return;
+            } else if (progressUpdatedAt > idbStamp || (idbStamp === 0 && hasLocalProgress && !rows.length)) {
+              if (!progressUpdatedAt) { progressUpdatedAt = Date.now(); writeLocalProgress(); }
+              needSyncIdb = true;
             }
-            try {
-              const tx = v2db.transaction('kv', 'readwrite');
-              const kv = tx.objectStore('kv');
-              const g = kv.get('found');
-              g.onsuccess = () => {
-                let added = false;
-                // Only import legacy untimestamped v2 finds when no newer authoritative main snapshot exists
-                if (progressUpdatedAt === 0 && Array.isArray(g.result)) {
-                  g.result.forEach(id => {
-                    const sid = String(id);
-                    if (validTrackId(sid) && !found.has(sid)) { found.add(sid); added = true; }
-                  });
-                }
-                try { kv.delete('found'); kv.delete('updatedAt'); } catch (_) {}
-                state.v2Migrated = true;
-                if (added) progressUpdatedAt = Date.now();
-                writeLocalProgress();
-                if (added) syncIdbAll(progressUpdatedAt);
-              };
-              tx.oncomplete = () => { v2db.close(); resolve(); };
-              tx.onerror = () => { v2db.close(); resolve(); };
-              tx.onabort = () => { v2db.close(); resolve(); };
-            } catch (_) { v2db.close(); resolve(); }
+            resolve();
           };
-          req.onerror = () => resolve();
+          tx.onerror = () => resolve();
         } catch (_) { resolve(); }
       });
-    }
+      if (needSyncIdb) await syncIdbAll(progressUpdatedAt);
+      // One-time import of any legacy /map-v2 IndexedDB ('vlad-gta6-map-v1' -> kv/'found'), then clear it so unmarks never resurrect
+      if (!state.v2Migrated && 'indexedDB' in window && location.protocol !== 'file:') {
+        let added = false;
+        await new Promise(resolve => {
+          try {
+            const req = indexedDB.open('vlad-gta6-map-v1');
+            req.onupgradeneeded = () => { try { req.transaction.abort(); } catch (_) {} };
+            req.onsuccess = () => {
+              const v2db = req.result;
+              if (!v2db.objectStoreNames.contains('kv')) {
+                state.v2Migrated = true;
+                writeLocalProgress();
+                v2db.close();
+                resolve();
+                return;
+              }
+              try {
+                const tx = v2db.transaction('kv', 'readwrite');
+                const kv = tx.objectStore('kv');
+                const g = kv.get('found');
+                g.onsuccess = () => {
+                  // Only import legacy untimestamped v2 finds when no newer authoritative main snapshot exists
+                  if (progressUpdatedAt === 0 && Array.isArray(g.result)) {
+                    g.result.forEach(id => {
+                      const sid = String(id);
+                      if (validTrackId(sid) && !found.has(sid)) { found.add(sid); added = true; }
+                    });
+                  }
+                  try { kv.delete('found'); kv.delete('updatedAt'); } catch (_) {}
+                  state.v2Migrated = true;
+                  if (added) progressUpdatedAt = Date.now();
+                  writeLocalProgress();
+                };
+                tx.oncomplete = () => { v2db.close(); resolve(); };
+                tx.onerror = () => { v2db.close(); resolve(); };
+                tx.onabort = () => { v2db.close(); resolve(); };
+              } catch (_) { v2db.close(); resolve(); }
+            };
+            req.onerror = () => resolve();
+          } catch (_) { resolve(); }
+        });
+        if (added) await syncIdbAll(progressUpdatedAt);
+      }
+    });
   }
 
   const hasPhoto = place => !!place.hasPhoto || !!place.photo || !!place.rich?.querySelector('img');
@@ -1425,9 +539,15 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
   }
   function applyDelta(delta) {
     if (!delta || !delta.id) return;
-    if (delta.found) found.add(delta.id); else found.delete(delta.id);
-    if (delta.fav) favorites.add(delta.id); else favorites.delete(delta.id);
-    if (delta.note) notes[delta.id] = delta.note; else delete notes[delta.id];
+    if ('found' in delta) {
+      if (delta.found) found.add(delta.id); else found.delete(delta.id);
+    }
+    if ('fav' in delta) {
+      if (delta.fav) favorites.add(delta.id); else favorites.delete(delta.id);
+    }
+    if ('note' in delta) {
+      if (delta.note) notes[delta.id] = delta.note; else delete notes[delta.id];
+    }
   }
   function mergeNewerStorage(delta = null) {
     const latest = readStoredState();
@@ -1480,15 +600,20 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
       } catch (_) { resolve(); }
     });
   }
-  function persistProgress(changedId = null, fullReplace = false) {
-    const delta = changedId && !fullReplace
-      ? {
-          id: changedId,
-          found: found.has(changedId),
-          fav: favorites.has(changedId),
-          note: typeof notes[changedId] === 'string' ? notes[changedId] : ''
-        }
-      : null;
+  function persistProgress(changedId = null, fullReplace = false, fields = null) {
+    let delta = null;
+    if (changedId && !fullReplace) {
+      delta = {id: changedId};
+      if (fields && typeof fields === 'object') {
+        if ('found' in fields) delta.found = Boolean(fields.found);
+        if ('fav' in fields) delta.fav = Boolean(fields.fav);
+        if ('note' in fields) delta.note = typeof fields.note === 'string' ? fields.note : '';
+      } else {
+        delta.found = found.has(changedId);
+        delta.fav = favorites.has(changedId);
+        delta.note = typeof notes[changedId] === 'string' ? notes[changedId] : '';
+      }
+    }
     const snapshotAll = fullReplace
       ? {found: new Set(found), favorites: new Set(favorites), notes: {...notes}}
       : null;
@@ -1504,8 +629,10 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
       }
       progressUpdatedAt = Math.max(Date.now(), progressUpdatedAt + 1);
       writeLocalProgress();
-      if (delta && !fullReplace) await syncIdbAll(progressUpdatedAt);
-      else await syncIdbAll(progressUpdatedAt);
+      await syncIdbAll(progressUpdatedAt);
+      if (active && delta && active.id === delta.id) {
+        try { renderDetail(active); } catch (_) {}
+      }
     }).catch(() => {});
     return true;
   }
@@ -1845,8 +972,9 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
   function tracker(place, container) {
     const actions = element('div', undefined, 'fm-place-actions');
     const foundButton = button(found.has(place.id) ? 'Found ✓' : 'Mark found', event => {
-      found.has(place.id) ? found.delete(place.id) : found.add(place.id);
-      persistProgress(place.id);
+      const wantFound = !found.has(place.id);
+      if (wantFound) found.add(place.id); else found.delete(place.id);
+      persistProgress(place.id, false, {found: wantFound});
       applyFilters(place, {skipPersist: true});
       if (event.detail === 0) restoreTrackerFocus(place.id, 'found');
     });
@@ -1854,8 +982,9 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
     foundButton.setAttribute('aria-pressed', String(found.has(place.id)));
 
     const favoriteButton = button(favorites.has(place.id) ? 'Saved ★' : 'Save place', event => {
-      favorites.has(place.id) ? favorites.delete(place.id) : favorites.add(place.id);
-      persistProgress(place.id);
+      const wantFav = !favorites.has(place.id);
+      if (wantFav) favorites.add(place.id); else favorites.delete(place.id);
+      persistProgress(place.id, false, {fav: wantFav});
       applyFilters(place, {skipPersist: true});
       if (event.detail === 0) restoreTrackerFocus(place.id, 'favorite');
     });
@@ -1885,9 +1014,10 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
     const noteStatus = element('small', 'Notes save locally (IndexedDB + vlad-gta6-map-v1)', 'fm-note-status');
     noteStatus.setAttribute('role', 'status');
     const saveNote = () => {
-      if (note.value) notes[place.id] = note.value;
+      const nextNote = note.value || '';
+      if (nextNote) notes[place.id] = nextNote;
       else delete notes[place.id];
-      noteStatus.textContent = persistProgress(place.id) ? 'Saved on this device' : 'Kept for this visit only. Export JSON to keep a copy.';
+      noteStatus.textContent = persistProgress(place.id, false, {note: nextNote}) ? 'Saved on this device' : 'Kept for this visit only. Export JSON to keep a copy.';
     };
     note.addEventListener('input', saveNote);
     note.addEventListener('change', saveNote);
@@ -2731,7 +1861,7 @@ const ds=[...document.querySelectorAll('details')];let states=[];if($('printBtn'
       const current = stops.find(p => p.id === active?.id) || stops.find(p => !found.has(p.id));
       if (current && !found.has(current.id)) {
         found.add(current.id);
-        persistProgress(current.id);
+        persistProgress(current.id, false, {found: true});
       }
       const nextStop = stops.find(p => !found.has(p.id) && p.id !== current?.id);
       if (nextStop) {

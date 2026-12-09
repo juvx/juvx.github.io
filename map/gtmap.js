@@ -185,6 +185,7 @@
       }
 
       let migrated = false;
+      const mainWinsLs = hasMain && mainAt > lsAt;
       if (allowV2Migrate && !ls?.v2Migrated) {
         const legacyIds = await this.migrateLegacyV2Once();
         // Only merge legacy untimestamped v2 finds when no newer authoritative snapshot exists;
@@ -192,7 +193,7 @@
         if (legacyIds.length && snapAt === 0) {
           legacyIds.forEach(id => snapFound.add(id));
           migrated = true;
-        } else if (ls) {
+        } else if (ls && !mainWinsLs) {
           this.writeLS({v2Migrated: true});
         }
       }
@@ -207,6 +208,15 @@
       if (migrated) {
         snap.at = Math.max(Date.now(), snapAt + 1);
         await this.writeSnapshot(snap);
+      } else if (allowV2Migrate && mainWinsLs) {
+        this.writeLS({
+          found: [...snapFound],
+          favorites: [...snapFavs],
+          notes: {...snapNotes},
+          spoilerGate: snap.spoilerGate,
+          progressUpdatedAt: snapAt,
+          v2Migrated: true,
+        });
       }
       return snap;
     },
@@ -267,7 +277,6 @@
         const snap = await this.readSnapshot(false);
         if (wantFound) snap.found.add(id);
         else snap.found.delete(id);
-        snap.spoilerGate = spoilerGate;
         snap.at = Math.max(Date.now(), snap.at + 1);
         await this.writeSnapshot(snap);
         return snap.found;
@@ -896,7 +905,7 @@
       fetch(BASE + '/assets/data.json'),
       fetch(BASE + '/assets/camps.geojson'),
       fetch(BASE + '/assets/style.json'),
-      store.readSnapshot(true),
+      store.withLock(() => store.readSnapshot(true)),
     ]);
     data = await dataRes.json();
     const campsFc = await campsRes.json();
