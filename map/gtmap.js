@@ -44,6 +44,10 @@
   const lbImg = $('#lb-img');
   const lbCap = $('#lb-cap');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phone layout: narrow screens, plus phones held sideways (wide but very short). Keep in
+  // step with the matching @media rule in gtmap.css.
+  const compactMq = window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+  const isCompact = () => compactMq.matches;
 
   // 256x256 crisp vector icon paths for canvas Path2D & inline SVG pin badges
   const ICONS = {
@@ -474,6 +478,8 @@
   let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = true;
   const vecLayers = {camps: true, rails: true, routes: true, coast: true, buildings: true, streets: true};
   let streetsLoaded = false;
+  let layoutDataVersion = 0;
+  let wasmCore = null;
   let activePlaceId = '', activePreset = '', lastLayoutKey = '', spiderRunCount = 0, lastDisplaced = 0, lastSpokes = 0;
   let hoveredCountyId = null, snappedPinId = '', wakeLockSent = null, toastTimer = 0;
   let lbItems = [], lbIdx = 0;
@@ -854,8 +860,32 @@
     return p;
   }
 
-  function syncURL() {
+  // Safari throws SecurityError after 100 history.replaceState() calls in 10 s. An exception
+  // inside a MapLibre zoomend/moveend listener leaves its render queue stuck, which froze the
+  // map for good. So URL writes are coalesced (at most one every URL_SYNC_MS), skipped when
+  // nothing changed, and can never throw into the caller.
+  const URL_SYNC_MS = 450;
+  let urlSyncTimer = 0, urlSyncLast = 0;
+  function writeURL(next) {
+    if (next === location.pathname + location.search + location.hash) return;
+    try {
+      history.replaceState(null, '', next);
+    } catch {
+      // Over the browser's history budget: keep the current URL, the next sync retries.
+    }
+  }
+  function syncURL(immediate = false) {
     if (!ready) return;
+    const wait = immediate ? 0 : Math.max(0, URL_SYNC_MS - (performance.now() - urlSyncLast));
+    clearTimeout(urlSyncTimer);
+    if (wait <= 0) { syncURLNow(); return; }
+    urlSyncTimer = setTimeout(syncURLNow, wait);
+  }
+  function syncURLNow() {
+    clearTimeout(urlSyncTimer);
+    urlSyncTimer = 0;
+    if (!ready) return;
+    urlSyncLast = performance.now();
     const p = currentFilterQuery();
     if (map && !legacyMode) {
       const c = map.getCenter();
@@ -869,7 +899,7 @@
       if (legacyMode) ordered.set('legacy', '1');
       if (activePlaceId) ordered.set('place', activePlaceId);
       const qs = ordered.toString();
-      history.replaceState(null, '', BASE + (qs ? '/?' + qs : '/'));
+      writeURL(BASE + (qs ? '/?' + qs : '/'));
       return;
     }
     if (!isDayActive()) p.set('theme', 'night');
@@ -879,7 +909,7 @@
     if (legacyMode) p.set('legacy', '1');
     if (activePlaceId) p.set('place', activePlaceId);
     const qs = p.toString();
-    history.replaceState(null, '', BASE + (qs ? '/?' + qs : '/'));
+    writeURL(BASE + (qs ? '/?' + qs : '/'));
   }
 
   function isVisible(f) {
@@ -909,7 +939,7 @@
   function recenterMap(animate = true) {
     if (!map || legacyMode || !data) return;
     const ib = data.islandBounds || [-115.2, -55.4, -36.0, 56.2];
-    const mob = window.innerWidth <= 760;
+    const mob = isCompact();
     const leftOpen = !mob && (filters.classList.contains('open') || !routePanel.hidden);
     const pad = mob
       ? {top: 50, bottom: 46, left: 10, right: 12}
@@ -1060,24 +1090,156 @@
     });
   }
 
-  // O(n) grid-bucket ring displacement + spiderfy spokes above SPIDER_AT (zoom 7.2) + tiered overlap rules
-  function layoutMarkers(force = false) {
-    if (!ready) return;
-    updateProgressUI();
-    renderChips();
-    syncDockActive();
-    if (legacyMode) { renderLegacyPins(); return; }
-    if (!map) return;
+  // Rust core (rust/leonida -> assets/leonida.wasm): ranked catalog search and pin fan-out.
+  // It is optional: every caller keeps a JS path, so a blocked or failed download only costs
+  // a little speed and never breaks the map.
+  async function loadWasmCore() {
+    if (typeof WebAssembly !== 'object' || typeof TextEncoder !== 'function') return null;
+    try {
+      const res = await fetch(BASE + '/assets/leonida.wasm' + ASSET_Q);
+      if (!res.ok) return null;
+      const {instance} = await WebAssembly.instantiate(await res.arrayBuffer(), {});
+      const x = instance.exports;
+      if (typeof x.lc_version !== 'function' || x.lc_version() !== 1) return null;
+      const enc = new TextEncoder();
+      const put = bytes => {
+        const ptr = x.lc_alloc(bytes.length);
+        new Uint8Array(x.memory.buffer, ptr, bytes.length).set(bytes);
+        return ptr;
+      };
+      return {
+        // lines[i] = lower-cased "name\tother text" for catalog record i
+        loadSearch(lines) {
+          const bytes = enc.encode(lines.join('\n'));
+          const ptr = put(bytes);
+          const count = x.search_load(ptr, bytes.length);
+          x.lc_free(ptr, bytes.length);
+          return count === lines.length;
+        },
+        search(term, limit) {
+          const qb = enc.encode(term);
+          const qp = put(qb);
+          const op = x.lc_alloc(limit * 4);
+          const n = x.search_query(qp, qb.length, limit, op);
+          const out = Array.from(new Uint32Array(x.memory.buffer, op, n));
+          x.lc_free(qp, qb.length);
+          x.lc_free(op, limit * 4);
+          return out;
+        },
+        layout(base, worldPx, cellPx, spread) {
+          const n = base.length;
+          if (!n) return {ll: new Float64Array(0), groupOf: new Uint32Array(0), centres: []};
+          const maxGroups = Math.max(1, n >> 1);
+          const inP = x.lc_alloc(n * 16), llP = x.lc_alloc(n * 16), gP = x.lc_alloc(n * 4), cP = x.lc_alloc(maxGroups * 24);
+          const xy = new Float64Array(x.memory.buffer, inP, n * 2);
+          for (let i = 0; i < n; i++) {
+            const pr = base[i].properties;
+            xy[i * 2] = pr.x / UNIT;
+            xy[i * 2 + 1] = pr.y / UNIT;
+          }
+          const groups = x.pins_layout(inP, n, worldPx, cellPx, spread ? 1 : 0, llP, gP, cP);
+          // Views are created after the call: growing wasm memory detaches older ones.
+          const ll = new Float64Array(x.memory.buffer, llP, n * 2).slice();
+          const groupOf = new Uint32Array(x.memory.buffer, gP, n).slice();
+          const cv = new Float64Array(x.memory.buffer, cP, groups * 3);
+          const centres = [];
+          for (let g = 0; g < groups; g++) centres.push([cv[g * 3], cv[g * 3 + 1], cv[g * 3 + 2]]);
+          x.lc_free(inP, n * 16); x.lc_free(llP, n * 16); x.lc_free(gP, n * 4); x.lc_free(cP, maxGroups * 24);
+          return {ll, groupOf, centres};
+        },
+      };
+    } catch {
+      return null;
+    }
+  }
 
-    const z = map.getZoom();
+  // Everything about the pin layout that depends on zoom or global toggles. When this key is
+  // unchanged, a zoom needs no marker work at all.
+  function layoutKeyFor(z) {
     const allowOverlap = !groupPins && z >= OVERLAP_AT;
     const spiderOn = !groupPins && z >= SPIDER_AT;
-    const bucketKey = [
+    return [
       groupPins ? 'g1' : 'g0',
       allowOverlap ? 'o1' : 'o0',
       spiderOn ? 's:' + Math.round(z * 2) / 2 : 's0',
       spoilerGate ? 'sp1' : 'sp0',
     ].join('|');
+  }
+
+  // Fan-out positions for pins sharing a 24 px screen cell. Rust (leonida.wasm) when loaded,
+  // otherwise the same algorithm in JS. Returns lng/lat per feature plus group centres.
+  const SPIDER_CELL_PX = 24;
+  function computePinLayout(base, z, spiderOn) {
+    const n = base.length;
+    const ws = 512 * Math.pow(2, z);
+    if (wasmCore) {
+      try { return wasmCore.layout(base, ws, SPIDER_CELL_PX, spiderOn); } catch { wasmCore = null; }
+    }
+
+    const ll = new Float64Array(n * 2);
+    const groupOf = new Uint32Array(n);
+    const centres = [];
+    for (let i = 0; i < n; i++) {
+      const pr = base[i].properties;
+      const c = toLL(pr.x, pr.y);
+      ll[i * 2] = c[0];
+      ll[i * 2 + 1] = c[1];
+    }
+    if (!spiderOn) return {ll, groupOf, centres};
+    const cells = new Map();
+    for (let i = 0; i < n; i++) {
+      const pr = base[i].properties;
+      const px = (pr.x / UNIT) * ws;
+      const py = (pr.y / UNIT) * ws;
+      const k = Math.floor(px / SPIDER_CELL_PX) + ':' + Math.floor(py / SPIDER_CELL_PX);
+      let list = cells.get(k);
+      if (!list) { list = []; cells.set(k, list); }
+      list.push({i, px, py});
+    }
+    cells.forEach(list => {
+      const m = list.length;
+      if (m < 2) return;
+      let sx = 0, sy = 0;
+      for (let j = 0; j < m; j++) { sx += list[j].px; sy += list[j].py; }
+      const cx = sx / m, cy = sy / m;
+      const cll = toLL((cx / ws) * UNIT, (cy / ws) * UNIT);
+      centres.push([cll[0], cll[1], m]);
+      const gid = centres.length;
+      const inner = Math.min(8, m);
+      const r1 = Math.max(20, (SPIDER_CELL_PX * inner) / (2 * Math.PI));
+      for (let j = 0; j < m; j++) {
+        let r = r1, ang = (2 * Math.PI * j) / inner - Math.PI / 2;
+        if (j >= 8) {
+          const ring2 = Math.max(1, m - 8);
+          r = Math.max(r1 + SPIDER_CELL_PX, (SPIDER_CELL_PX * ring2) / (2 * Math.PI));
+          ang = (2 * Math.PI * (j - 8)) / ring2 - Math.PI / 2 + 0.25;
+        }
+        const nx = Math.max(0.0001, Math.min(0.9999, (cx + r * Math.cos(ang)) / ws));
+        const ny = Math.max(0.0001, Math.min(0.9999, (cy + r * Math.sin(ang)) / ws));
+        const out = toLL(nx * UNIT, ny * UNIT);
+        ll[list[j].i * 2] = out[0];
+        ll[list[j].i * 2 + 1] = out[1];
+        groupOf[list[j].i] = gid;
+      }
+    });
+    return {ll, groupOf, centres};
+  }
+
+  // Pin positions currently held by the 'markers' source, by feature id. Lets a zoom-only
+  // relayout send just the pins that moved instead of re-uploading the whole catalog.
+  let shownPins = new Map();
+  let shownPinsSig = '';
+
+  // Grid-bucket ring displacement + spiderfy spokes above SPIDER_AT (zoom 7.2) + tiered overlap rules
+  function layoutMarkers(force = false) {
+    if (!ready) return;
+    if (legacyMode) { updateProgressUI(); renderChips(); syncDockActive(); renderLegacyPins(); return; }
+    if (!map) return;
+
+    const z = map.getZoom();
+    const allowOverlap = !groupPins && z >= OVERLAP_AT;
+    const spiderOn = !groupPins && z >= SPIDER_AT;
+    const bucketKey = layoutKeyFor(z);
 
     // Sync Group Pins vs "Nothing Hides" layer visibility cleanly (zero double-rendering!)
     if (map.getLayer('clusters')) map.setLayoutProperty('clusters', 'visibility', groupPins ? 'visible' : 'none');
@@ -1088,79 +1250,78 @@
       map.setLayoutProperty('pins', 'icon-allow-overlap', groupPins ? true : allowOverlap);
     }
 
-    if (!force && bucketKey === lastLayoutKey) {
-      applyFeatureStates();
-      renderSelectedRing();
-      renderSavedRing();
-      return;
-    }
+    if (!force && bucketKey === lastLayoutKey) return;
     lastLayoutKey = bucketKey;
     spiderRunCount++;
 
-    const base = buildBaseFeatures();
-    renderHeatLayer(base);
-    // Preload all needed canvas pin badge sprites synchronously so MapLibre paints in one frame
-    for (let i = 0; i < base.length; i++) {
-      ensurePinImage(map, base[i].properties.img);
+    if (force) {
+      updateProgressUI();
+      renderChips();
+      syncDockActive();
     }
+
+    const base = buildBaseFeatures();
+    const {ll, groupOf, centres} = computePinLayout(base, z, spiderOn);
 
     const spiderLines = [];
-    const spiderCenters = [];
-    let displaced = 0;
-
-    if (spiderOn) {
-      const ws = 512 * Math.pow(2, z);
-      const cellPx = 24;
-      const cells = new Map();
-      for (let i = 0; i < base.length; i++) {
-        const pr = base[i].properties;
-        const px = (pr.x / UNIT) * ws;
-        const py = (pr.y / UNIT) * ws;
-        const k = Math.floor(px / cellPx) + ':' + Math.floor(py / cellPx);
-        let list = cells.get(k);
-        if (!list) { list = []; cells.set(k, list); }
-        list.push({feat: base[i], px, py});
+    const moved = [];
+    const nextShown = new Map();
+    for (let i = 0; i < base.length; i++) {
+      const ft = base[i];
+      const lng = ll[i * 2], lat = ll[i * 2 + 1];
+      ft.geometry.coordinates = [lng, lat];
+      const prev = shownPins.get(ft.id);
+      if (!prev || prev[0] !== lng || prev[1] !== lat) moved.push(ft);
+      nextShown.set(ft.id, ft.geometry.coordinates);
+      if (groupOf[i]) {
+        const c = centres[groupOf[i] - 1];
+        spiderLines.push({type: 'Feature', properties: {id: ft.id}, geometry: {type: 'LineString', coordinates: [[c[0], c[1]], [lng, lat]]}});
       }
-      cells.forEach(list => {
-        if (list.length < 2) return;
-        displaced++;
-        let sx = 0, sy = 0;
-        for (let i = 0; i < list.length; i++) { sx += list[i].px; sy += list[i].py; }
-        const cx = sx / list.length, cy = sy / list.length;
-        const cll = toLL((cx / ws) * UNIT, (cy / ws) * UNIT);
-        spiderCenters.push({type: 'Feature', properties: {count: list.length}, geometry: {type: 'Point', coordinates: cll}});
-        const n = list.length;
-        const r1 = Math.max(20, (24 * Math.min(8, n)) / (2 * Math.PI));
-        for (let i = 0; i < n; i++) {
-          let r = r1, ang = (2 * Math.PI * i) / Math.min(8, n) - Math.PI / 2;
-          if (i >= 8) {
-            const rem = i - 8;
-            const ring2 = Math.max(1, n - 8);
-            r = Math.max(r1 + 24, (24 * ring2) / (2 * Math.PI));
-            ang = (2 * Math.PI * rem) / ring2 - Math.PI / 2 + 0.25;
-          }
-          const nx = Math.max(0.0001, Math.min(0.9999, (cx + r * Math.cos(ang)) / ws));
-          const ny = Math.max(0.0001, Math.min(0.9999, (cy + r * Math.sin(ang)) / ws));
-          const ll = toLL(nx * UNIT, ny * UNIT);
-          list[i].feat.geometry.coordinates = ll;
-          spiderLines.push({type: 'Feature', properties: {id: list[i].feat.id}, geometry: {type: 'LineString', coordinates: [cll, ll]}});
-        }
-      });
     }
+    const spiderCenters = centres.map(c => ({type: 'Feature', properties: {count: c[2]}, geometry: {type: 'Point', coordinates: [c[0], c[1]]}}));
 
-    lastDisplaced = displaced;
+    lastDisplaced = centres.length;
     lastSpokes = spiderLines.length;
-    const fc = {type: 'FeatureCollection', features: base};
-    map.getSource('markers')?.setData(fc);
-    if (groupPins) map.getSource('markers-clusters')?.setData(fc);
+
+    // A zoom-only relayout keeps the same pins with the same properties; only fanned-out pins
+    // move. Send those as a diff. Anything else (filters, found state, route) replaces the data.
+    const markersSrc = map.getSource('markers');
+    const sig = (force ? ++layoutDataVersion : layoutDataVersion) + '|' + base.length;
+    const sameSet = !force && sig === shownPinsSig && nextShown.size === shownPins.size;
+    let diffed = false;
+    if (sameSet && markersSrc && typeof markersSrc.updateData === 'function') {
+      if (!moved.length) {
+        diffed = true;
+      } else {
+        try {
+          markersSrc.updateData({update: moved.map(ft => ({id: ft.id, newGeometry: ft.geometry}))});
+          diffed = true;
+        } catch { diffed = false; }
+      }
+    }
+    if (!diffed) {
+      // Preload the pin badge sprites this data needs so MapLibre paints them in one frame
+      for (let i = 0; i < base.length; i++) ensurePinImage(map, base[i].properties.img);
+      const fc = {type: 'FeatureCollection', features: base};
+      markersSrc?.setData(fc);
+      if (groupPins) map.getSource('markers-clusters')?.setData(fc);
+      renderHeatLayer(base);
+    }
+    shownPins = nextShown;
+    shownPinsSig = sig;
+
     map.getSource('spider-lines')?.setData({type: 'FeatureCollection', features: spiderLines});
     map.getSource('spider-centers')?.setData({type: 'FeatureCollection', features: spiderCenters});
-    renderRouteLine();
-    renderCustomPinsLayer();
+    if (!diffed) {
+      renderRouteLine();
+      renderCustomPinsLayer();
+    }
     renderSavedRing();
     renderSelectedRing();
-    applyFeatureStates();
-    updateSecondScreenBar();
+    if (force) {
+      applyFeatureStates();
+      updateSecondScreenBar();
+    }
   }
 
   function applyFeatureStates() {
@@ -1844,6 +2005,15 @@
     };
   }
 
+  // On phones the detail card covers part of the map. Returns the pixel offset from the map
+  // centre where a focused pin should sit so it stays visible beside or above the card.
+  function focusOffset() {
+    if (!map || !isCompact() || secondScreen) return [0, 0];
+    const r = map.getContainer().getBoundingClientRect();
+    if (r.width > r.height && r.height <= 500) return [-Math.round(Math.min(340, r.width * 0.46) / 2 + 28), 0];
+    return [0, -Math.round(Math.max(0, Math.min(r.height * 0.42, r.height - 184)) / 2)];
+  }
+
   function focusById(id, animate = false) {
     if (!id || !ready) return false;
     const hitCustom = customPins.find(p => p.id === id);
@@ -1876,8 +2046,12 @@
           center: toLL(hitPin.x, hitPin.y),
           zoom: hitPin.unpinned ? 4.4 : Math.max(map.getZoom(), 7.6),
         };
-        if (animate && !reducedMotion.matches) map.flyTo({...target, duration: 400});
-        else map.jumpTo(target);
+        const off = hitPin.unpinned ? [0, 0] : focusOffset();
+        if (animate && !reducedMotion.matches) map.flyTo({...target, offset: off, duration: 400});
+        else {
+          map.jumpTo(target);
+          if (off[0] || off[1]) map.panBy([-off[0], -off[1]], {duration: 0});
+        }
         applyVectorLayers();
       }
       if (secondScreen) {
@@ -1905,8 +2079,20 @@
     return false;
   }
 
-  // Sync vector detail layers (surfaces & buildings are precached core sources; streets lazy-loads on zoom >= 3.6)
-  async function applyVectorLayers(forceStreets = false) {
+  // Street detail (5,479 lines) loads once the map is zoomed in far enough to show it. The
+  // source is given a URL, so MapLibre's worker fetches and parses it off the main thread.
+  function loadStreetsIfNeeded(force = false) {
+    if (!map || legacyMode || streetsLoaded || !vecLayers.streets) return;
+    if (!force && map.getZoom() < 3.4) return;
+    if (navigator.onLine === false) return;
+    const src = map.getSource('streets');
+    if (!src) return;
+    streetsLoaded = true;
+    src.setData(BASE + '/assets/streets.geojson' + ASSET_Q);
+  }
+
+  // Sync vector detail layers (surfaces & buildings are precached core sources; streets lazy-load on zoom)
+  function applyVectorLayers(forceStreets = false) {
     if (!map || legacyMode) return;
     const setVis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     setVis('camp-fill', vecLayers.camps);
@@ -1923,20 +2109,11 @@
     setVis('surfaces-fill', vecLayers.buildings);
     setVis('buildings-fill', vecLayers.buildings);
     setVis('buildings-line', vecLayers.buildings);
-
-    if (vecLayers.streets && !streetsLoaded && (forceStreets || map.getZoom() >= 3.6) && navigator.onLine !== false) {
-      streetsLoaded = true;
-      try {
-        const stRes = await fetch(BASE + '/assets/streets.geojson' + ASSET_Q);
-        if (stRes.ok) map.getSource('streets')?.setData(await stRes.json());
-        else streetsLoaded = false;
-      } catch {
-        streetsLoaded = false;
-      }
-    }
+    loadStreetsIfNeeded(forceStreets);
     setVis('streets-casing', vecLayers.streets);
-    setVis('streets-main', vecLayers.streets);
     setVis('streets-minor', vecLayers.streets);
+    setVis('streets-street', vecLayers.streets);
+    setVis('streets-main', vecLayers.streets);
   }
 
   // Slide-out Map layers drawer (#filters) — keeps all 14 .fgroup + 126 input[data-sub] + presets + vlayers intact!
@@ -2375,7 +2552,7 @@
       drawRoutePanel();
       renderRouteHud();
       layoutMarkers(true);
-      if (window.innerWidth <= 760) toggleRouteDrawer(false);
+      if (isCompact()) toggleRouteDrawer(false);
       if (map && !legacyMode && stops.length >= 2) {
         const lls = stops.map(s => toLL(s.x, s.y));
         const lngs = lls.map(c => c[0]), lats = lls.map(c => c[1]);
@@ -2385,7 +2562,7 @@
         map.fitBounds(
           [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
           {
-            padding: window.innerWidth <= 760
+            padding: isCompact()
               ? {top: 70, bottom: 260, left: 32, right: 32}
               : {top: 64, bottom: 92, left: routePanel.hidden ? 210 : 380, right: 440},
             maxZoom: 7.4,
@@ -2560,6 +2737,62 @@
     focusById(hit.pin.id, true);
   }
 
+  // Catalog search index: one lower-cased "name\tother text" line per place. Spoiler-masked
+  // places expose only their area and category, exactly like their card. Rebuilt when the
+  // spoiler gate or the revealed set changes.
+  let searchLines = null, searchSig = '', searchInWasm = false;
+  const flat = v => (v ? String(v).replace(/[\t\n\r]+/g, ' ') : '');
+  function ensureSearchIndex() {
+    const sig = (spoilerGate ? 1 : 0) + '|' + revealed.size + '|' + markerFeatures.length;
+    if (searchLines && sig === searchSig) return;
+    searchSig = sig;
+    searchLines = markerFeatures.map(m => (isMasked(m)
+      ? '\t' + flat(m.a) + '\t' + flat(m.c)
+      : flat(m.n) + '\t' + flat(m.cd) + '\t' + flat(m.a) + '\t' + flat(m.d) + '\t' + flat(m.tip)
+    ).toLowerCase());
+    searchInWasm = false;
+    if (wasmCore) {
+      try { searchInWasm = wasmCore.loadSearch(searchLines); } catch { searchInWasm = false; }
+    }
+  }
+
+  // Same ranking as rust/leonida/src/search.rs: exact name, name prefix, word start in the
+  // name, inside the name, then other text, then all-terms-anywhere.
+  const isWordChar = ch => /[a-z0-9\u0080-\uffff]/.test(ch);
+  function wordStartIndex(hay, needle) {
+    for (let from = 0; ; ) {
+      const pos = hay.indexOf(needle, from);
+      if (pos < 0) return -1;
+      if (pos === 0 || !isWordChar(hay[pos - 1])) return pos;
+      from = pos + 1;
+    }
+  }
+  function searchPinsJS(phrase, limit) {
+    const terms = phrase.split(' ').filter(Boolean);
+    const buckets = [[], [], [], [], [], [], []];
+    for (let i = 0; i < searchLines.length; i++) {
+      const line = searchLines[i];
+      const tab = line.indexOf('\t');
+      const name = tab < 0 ? line : line.slice(0, tab);
+      const other = tab < 0 ? '' : line.slice(tab + 1);
+      let rank = -1;
+      const pos = name.indexOf(phrase);
+      if (pos === 0) rank = name.length === phrase.length ? 0 : 1;
+      else if (pos > 0) rank = wordStartIndex(name, phrase) >= 0 ? 2 : 3;
+      else if (other.includes(phrase)) rank = wordStartIndex(other, phrase) >= 0 ? 4 : 5;
+      else if (terms.length > 1 && terms.every(w => name.includes(w) || other.includes(w))) rank = 6;
+      if (rank >= 0 && buckets[rank].length < limit) buckets[rank].push(i);
+    }
+    return buckets.flat().slice(0, limit);
+  }
+  function searchPins(phrase, limit) {
+    ensureSearchIndex();
+    if (searchInWasm && wasmCore) {
+      try { return wasmCore.search(phrase, limit); } catch { searchInWasm = false; }
+    }
+    return searchPinsJS(phrase, limit);
+  }
+
   function search(term) {
     const t = term.trim().toLowerCase();
     if (t.length < 2 || !data) { closeResults(); return; }
@@ -2591,21 +2824,7 @@
       .map(gp => ({kind: 'guide', gp}));
 
     const maxPins = Math.max(5, 14 - layerHits.length - codeHits.length - campHits.length - guideHits.length);
-    const pinHits = [];
-    for (let i = 0; i < markerFeatures.length && pinHits.length < maxPins; i++) {
-      const m = markerFeatures[i];
-      if (isMasked(m)) {
-        if ((m.a && m.a.toLowerCase().includes(t)) || m.c.toLowerCase().includes(t)) pinHits.push({kind: 'pin', pin: m});
-      } else if (
-        m.n.toLowerCase().includes(t) ||
-        (m.cd && m.cd.toLowerCase().includes(t)) ||
-        (m.a && m.a.toLowerCase().includes(t)) ||
-        (m.d && m.d.toLowerCase().includes(t)) ||
-        (m.tip && m.tip.toLowerCase().includes(t))
-      ) {
-        pinHits.push({kind: 'pin', pin: m});
-      }
-    }
+    const pinHits = searchPins(t, maxPins).map(i => ({kind: 'pin', pin: markerFeatures[i]}));
 
     paletteHits = [...layerHits, ...codeHits, ...campHits, ...pinHits, ...guideHits];
     paletteIdx = -1;
@@ -2920,7 +3139,7 @@
   }
 
   function openQrModal() {
-    syncURL();
+    syncURL(true);
     const u = new URL(location.href);
     u.searchParams.set('mode', 'second-screen');
     modalBackdrop.hidden = false;
@@ -3238,7 +3457,8 @@
       setP('buildings-fill', 'fill-color', day ? '#9baab3' : '#24364a');
       setP('buildings-line', 'line-color', day ? '#5c707c' : '#587898');
       setP('streets-casing', 'line-color', day ? '#4c6253' : '#0b1726');
-      setP('streets-main', 'line-color', day ? '#ffffff' : '#47617d');
+      setP('streets-main', 'line-color', day ? '#fffdf2' : '#5a7896');
+      setP('streets-street', 'line-color', day ? '#ffffff' : '#47617d');
       setP('streets-minor', 'line-color', day ? '#edf2ee' : '#30455c');
       setP('camp-fill', 'fill-color', day ? '#facc15' : '#ffd23f');
       setP('camp-fill', 'fill-opacity', day ? 0.16 : 0.1);
@@ -3364,12 +3584,14 @@
 
   // Boot sequence
   async function boot() {
-    const [dataRes, campsRes, styleRes, snap] = await Promise.all([
+    const [dataRes, campsRes, styleRes, snap, core] = await Promise.all([
       fetch(BASE + '/assets/data.json' + ASSET_Q),
       fetch(BASE + '/assets/camps.geojson' + ASSET_Q),
       fetch(BASE + '/assets/style.json' + ASSET_Q),
       store.withLock(() => store.readSnapshot(true)),
+      loadWasmCore(),
     ]);
+    wasmCore = core;
     data = await dataRes.json();
     if (data.hues) HUES = {...HUES, ...data.hues};
     const campsFc = await campsRes.json();
@@ -3431,7 +3653,7 @@
     $('#theme').onclick = () => { setDayTheme(!isDayActive()); syncURL(); };
     $('#spgate-top').onclick = () => toggleSpoilerGate();
     $('#share').onclick = async () => {
-      syncURL();
+      syncURL(true);
       try {
         await navigator.clipboard.writeText(location.href);
         $('#share').textContent = 'Copied';
@@ -3461,9 +3683,25 @@
       };
     }
 
-    q.addEventListener('input', e => search(e.target.value));
+    // Visible height above the on-screen keyboard, so the result list never hides under it.
+    const vv = window.visualViewport;
+    if (vv) {
+      const setVvh = () => document.documentElement.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      vv.addEventListener('resize', setVvh);
+      setVvh();
+    }
+
+    // Typing fires an input event per key; search once the burst pauses.
+    let searchTimer = 0;
+    q.addEventListener('input', e => {
+      const val = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { searchTimer = 0; search(val); }, 70);
+    });
     q.addEventListener('focus', () => { if (q.value.trim().length >= 2) search(q.value); });
     q.addEventListener('keydown', e => {
+      // Enter straight after typing: run the pending search first so it opens the right hit.
+      if (e.key === 'Enter' && searchTimer) { clearTimeout(searchTimer); searchTimer = 0; search(q.value); }
       if (results.hidden) return;
       if (e.key === 'Escape') { e.preventDefault(); closeResults(); }
       else if (e.key === 'ArrowDown' && paletteHits.length) {
@@ -3509,7 +3747,9 @@
       }
     });
 
+    window.addEventListener('pagehide', () => { if (urlSyncTimer) syncURLNow(); });
     document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && urlSyncTimer) syncURLNow();
       if (secondScreen && document.visibilityState === 'visible') syncWakeLock(true);
     });
 
@@ -3668,7 +3908,12 @@
       return {data: blankPng.buffer.slice(0)};
     });
 
-    const dprTileSize = (window.devicePixelRatio || 1) > 1.25 ? 256 : 512;
+    // iPhone renders at 3x: a full-screen WebGL canvas is 2.25x the pixels of 2x for no visible
+    // gain on a map. Cap touch devices at 2x; raster tiles are already served at 2x density.
+    const deviceDpr = window.devicePixelRatio || 1;
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 1;
+    const mapPixelRatio = coarsePointer ? Math.min(deviceDpr, 2) : Math.min(deviceDpr, 3);
+    const dprTileSize = deviceDpr > 1.25 ? 256 : 512;
     styleJson.sources.base.tileSize = dprTileSize;
     styleJson.sources.baseDay.tileSize = dprTileSize;
     styleJson.sources.base.maxzoom = tilesMeta.nightMaxZoom || 7;
@@ -3709,9 +3954,15 @@
         maxZoom: tilesMeta.mapMaxZoom || 10,
         dragRotate: false,
         pitchWithRotate: false,
+        touchPitch: false,
         renderWorldCopies: false,
         attributionControl: false,
+        pixelRatio: mapPixelRatio,
+        maxTileCacheZoomLevels: coarsePointer ? 3 : 5,
+        refreshExpiredTiles: false,
       });
+      // Two-finger twist would rotate the map with no compass to undo it.
+      map.touchZoomRotate.disableRotation();
     } catch {
       initLegacyFallback('WebGL unavailable');
       return;
@@ -3725,18 +3976,56 @@
       if (id.startsWith('p:')) ensurePinImage(map, id);
     });
 
-    // macOS Safari trackpad gesture pinch support
+    // A listener that throws inside MapLibre's render frame leaves its task queue marked as
+    // running, and the map never draws again. Every listener registered below is guarded.
+    const rawOn = map.on.bind(map);
+    const rawOff = map.off.bind(map);
+    const guards = new WeakMap();
+    const guard = (type, fn) => {
+      let g = guards.get(fn);
+      if (!g) {
+        g = function guarded(...args) {
+          try { return fn.apply(this, args); } catch (err) { console.error('[gtmap] ' + type + ' listener failed', err); }
+        };
+        guards.set(fn, g);
+      }
+      return g;
+    };
+    map.on = (type, a, b) => (typeof a === 'function' ? rawOn(type, guard(type, a)) : rawOn(type, a, guard(type, b)));
+    map.off = (type, a, b) => (typeof a === 'function' ? rawOff(type, guards.get(a) || a) : rawOff(type, a, guards.get(b) || b));
+
+    // Safari fires gesture* events for trackpad pinches (Mac, iPad Magic Keyboard), which
+    // MapLibre does not handle. It also fires them for two-finger touch pinches on iPhone and
+    // iPad, which MapLibre already handles through touch events: acting on those too zoomed the
+    // map twice per frame. So ignore them while fingers are down, and apply at most one zoom per frame.
     const mapEl = map.getContainer();
-    let gestureBaseZoom = 0;
-    mapEl.addEventListener('gesturestart', e => { e.preventDefault(); gestureBaseZoom = map.getZoom(); }, {passive: false});
+    let activeTouches = 0, lastTouchAt = -1e9;
+    const trackTouches = e => { activeTouches = e.touches ? e.touches.length : 0; lastTouchAt = performance.now(); };
+    ['touchstart', 'touchend', 'touchcancel'].forEach(t => mapEl.addEventListener(t, trackTouches, {passive: true, capture: true}));
+    const fingersDown = () => activeTouches > 0 || performance.now() - lastTouchAt < 350;
+    let gestureBaseZoom = 0, gestureLive = false, gestureZoom = null, gestureFrame = 0;
+    mapEl.addEventListener('gesturestart', e => {
+      e.preventDefault();
+      gestureLive = !fingersDown();
+      if (gestureLive) gestureBaseZoom = map.getZoom();
+    }, {passive: false});
     mapEl.addEventListener('gesturechange', e => {
       e.preventDefault();
-      if (typeof e.scale === 'number' && e.scale > 0) {
-        map.zoomTo(Math.max(0.5, Math.min(10, gestureBaseZoom + Math.log2(e.scale))), {duration: 0});
-      }
+      if (!gestureLive || fingersDown() || !(typeof e.scale === 'number' && e.scale > 0)) return;
+      gestureZoom = Math.max(0.5, Math.min(10, gestureBaseZoom + Math.log2(e.scale)));
+      if (gestureFrame) return;
+      gestureFrame = requestAnimationFrame(() => {
+        gestureFrame = 0;
+        if (gestureZoom == null || !map) return;
+        const z = gestureZoom;
+        gestureZoom = null;
+        if (Math.abs(z - map.getZoom()) > 0.002) map.zoomTo(z, {duration: 0});
+      });
     }, {passive: false});
+    mapEl.addEventListener('gestureend', e => { e.preventDefault(); gestureLive = false; }, {passive: false});
 
     map.on('error', e => {
+      if (e?.sourceId === 'streets') streetsLoaded = false;
       if (!basemapLoaded && /webgl/i.test(String(e?.error?.message || ''))) {
         try { map.remove(); } catch {}
         map = null;
@@ -3778,6 +4067,9 @@
         oobSkipped,
         vecLayers: {...vecLayers},
         spiderRunCount,
+        rustCore: !!wasmCore,
+        rustSearch: searchInWasm,
+        pixelRatio: mapPixelRatio,
         displacedGroups: lastDisplaced,
         spiderSpokes: lastSpokes,
         totalMarkers: markerFeatures.length,
@@ -3900,9 +4192,19 @@
         if (camp && !secondScreen) openCampCard(camp.properties);
       });
 
+      // View changes arrive in bursts (pinch, wheel, inertia). Do the work once the view settles.
+      let viewTimer = 0;
+      const onViewSettled = () => {
+        viewTimer = 0;
+        if (!map) return;
+        loadStreetsIfNeeded();
+        if (layoutKeyFor(map.getZoom()) !== lastLayoutKey) layoutMarkers(false);
+        if (consoleMode) updateReticleSnap();
+      };
+      const scheduleViewWork = () => { clearTimeout(viewTimer); viewTimer = setTimeout(onViewSettled, 80); };
       map.on('move', () => { if (consoleMode) updateReticleSnap(); });
-      map.on('zoomend', () => { applyVectorLayers(); layoutMarkers(false); if (consoleMode) updateReticleSnap(); syncURL(); });
-      map.on('moveend', () => { if (consoleMode) updateReticleSnap(); syncURL(); });
+      map.on('zoomend', () => { scheduleViewWork(); syncURL(); });
+      map.on('moveend', () => { if (consoleMode) scheduleViewWork(); syncURL(); });
     });
   }
 

@@ -37,39 +37,39 @@
   },
   "land": {
    "type": "geojson",
-   "data": "/map/assets/land.geojson?v=eef1640995"
+   "data": "/map/assets/land.geojson?v=585f9c2d0b"
   },
   "rails": {
    "type": "geojson",
-   "data": "/map/assets/rails.geojson?v=eef1640995"
+   "data": "/map/assets/rails.geojson?v=585f9c2d0b"
   },
   "routes": {
    "type": "geojson",
-   "data": "/map/assets/routes.geojson?v=eef1640995"
+   "data": "/map/assets/routes.geojson?v=585f9c2d0b"
   },
   "route-shields": {
    "type": "geojson",
-   "data": "/map/assets/route-shields.geojson?v=eef1640995"
+   "data": "/map/assets/route-shields.geojson?v=585f9c2d0b"
   },
   "counties": {
    "type": "geojson",
-   "data": "/map/assets/counties.geojson?v=eef1640995"
+   "data": "/map/assets/counties.geojson?v=585f9c2d0b"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map/assets/camps.geojson?v=eef1640995"
+   "data": "/map/assets/camps.geojson?v=585f9c2d0b"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map/assets/camp-labels.geojson?v=eef1640995"
+   "data": "/map/assets/camp-labels.geojson?v=585f9c2d0b"
   },
   "surfaces": {
    "type": "geojson",
-   "data": "/map/assets/surfaces.geojson?v=eef1640995"
+   "data": "/map/assets/surfaces.geojson?v=585f9c2d0b"
   },
   "buildings": {
    "type": "geojson",
-   "data": "/map/assets/buildings.geojson?v=eef1640995"
+   "data": "/map/assets/buildings.geojson?v=585f9c2d0b"
   },
   "streets": {
    "type": "geojson",
@@ -386,7 +386,7 @@
    "id": "streets-casing",
    "type": "line",
    "source": "streets",
-   "minzoom": 4.0,
+   "minzoom": 3.6,
    "layout": {
     "line-cap": "round",
     "line-join": "round"
@@ -401,12 +401,45 @@
      [
       "zoom"
      ],
-     4.0,
-     1.4,
+     3.6,
+     [
+      "match",
+      [
+       "get",
+       "k"
+      ],
+      "p",
+      1.7,
+      "t",
+      0.0,
+      1.2
+     ],
      7,
-     3.3,
+     [
+      "match",
+      [
+       "get",
+       "k"
+      ],
+      "p",
+      4.2,
+      "t",
+      2.4,
+      3.3
+     ],
      10,
-     6.2
+     [
+      "match",
+      [
+       "get",
+       "k"
+      ],
+      "p",
+      7.6,
+      "t",
+      4.8,
+      6.2
+     ]
     ],
     "line-opacity": [
      "interpolate",
@@ -416,7 +449,7 @@
      [
       "zoom"
      ],
-     4.0,
+     3.6,
      0.35,
      6.5,
      0.65
@@ -434,7 +467,7 @@
      "get",
      "k"
     ],
-    "m"
+    "t"
    ],
    "layout": {
     "line-cap": "round",
@@ -461,17 +494,17 @@
    }
   },
   {
-   "id": "streets-main",
+   "id": "streets-street",
    "type": "line",
    "source": "streets",
    "minzoom": 3.8,
    "filter": [
-    "!=",
+    "==",
     [
      "get",
      "k"
     ],
-    "m"
+    "s"
    ],
    "layout": {
     "line-cap": "round",
@@ -495,6 +528,43 @@
      4.8
     ],
     "line-opacity": 0.92
+   }
+  },
+  {
+   "id": "streets-main",
+   "type": "line",
+   "source": "streets",
+   "minzoom": 3.6,
+   "filter": [
+    "==",
+    [
+     "get",
+     "k"
+    ],
+    "p"
+   ],
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#fffdf2",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     3.6,
+     1.25,
+     7,
+     3.2,
+     10,
+     6.0
+    ],
+    "line-opacity": 0.96
    }
   },
   {
