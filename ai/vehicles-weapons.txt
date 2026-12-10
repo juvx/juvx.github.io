@@ -2,7 +2,7 @@
 Source: https://juvx.github.io/vehicles/
 
 ## Section: /vehicles/
-Vlad’s garage companionPS5 Pro · Ultimate Edition · 28 Nov 2026Free garages & slots Real speed & laps 13 vehicle classes Secret cars & tank Rare pickups Secret ThraxJump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
+Vlad’s garage companionPS5 Pro · Ultimate Edition · 10 Dec 2026 · Real Speeds, Laps & All 21 GaragesFree garages & slots Real speed & laps 13 vehicle classes Secret cars & tank Rare pickups Secret ThraxJump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
 Datamined 1.0.2.1 Physics · Runway Telemetry · Gellhorn Time Attack
 Real tested speed, track laps & why car bars lie
 In-game 0–10 Speed, Handling, and Strength bars hide massive differences between straight-line terminal velocity, cornering lap pace, and actual engine crash survival.
@@ -81,7 +81,7 @@ Gil’s Kalinga .50
 Sidearm #2 · Full-auto / Stealth
 Stoner K17 MCD / Quarter Mile ES9
 Klose K17 MCD fires 25 dmg full-auto (up to 40-rd mag — out-damages a Duke 556 per bullet!). For stealth robberies, run suppressed Klose K17 (25 dmg) or Quarter Mile ES9 (5.6 Acc).
-Golden Attachment Rule (TheXclusiveAce PS5 Frame Test): The Handling bar does NOTHING measurable (0 frames on ADS, sprint-to-fire, reload, swap, movement, or bloom), Extended Magazines add ZERO reload penalty, and Suppressors lose 0% damage while adding +0.2..+0.4 Accuracy. Stack max Accuracy barrels/handguards/stocks/foregrips + largest magazine on every gun, and remember weapon mods & ammo are separate for Jason and Lucia.
+Golden Attachment Rule (TheXclusiveAce PS5 Frame Test): The Handling bar does NOTHING measurable (0 frames on ADS, sprint-to-fire, reload, swap, movement, or bloom), Extended Magazines add ZERO reload penalty, and Suppressors lose 0% damage while adding +0.2..+0.4 Accuracy. Stack max Accuracy barrels, handguards, stocks, and foregrips + largest magazine on every gun, and remember weapon mods & ammo are separate for Jason and Lucia.
 Datamined 1.0.2.1 + Controlled PS5 Frame Tests
 Why in-game gun bars lie
 Cross-checking Xbox Series 1.0.2.1 weapon files (six.mics.dev, vice.city) against TheXclusiveAce’s PS5 frame-by-frame tests proves Ammu-Nation and Big Shots bars invert several top weapons.
