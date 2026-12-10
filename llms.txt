@@ -12,7 +12,7 @@
 - [Enemy Camps, 40 Illegal Operations & 20 Labs](https://juvx.github.io/ai/camps.txt) (14 KB): All 40 Illegal Gang Operations, 3 Compounds, 20 Kitty Litter Labs, plus the 50 map enemy camp proximity outlines.
 - [Robberies, Bank Vaults & Money Routes](https://juvx.github.io/ai/robberies-money.txt) (12 KB): All 11 robbery types, 8 bank vaults, stealth profile recovery, and payout comparisons.
 - [Replay Missables, PS5 Pro Aim Preset & Garage](https://juvx.github.io/ai/missables-settings.txt) (8 KB): Every missable mission/weapon/car across Chapters 1-5 plus Vlad’s PS5 Pro SDR + Press-Aiming settings.
-- [Top Standout Cars, Secret Garages & Unique Weapons](https://juvx.github.io/ai/vehicles-weapons.txt) (13 KB): Handling picks, secret garages, free tank, and key missable/camp unique weapons.
+- [Real Tested Cars, All 21 Garages / Free Slots & Datamined Weapons](https://juvx.github.io/ai/vehicles-weapons.txt) (14 KB): Real runway speeds & Gellhorn laps, all 21 garages & free vehicle slots (BuckMe Gold -20%), and datamined 1.0.2.1 weapon damage & Handling=0 rankings.
 
 ## Interactive Web Pages
 - [Home / Slow Replay Command Center (with live Money Desk)](https://juvx.github.io/)
