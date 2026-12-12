@@ -150,6 +150,8 @@
   };
 
   const PRESETS = Object.assign(Object.create(null), {
+    gangs: [],
+    bankjewel: [],
     secrets: ['guide-missions', 'easter-egg', 'random-event'],
     camps: ['gang-operation', 'gang-compound', 'kitty-litter-lab'],
     robberies: ['guide-money', 'bank', 'payday-loan', 'smash-n-grab', 'towable-atm', 'fence', 'safe', 'treasure', 'luxury-watch', 'hidden-package'],
@@ -834,6 +836,18 @@
     if (!hasPreset(name)) return false;
     cats.clear();
     subs.clear();
+    if (name === 'gangs') {
+      cats.add('cash');
+      ['gang-operation', 'gang-compound', 'kitty-litter-lab'].forEach(id => subs.add(id));
+      activePreset = name;
+      return true;
+    }
+    if (name === 'bankjewel') {
+      cats.add('cash');
+      ['bank', 'smash-n-grab'].forEach(id => subs.add(id));
+      activePreset = name;
+      return true;
+    }
     PRESETS[name].forEach(id => { if (catBy.has(id)) cats.add(supBy?.get(id) || id); });
     activePreset = name;
     return true;
@@ -2121,6 +2135,8 @@
     if (!data) return;
     const presetDefs = [['secrets', 'Secrets'], ['camps', 'Camps'], ['robberies', 'Robberies'], ['vehicles', 'Cars'], ['weapons', 'Weapons']];
     const intTotal = markerFeatures.reduce((acc, m) => acc + (m.int ? 1 : 0), 0);
+    const gangOnlyCnt = markerFeatures.reduce((acc, m) => acc + (['gang-operation', 'gang-compound', 'kitty-litter-lab'].includes(m.c) ? 1 : 0), 0);
+    const bankJewelCnt = markerFeatures.reduce((acc, m) => acc + (['bank', 'smash-n-grab'].includes(m.c) ? 1 : 0), 0);
     const svHtml = savedViews.length
       ? `<div class="saved-views">${savedViews.map(sv =>
           `<button type="button" class="sv-chip" data-sv-load="${esc(sv.id)}">★ ${esc(sv.n)}</button>`
@@ -2161,13 +2177,14 @@
       </div>
       <div class="presets" aria-label="Quick category presets">${presetDefs.map(([k, lbl]) =>
         `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`).join('')}</div>
-      <details class="more-box" ${(confirmedOnly || interiorsOnly || mediaOnly) ? 'open' : ''}>
+      <details class="more-box" ${(confirmedOnly || interiorsOnly || mediaOnly || activePreset === 'gangs' || activePreset === 'bankjewel') ? 'open' : ''}>
         <summary>More filters &amp; vector layers</summary>
         <div class="tools" style="margin-top:6px">
           <button type="button" id="flt-int" aria-pressed="${interiorsOnly}">🚪 Interiors (${intTotal.toLocaleString()})</button>
           <button type="button" id="flt-conf" aria-pressed="${confirmedOnly}">Confirmed only</button>
           <button type="button" id="flt-media" aria-pressed="${mediaOnly}">Has photo/video</button>
         </div>
+        <div class="presets" aria-label="Only presets"><button type="button" data-preset="gangs" aria-pressed="${activePreset === 'gangs'}">Only gang hideouts (${gangOnlyCnt})</button><button type="button" data-preset="bankjewel" aria-pressed="${activePreset === 'bankjewel'}">Only banks &amp; jewelry (${bankJewelCnt})</button></div>
         <div class="layers-row" aria-label="Vector map overlays">
           <button type="button" data-vlayer="camps" aria-pressed="${vecLayers.camps}">Camps</button>
           <button type="button" data-vlayer="rails" aria-pressed="${vecLayers.rails}">Rails</button>
@@ -3133,7 +3150,7 @@
       </div>
       <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">
         <b>Controller support:</b> Connect a DualSense / Xbox pad and press <kbd>M</kbd> — Left stick pans, L2/R2 zooms, Cross opens, Square marks found, L1/R1 steps set.<br>
-        <b>Data &amp; license:</b> 6,720 locations, 50 enemy camp proximity hulls, and vector detail layers from <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">CC BY 4.0</a>) + Vlad’s GTA VI Field Guide.
+        <b>Data &amp; license:</b> ${markerFeatures.length.toLocaleString()} locations, 50 enemy camp proximity hulls, and vector detail layers from <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">CC BY 4.0</a>) + Vlad’s GTA VI Field Guide.
       </p>`;
     modalBox.querySelector('#m-close').onclick = closeModal;
   }
@@ -3454,12 +3471,18 @@
       setP('rail-casing', 'line-color', day ? '#3f4943' : '#081524');
       setP('rail-ties', 'line-color', day ? '#fff8ec' : '#e6d5c3');
       setP('county-line', 'line-color', day ? '#e8f0ea' : '#c9b39c');
-      setP('buildings-fill', 'fill-color', day ? '#9baab3' : '#24364a');
-      setP('buildings-line', 'line-color', day ? '#5c707c' : '#587898');
-      setP('streets-casing', 'line-color', day ? '#4c6253' : '#0b1726');
-      setP('streets-main', 'line-color', day ? '#fffdf2' : '#5a7896');
-      setP('streets-street', 'line-color', day ? '#ffffff' : '#47617d');
-      setP('streets-minor', 'line-color', day ? '#edf2ee' : '#30455c');
+      setP('buildings-fill', 'fill-color', day ? '#8b9b95' : '#19283a');
+      setP('buildings-fill', 'fill-opacity', day
+        ? ['interpolate', ['linear'], ['zoom'], 3.8, 0.18, 6.5, 0.40, 9, 0.52]
+        : ['interpolate', ['linear'], ['zoom'], 3.8, 0.18, 6.5, 0.36, 9, 0.48]);
+      setP('buildings-line', 'line-color', day ? '#394c57' : '#638ab2');
+      setP('streets-casing', 'line-color', day ? '#233229' : '#050b14');
+      setP('streets-casing', 'line-opacity', day
+        ? ['interpolate', ['linear'], ['zoom'], 3.6, 0.48, 6.5, 0.84]
+        : ['interpolate', ['linear'], ['zoom'], 3.6, 0.60, 6.5, 0.90]);
+      setP('streets-main', 'line-color', day ? '#ffffff' : '#7498bd');
+      setP('streets-street', 'line-color', day ? '#f3f6f4' : '#46617e');
+      setP('streets-minor', 'line-color', day ? '#cfd9d3' : '#283a4f');
       setP('camp-fill', 'fill-color', day ? '#facc15' : '#ffd23f');
       setP('camp-fill', 'fill-opacity', day ? 0.16 : 0.1);
       setP('camp-line', 'line-color', day ? '#eab308' : '#ffd23f');
@@ -3467,14 +3490,14 @@
       setP('region-labels', 'text-halo-color', day ? '#151b22' : '#0d1017');
       setP('neighborhood-labels', 'text-color', day ? '#f8fafc' : '#e5edf5');
       setP('neighborhood-labels', 'text-halo-color', day ? '#182126' : '#0d1017');
-      setP('labels', 'text-color', day ? '#f4f7f5' : '#efe5d8');
-      setP('labels', 'text-halo-color', day ? '#1b2420' : '#140e12');
+      setP('labels', 'text-color', day ? '#eef3f0' : '#dce6f0');
+      setP('labels', 'text-halo-color', day ? '#131b18' : '#080b11');
       setP('spider-lines', 'line-color', day ? '#d6336c' : '#ff85a8');
       setP('dots', 'circle-stroke-color', day ? '#181317' : '#0b080a');
       setP('pin-labels', 'text-color', '#ffffff');
-      setP('pin-labels', 'text-halo-color', day ? '#18201d' : '#120d10');
+      setP('pin-labels', 'text-halo-color', day ? '#101715' : '#080b11');
       setP('custom-pins', 'text-color', '#ffffff');
-      setP('custom-pins', 'text-halo-color', day ? '#18201d' : '#120d10');
+      setP('custom-pins', 'text-halo-color', day ? '#101715' : '#080b11');
       setP('route-shields', 'text-color', day
         ? ['match', ['get', 'kind'], 'interstate', '#0b4a78', 'us', '#754000', 'toll', '#9e1946', '#2b1e25']
         : ['match', ['get', 'kind'], 'interstate', '#8cd6ff', 'us', '#ffe082', 'toll', '#ff9db8', '#f5ece2']);
