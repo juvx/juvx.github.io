@@ -478,8 +478,7 @@
   const revealed = new Set();
   const subs = new Set(new URLSearchParams(location.search).getAll('sub').flatMap(v => v.split(',')).filter(Boolean));
   let markerFeatures = [], campsList = [], basemapLoaded = false, map = null, legacyMode = false, legacyDay = true;
-  const vecLayers = {camps: true, rails: true, routes: true, coast: true, buildings: true, streets: true};
-  let streetsLoaded = false;
+  const vecLayers = {camps: true, counties: true, labels: true};
   let layoutDataVersion = 0;
   let wasmCore = null;
   let activePlaceId = '', activePreset = '', lastLayoutKey = '', spiderRunCount = 0, lastDisplaced = 0, lastSpokes = 0;
@@ -2093,41 +2092,17 @@
     return false;
   }
 
-  // Street detail (5,479 lines) loads once the map is zoomed in far enough to show it. The
-  // source is given a URL, so MapLibre's worker fetches and parses it off the main thread.
-  function loadStreetsIfNeeded(force = false) {
-    if (!map || legacyMode || streetsLoaded || !vecLayers.streets) return;
-    if (!force && map.getZoom() < 3.4) return;
-    if (navigator.onLine === false) return;
-    const src = map.getSource('streets');
-    if (!src) return;
-    streetsLoaded = true;
-    src.setData(BASE + '/assets/streets.geojson' + ASSET_Q);
-  }
-
-  // Sync vector detail layers (surfaces & buildings are precached core sources; streets lazy-load on zoom)
-  function applyVectorLayers(forceStreets = false) {
+  function applyVectorLayers() {
     if (!map || legacyMode) return;
     const setVis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     setVis('camp-fill', vecLayers.camps);
     setVis('camp-line', vecLayers.camps);
     setVis('camp-labels', vecLayers.camps);
-    setVis('rail-casing', vecLayers.rails);
-    setVis('rail-ties', vecLayers.rails);
-    setVis('route-casing', vecLayers.routes);
-    setVis('route-lines', vecLayers.routes);
-    setVis('route-shields', vecLayers.routes);
-    setVis('coast-line', vecLayers.coast);
-    setVis('county-line', vecLayers.coast);
-    setVis('surfaces-shallow', vecLayers.buildings);
-    setVis('surfaces-fill', vecLayers.buildings);
-    setVis('buildings-fill', vecLayers.buildings);
-    setVis('buildings-line', vecLayers.buildings);
-    loadStreetsIfNeeded(forceStreets);
-    setVis('streets-casing', vecLayers.streets);
-    setVis('streets-minor', vecLayers.streets);
-    setVis('streets-street', vecLayers.streets);
-    setVis('streets-main', vecLayers.streets);
+    setVis('county-fill', vecLayers.counties);
+    setVis('county-line', vecLayers.counties);
+    setVis('region-labels', vecLayers.labels);
+    setVis('neighborhood-labels', vecLayers.labels);
+    setVis('labels', vecLayers.labels);
   }
 
   // Slide-out Map layers drawer (#filters) — keeps all 14 .fgroup + 126 input[data-sub] + presets + vlayers intact!
@@ -2187,11 +2162,8 @@
         <div class="presets" aria-label="Only presets"><button type="button" data-preset="gangs" aria-pressed="${activePreset === 'gangs'}">Only gang hideouts (${gangOnlyCnt})</button><button type="button" data-preset="bankjewel" aria-pressed="${activePreset === 'bankjewel'}">Only banks &amp; jewelry (${bankJewelCnt})</button></div>
         <div class="layers-row" aria-label="Vector map overlays">
           <button type="button" data-vlayer="camps" aria-pressed="${vecLayers.camps}">Camps</button>
-          <button type="button" data-vlayer="rails" aria-pressed="${vecLayers.rails}">Rails</button>
-          <button type="button" data-vlayer="routes" aria-pressed="${vecLayers.routes}">Routes</button>
-          <button type="button" data-vlayer="coast" aria-pressed="${vecLayers.coast}">Coast</button>
-          <button type="button" data-vlayer="buildings" aria-pressed="${vecLayers.buildings}">Buildings</button>
-          <button type="button" data-vlayer="streets" aria-pressed="${vecLayers.streets}">Streets</button>
+          <button type="button" data-vlayer="counties" aria-pressed="${vecLayers.counties}">County borders</button>
+          <button type="button" data-vlayer="labels" aria-pressed="${vecLayers.labels}">Place labels</button>
         </div>
       </details>
       <div class="sec-hdr"><span>Categories</span><button type="button" class="only-btn" id="clear-cats-link">Clear</button></div>
@@ -2359,7 +2331,7 @@
         if (!(k in vecLayers)) return;
         vecLayers[k] = !vecLayers[k];
         btn.setAttribute('aria-pressed', String(vecLayers[k]));
-        applyVectorLayers(k === 'streets' && vecLayers[k]);
+        applyVectorLayers();
       };
     });
     syncSpoilerButtons();
@@ -3150,7 +3122,7 @@
       </div>
       <p style="font-size:12.5px;color:var(--mut);margin:14px 0 0">
         <b>Controller support:</b> Connect a DualSense / Xbox pad and press <kbd>M</kbd> — Left stick pans, L2/R2 zooms, Cross opens, Square marks found, L1/R1 steps set.<br>
-        <b>Data &amp; license:</b> ${markerFeatures.length.toLocaleString()} locations, 50 enemy camp proximity hulls, and vector detail layers from <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">CC BY 4.0</a>) + Vlad’s GTA VI Field Guide.
+        <b>Data &amp; license:</b> ${markerFeatures.length.toLocaleString()} locations, 50 enemy camp proximity hulls, and basemap imagery adapted from <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">CC BY 4.0</a>) + Vlad’s GTA VI Field Guide. Map imagery © Rockstar Games / Take-Two. Interface inspired by <a href="https://gtatown.com/map" target="_blank" rel="noopener noreferrer" style="color:var(--pink-ink)">GTA Town</a>.
       </p>`;
     modalBox.querySelector('#m-close').onclick = closeModal;
   }
@@ -3452,7 +3424,7 @@
       const img = $('#legacy-basemap');
       if (img) img.src = day ? '/map/tiles/detailed-v2-day/0/0/0.webp' : '/map/tiles/detailed-v2/0/0/0.webp';
       const stg = $('#legacy-stage');
-      if (stg) stg.style.background = day ? '#025a8e' : '#030a1a';
+      if (stg) stg.style.background = day ? tilesMeta.sea.day : tilesMeta.sea.night;
       document.querySelectorAll('.legacy-pin').forEach(el => {
         el.style.borderColor = day ? '#1e171b' : '#fffdf9';
       });
@@ -3460,31 +3432,10 @@
       const setP = (id, prop, val) => { if (map.getLayer(id)) map.setPaintProperty(id, prop, val); };
       if (map.getLayer('base-day')) map.setLayoutProperty('base-day', 'visibility', day ? 'visible' : 'none');
       if (map.getLayer('base')) map.setLayoutProperty('base', 'visibility', day ? 'none' : 'visible');
-      setP('sea', 'background-color', day ? '#025a8e' : '#030a1a');
-      setP('surfaces-shallow', 'fill-opacity', day ? 0.36 : 0.12);
-      setP('land-fill', 'fill-color', day ? '#65896c' : '#0b1d2e');
-      setP('land-fill', 'fill-opacity', day ? ['interpolate', ['linear'], ['zoom'], 0.4, 0.68, 4, 0.78, 7, 0.88] : 0.0);
-      setP('surfaces-fill', 'fill-opacity', day ? ['interpolate', ['linear'], ['zoom'], 0.5, 0.48, 4, 0.64, 8, 0.74] : 0.18);
-      setP('coast-line', 'line-color', day ? '#0b4b68' : '#48b8dc');
-      setP('route-casing', 'line-color', day ? '#465748' : '#0a1626');
-      setP('route-lines', 'line-color', day ? '#f8efb8' : '#f7b955');
-      setP('rail-casing', 'line-color', day ? '#3f4943' : '#081524');
-      setP('rail-ties', 'line-color', day ? '#fff8ec' : '#e6d5c3');
+      setP('sea', 'background-color', day ? tilesMeta.sea.day : tilesMeta.sea.night);
       setP('county-line', 'line-color', day ? '#e8f0ea' : '#c9b39c');
-      setP('buildings-fill', 'fill-color', day ? '#8b9b95' : '#19283a');
-      setP('buildings-fill', 'fill-opacity', day
-        ? ['interpolate', ['linear'], ['zoom'], 3.8, 0.18, 6.5, 0.40, 9, 0.52]
-        : ['interpolate', ['linear'], ['zoom'], 3.8, 0.18, 6.5, 0.36, 9, 0.48]);
-      setP('buildings-line', 'line-color', day ? '#394c57' : '#638ab2');
-      setP('streets-casing', 'line-color', day ? '#233229' : '#050b14');
-      setP('streets-casing', 'line-opacity', day
-        ? ['interpolate', ['linear'], ['zoom'], 3.6, 0.48, 6.5, 0.84]
-        : ['interpolate', ['linear'], ['zoom'], 3.6, 0.60, 6.5, 0.90]);
-      setP('streets-main', 'line-color', day ? '#ffffff' : '#7498bd');
-      setP('streets-street', 'line-color', day ? '#f3f6f4' : '#46617e');
-      setP('streets-minor', 'line-color', day ? '#cfd9d3' : '#283a4f');
       setP('camp-fill', 'fill-color', day ? '#facc15' : '#ffd23f');
-      setP('camp-fill', 'fill-opacity', day ? 0.16 : 0.1);
+      setP('camp-fill', 'fill-opacity', day ? 0.05 : 0.04);
       setP('camp-line', 'line-color', day ? '#eab308' : '#ffd23f');
       setP('region-labels', 'text-color', '#ffffff');
       setP('region-labels', 'text-halo-color', day ? '#151b22' : '#0d1017');
@@ -3498,10 +3449,6 @@
       setP('pin-labels', 'text-halo-color', day ? '#101715' : '#080b11');
       setP('custom-pins', 'text-color', '#ffffff');
       setP('custom-pins', 'text-halo-color', day ? '#101715' : '#080b11');
-      setP('route-shields', 'text-color', day
-        ? ['match', ['get', 'kind'], 'interstate', '#0b4a78', 'us', '#754000', 'toll', '#9e1946', '#2b1e25']
-        : ['match', ['get', 'kind'], 'interstate', '#8cd6ff', 'us', '#ffe082', 'toll', '#ff9db8', '#f5ece2']);
-      setP('route-shields', 'text-halo-color', day ? '#fffdf8' : '#120d10');
       setP('camp-labels', 'text-color', day ? '#fef08a' : '#ffe785');
       setP('camp-labels', 'text-halo-color', day ? '#2b1b04' : '#140e0a');
     }
@@ -3858,7 +3805,7 @@
         map.panBy([lx * 14, ly * 14], {duration: 0});
       }
       const l2 = pad.buttons[6]?.value || 0, r2 = pad.buttons[7]?.value || 0;
-      if (r2 > 0.2 || l2 > 0.2) map.zoomTo(Math.max(0.5, Math.min(10, map.getZoom() + (r2 - l2) * 0.06)), {duration: 0});
+      if (r2 > 0.2 || l2 > 0.2) map.zoomTo(Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + (r2 - l2) * 0.06)), {duration: 0});
       const tap = i => Boolean(pad.buttons[i]?.pressed && !gpPrevBtn[i]);
       if (tap(0) && snappedPinId) { const rec = markerFeatures.find(m => m.id === snappedPinId); if (rec) openCard(rec); }
       if (tap(1) && !card.hidden) closeCard();
@@ -3885,7 +3832,19 @@
     const availDay = {};
     Object.entries(tilesMeta.available || {}).forEach(([z, arr]) => { availNight[z] = new Set(arr); });
     Object.entries(tilesMeta.availableDay || {}).forEach(([z, arr]) => { availDay[z] = new Set(arr); });
-    const blankPng = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='), c => c.charCodeAt(0));
+    function oceanPixel(color) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      return Uint8Array.from(atob(canvas.toDataURL().split(',')[1]), c => c.charCodeAt(0));
+    }
+    // Decoded WebP ocean colors differ between the overview and z5–7 tiles.
+    const ocean = {
+      'detailed-v2': [oceanPixel('#020b1b'), oceanPixel('#09182c')],
+      'detailed-v2-day': [oceanPixel('#035a8f'), oceanPixel('#015a90')],
+    };
     let tileRequests = 0, oobSkipped = 0, z7TileRequests = 0;
     const maybeMarkReady = () => {
       if (basemapLoaded && ready) document.body.dataset.mapReady = 'true';
@@ -3894,13 +3853,14 @@
     maplibregl.addProtocol('gtatile', async (p, abortCtrl) => {
       const rest = String(p.url || '').replace(/^gtatile:\/\//, '');
       const m = /^(detailed-v2(?:-day)?)\/(\d+)\/(\d+)\/(\d+)\.webp$/.exec(rest);
-      if (!m) return {data: blankPng.buffer.slice(0)};
+      if (!m) throw new Error('Invalid local tile URL');
       const [, dir, zStr, yStr, xStr] = m;
       const isDay = dir === 'detailed-v2-day';
       const zSet = (isDay ? availDay : availNight)[zStr];
-      if (zSet && !zSet.has(yStr + '/' + xStr)) {
+      const seaPixel = ocean[dir][Number(zStr) >= 5 ? 1 : 0];
+      if (!zSet?.has(yStr + '/' + xStr)) {
         oobSkipped++;
-        return {data: blankPng.buffer.slice(0)};
+        return {data: seaPixel.buffer.slice(0)};
       }
       const fetchUrl = location.origin + (isDay ? tilesMeta.dayBase : tilesMeta.nightBase) + '/' + zStr + '/' + yStr + '/' + xStr + '.webp';
       const maxAttempts = navigator.onLine === false ? 1 : 4;
@@ -3919,7 +3879,7 @@
             }
             return {data: buf};
           }
-          if (res.status === 404) { oobSkipped++; return {data: blankPng.buffer.slice(0)}; }
+          if (res.status === 404) { oobSkipped++; return {data: seaPixel.buffer.slice(0)}; }
           lastErr = new Error('HTTP ' + res.status);
         } catch (err) {
           if (err?.name === 'AbortError') throw err;
@@ -3928,7 +3888,7 @@
         if (attempt < maxAttempts) await new Promise(r => setTimeout(r, navigator.onLine === false ? 150 : 1200 * (attempt + 1)));
       }
       if (lastErr) throw lastErr;
-      return {data: blankPng.buffer.slice(0)};
+      return {data: seaPixel.buffer.slice(0)};
     });
 
     // iPhone renders at 3x: a full-screen WebGL canvas is 2.25x the pixels of 2x for no visible
@@ -3941,22 +3901,11 @@
     styleJson.sources.baseDay.tileSize = dprTileSize;
     styleJson.sources.base.maxzoom = tilesMeta.nightMaxZoom || 7;
     styleJson.sources.baseDay.maxzoom = tilesMeta.dayMaxZoom || 7;
-    if (tilesMeta.bounds) {
-      styleJson.sources.base.bounds = tilesMeta.bounds;
-      styleJson.sources.baseDay.bounds = tilesMeta.bounds;
-    }
     if (Array.isArray(styleJson.layers)) {
       styleJson.layers.forEach(ly => {
         if (ly.id === 'base') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'none' : 'visible'};
         else if (ly.id === 'base-day') ly.layout = {...(ly.layout || {}), visibility: initThemeDay ? 'visible' : 'none'};
-        else if (ly.id === 'sea') ly.paint = {...(ly.paint || {}), 'background-color': initThemeDay ? '#025a8e' : '#030a1a'};
-        else if (ly.id === 'land-fill') {
-          ly.paint = {
-            ...(ly.paint || {}),
-            'fill-color': initThemeDay ? '#65896c' : '#0b1d2e',
-            'fill-opacity': initThemeDay ? ['interpolate', ['linear'], ['zoom'], 0.4, 0.68, 4, 0.78, 7, 0.88] : 0.0,
-          };
-        }
+        else if (ly.id === 'sea') ly.paint = {...(ly.paint || {}), 'background-color': initThemeDay ? tilesMeta.sea.day : tilesMeta.sea.night};
       });
     }
     document.body.dataset.theme = initThemeDay ? 'day' : 'night';
@@ -3972,8 +3921,8 @@
         container: 'map',
         style: styleJson,
         center: hasExplicitView ? [v[0], v[1]] : [-39.24, 8.6],
-        zoom: hasExplicitView ? Math.max(0.5, Math.min(10, v[2])) : 2.6,
-        minZoom: 0.4,
+        zoom: hasExplicitView ? v[2] : 2.6,
+        minZoom: tilesMeta.mapMinZoom ?? 0,
         maxZoom: tilesMeta.mapMaxZoom || 10,
         dragRotate: false,
         pitchWithRotate: false,
@@ -4035,7 +3984,7 @@
     mapEl.addEventListener('gesturechange', e => {
       e.preventDefault();
       if (!gestureLive || fingersDown() || !(typeof e.scale === 'number' && e.scale > 0)) return;
-      gestureZoom = Math.max(0.5, Math.min(10, gestureBaseZoom + Math.log2(e.scale)));
+      gestureZoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), gestureBaseZoom + Math.log2(e.scale)));
       if (gestureFrame) return;
       gestureFrame = requestAnimationFrame(() => {
         gestureFrame = 0;
@@ -4048,7 +3997,6 @@
     mapEl.addEventListener('gestureend', e => { e.preventDefault(); gestureLive = false; }, {passive: false});
 
     map.on('error', e => {
-      if (e?.sourceId === 'streets') streetsLoaded = false;
       if (!basemapLoaded && /webgl/i.test(String(e?.error?.message || ''))) {
         try { map.remove(); } catch {}
         map = null;
@@ -4120,6 +4068,8 @@
         cardTitle: card.hidden ? '' : (card.querySelector('h2')?.textContent || ''),
       });
 
+      // A shared view entirely over omitted ocean can finish without any HTTP tiles.
+      if (!basemapLoaded && oobSkipped && map.areTilesLoaded()) basemapLoaded = true;
       ready = true;
       renderDockAndMobileStrip();
       drawFilters();
@@ -4220,7 +4170,6 @@
       const onViewSettled = () => {
         viewTimer = 0;
         if (!map) return;
-        loadStreetsIfNeeded();
         if (layoutKeyFor(map.getZoom()) !== lastLayoutKey) layoutMarkers(false);
         if (consoleMode) updateReticleSnap();
       };

@@ -12,12 +12,6 @@
    "tileSize": 512,
    "minzoom": 0,
    "maxzoom": 7,
-   "bounds": [
-    -135.0,
-    -79.171335,
-    45.0,
-    79.171335
-   ],
    "attribution": "Open GTA 6 Map (CC BY 4.0) · Rockstar Games"
   },
   "baseDay": {
@@ -27,56 +21,19 @@
    ],
    "tileSize": 512,
    "minzoom": 0,
-   "maxzoom": 7,
-   "bounds": [
-    -135.0,
-    -79.171335,
-    45.0,
-    79.171335
-   ]
-  },
-  "land": {
-   "type": "geojson",
-   "data": "/map/assets/land.geojson?v=0ad0544f74"
-  },
-  "rails": {
-   "type": "geojson",
-   "data": "/map/assets/rails.geojson?v=0ad0544f74"
-  },
-  "routes": {
-   "type": "geojson",
-   "data": "/map/assets/routes.geojson?v=0ad0544f74"
-  },
-  "route-shields": {
-   "type": "geojson",
-   "data": "/map/assets/route-shields.geojson?v=0ad0544f74"
+   "maxzoom": 7
   },
   "counties": {
    "type": "geojson",
-   "data": "/map/assets/counties.geojson?v=0ad0544f74"
+   "data": "/map/assets/counties.geojson?v=42b6b0ed8f"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map/assets/camps.geojson?v=0ad0544f74"
+   "data": "/map/assets/camps.geojson?v=42b6b0ed8f"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map/assets/camp-labels.geojson?v=0ad0544f74"
-  },
-  "surfaces": {
-   "type": "geojson",
-   "data": "/map/assets/surfaces.geojson?v=0ad0544f74"
-  },
-  "buildings": {
-   "type": "geojson",
-   "data": "/map/assets/buildings.geojson?v=0ad0544f74"
-  },
-  "streets": {
-   "type": "geojson",
-   "data": {
-    "type": "FeatureCollection",
-    "features": []
-   }
+   "data": "/map/assets/camp-labels.geojson?v=42b6b0ed8f"
   },
   "regions": {
    "type": "geojson",
@@ -183,44 +140,42 @@
     "visibility": "none"
    },
    "paint": {
-    "raster-fade-duration": 180
+    "raster-fade-duration": 180,
+    "raster-contrast": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     0,
+     6,
+     0.38
+    ],
+    "raster-brightness-min": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     0,
+     6,
+     0.22
+    ]
    }
   },
   {
    "id": "base-day",
    "type": "raster",
    "source": "baseDay",
-   "layout": {
-    "visibility": "visible"
-   },
    "paint": {
-    "raster-fade-duration": 180
-   }
-  },
-  {
-   "id": "surfaces-shallow",
-   "type": "fill",
-   "source": "surfaces",
-   "filter": [
-    "==",
-    [
-     "get",
-     "k"
-    ],
-    "shallow"
-   ],
-   "paint": {
-    "fill-color": "#1d82a8",
-    "fill-opacity": 0.36
-   }
-  },
-  {
-   "id": "land-fill",
-   "type": "fill",
-   "source": "land",
-   "paint": {
-    "fill-color": "#65896c",
-    "fill-opacity": [
+    "raster-fade-duration": 180,
+    "raster-contrast": [
      "interpolate",
      [
       "linear"
@@ -228,45 +183,12 @@
      [
       "zoom"
      ],
-     0.4,
-     0.68,
      4,
-     0.78,
-     7,
-     0.88
-    ]
-   }
-  },
-  {
-   "id": "surfaces-fill",
-   "type": "fill",
-   "source": "surfaces",
-   "filter": [
-    "!=",
-    [
-     "get",
-     "k"
+     0,
+     6,
+     0.4
     ],
-    "shallow"
-   ],
-   "paint": {
-    "fill-color": [
-     "match",
-     [
-      "get",
-      "k"
-     ],
-     "park",
-     "#517d56",
-     "sand",
-     "#e5cfa3",
-     "urban",
-     "#7d9185",
-     "paved",
-     "#bac4c9",
-     "#6c8e72"
-    ],
-    "fill-opacity": [
+    "raster-brightness-max": [
      "interpolate",
      [
       "linear"
@@ -274,466 +196,10 @@
      [
       "zoom"
      ],
-     0.5,
-     0.48,
      4,
-     0.64,
-     8,
-     0.74
-    ]
-   }
-  },
-  {
-   "id": "buildings-fill",
-   "type": "fill",
-   "source": "buildings",
-   "minzoom": 3.8,
-   "paint": {
-    "fill-color": "#8b9b95",
-    "fill-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     3.8,
-     0.18,
-     6.5,
-     0.4,
-     9,
-     0.52
-    ]
-   }
-  },
-  {
-   "id": "buildings-line",
-   "type": "line",
-   "source": "buildings",
-   "minzoom": 4.8,
-   "paint": {
-    "line-color": "#394c57",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     4.8,
-     0.55,
-     8,
-     1.35,
-     10,
-     1.7
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     4.8,
-     0.48,
-     8,
-     0.9
-    ]
-   }
-  },
-  {
-   "id": "coast-line",
-   "type": "line",
-   "source": "land",
-   "minzoom": 1.0,
-   "maxzoom": 9.0,
-   "paint": {
-    "line-color": "#0b4b68",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.0,
-     0.85,
-     5,
-     1.25,
-     8.5,
-     0.8
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.0,
-     0.48,
+     1,
      6,
-     0.42,
-     9.0,
-     0.2
-    ]
-   }
-  },
-  {
-   "id": "streets-casing",
-   "type": "line",
-   "source": "streets",
-   "minzoom": 3.6,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#233229",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     3.6,
-     [
-      "match",
-      [
-       "get",
-       "k"
-      ],
-      "p",
-      2.0,
-      "t",
-      0.0,
-      1.35
-     ],
-     7,
-     [
-      "match",
-      [
-       "get",
-       "k"
-      ],
-      "p",
-      4.8,
-      "t",
-      2.5,
-      3.6
-     ],
-     10,
-     [
-      "match",
-      [
-       "get",
-       "k"
-      ],
-      "p",
-      8.4,
-      "t",
-      4.9,
-      6.6
-     ]
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     3.6,
-     0.48,
-     6.5,
-     0.84
-    ]
-   }
-  },
-  {
-   "id": "streets-minor",
-   "type": "line",
-   "source": "streets",
-   "minzoom": 4.8,
-   "filter": [
-    "==",
-    [
-     "get",
-     "k"
-    ],
-    "t"
-   ],
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#cfd9d3",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     4.8,
-     0.7,
-     8,
-     1.75,
-     10,
-     3.2
-    ],
-    "line-opacity": 0.68
-   }
-  },
-  {
-   "id": "streets-street",
-   "type": "line",
-   "source": "streets",
-   "minzoom": 3.8,
-   "filter": [
-    "==",
-    [
-     "get",
-     "k"
-    ],
-    "s"
-   ],
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#f3f6f4",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     3.8,
-     0.95,
-     7,
-     2.45,
-     10,
-     4.7
-    ],
-    "line-opacity": 0.88
-   }
-  },
-  {
-   "id": "streets-main",
-   "type": "line",
-   "source": "streets",
-   "minzoom": 3.6,
-   "filter": [
-    "==",
-    [
-     "get",
-     "k"
-    ],
-    "p"
-   ],
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#ffffff",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     3.6,
-     1.35,
-     7,
-     3.45,
-     10,
-     6.3
-    ],
-    "line-opacity": 0.99
-   }
-  },
-  {
-   "id": "route-casing",
-   "type": "line",
-   "source": "routes",
-   "minzoom": 1.4,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#465748",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.4,
-     1.8,
-     5,
-     3.8,
-     9,
-     6.8
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.4,
-     0.42,
-     5,
-     0.74
-    ]
-   }
-  },
-  {
-   "id": "route-lines",
-   "type": "line",
-   "source": "routes",
-   "minzoom": 1.4,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#f8efb8",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.4,
-     1.0,
-     5,
-     2.3,
-     9,
-     4.4
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     1.4,
-     0.68,
-     5,
-     0.92
-    ]
-   }
-  },
-  {
-   "id": "rail-casing",
-   "type": "line",
-   "source": "rails",
-   "minzoom": 2.6,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#3f4943",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2.6,
-     1.9,
-     6,
-     3.1,
-     9,
-     4.2
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2.6,
-     0.55,
-     5,
-     0.82
-    ]
-   }
-  },
-  {
-   "id": "rail-ties",
-   "type": "line",
-   "source": "rails",
-   "minzoom": 2.6,
-   "layout": {
-    "line-cap": "butt",
-    "line-join": "round"
-   },
-   "paint": {
-    "line-color": "#fff8ec",
-    "line-width": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2.6,
-     1.0,
-     6,
-     1.7,
-     9,
-     2.3
-    ],
-    "line-dasharray": [
-     2.2,
-     2.4
-    ],
-    "line-opacity": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2.6,
-     0.72,
-     5,
-     0.9
+     0.72
     ]
    }
   },
@@ -795,7 +261,7 @@
    "minzoom": 1.8,
    "paint": {
     "fill-color": "#facc15",
-    "fill-opacity": 0.16
+    "fill-opacity": 0.05
    }
   },
   {
@@ -1371,57 +837,6 @@
     "text-color": "#ffffff",
     "text-halo-color": "#18201d",
     "text-halo-width": 1.9
-   }
-  },
-  {
-   "id": "route-shields",
-   "type": "symbol",
-   "source": "route-shields",
-   "minzoom": 2.5,
-   "maxzoom": 8.5,
-   "layout": {
-    "text-field": [
-     "get",
-     "ref"
-    ],
-    "text-font": [
-     "Noto Sans Medium"
-    ],
-    "text-size": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     2.5,
-     10,
-     5.5,
-     12,
-     8,
-     13
-    ],
-    "text-padding": 4,
-    "text-allow-overlap": false
-   },
-   "paint": {
-    "text-color": [
-     "match",
-     [
-      "get",
-      "kind"
-     ],
-     "interstate",
-     "#0b4a78",
-     "us",
-     "#754000",
-     "toll",
-     "#9e1946",
-     "#2b1e25"
-    ],
-    "text-halo-color": "#fffdf8",
-    "text-halo-width": 2.0
    }
   },
   {
