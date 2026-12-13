@@ -25,15 +25,15 @@
   },
   "counties": {
    "type": "geojson",
-   "data": "/map/assets/counties.geojson?v=42b6b0ed8f"
+   "data": "/map/assets/counties.geojson?v=252c9b00f5"
   },
   "camps": {
    "type": "geojson",
-   "data": "/map/assets/camps.geojson?v=42b6b0ed8f"
+   "data": "/map/assets/camps.geojson?v=252c9b00f5"
   },
   "camp-labels": {
    "type": "geojson",
-   "data": "/map/assets/camp-labels.geojson?v=42b6b0ed8f"
+   "data": "/map/assets/camp-labels.geojson?v=252c9b00f5"
   },
   "regions": {
    "type": "geojson",

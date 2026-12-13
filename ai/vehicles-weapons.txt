@@ -2,127 +2,182 @@
 Source: https://juvx.github.io/vehicles/
 
 ## Section: /vehicles/
-Vlad’s garage companionPS5 Pro · Ultimate Edition · 10 Dec 2026 · Real Speeds, Laps & All 21 GaragesFree garages & slots Real speed & laps 13 vehicle classes Secret cars & tank Rare pickups Secret ThraxJump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
-Datamined 1.0.2.1 Physics · Runway Telemetry · Gellhorn Time Attack
-Real tested speed, track laps & why car bars lie
-In-game 0–10 Speed, Handling, and Strength bars hide massive differences between straight-line terminal velocity, cornering lap pace, and actual engine crash survival.
-#1 Upgraded Runway Speed
-Measured via GTA VI’s built-in Top speed reached readout across all 9 maxed supercars (EenGamer, Nov 27).
-Truffade Thrax 185.89 mph
-Piccia Furia 179.96 mph
-Pegassi Tempesta 179.01 mph
-EenGamer runway test ↗
-#1 Gellhorn Full-Loop Lap
-Verified Gellhorn International Raceway Full Loop time-attack records & 0–1000 Max Road Ratings (Leonida Racing / GTABoss).
-Progen Emerus 2:46.536
-Truffade Thrax 2:50.870
-Pegassi Vitello (914 Rd) 2:51.441
-Gellhorn lap leaderboard ↗
-#1 Real Tested Motorcycles
-Datamined stock top speed + fully upgraded Road Rating caps (demotes old #1 FCR 1000 at 122 mph to #6!).
-Nagasaki SFB 1000 138 mph · 872 Rd
-Burnished Alvino (Free) 135 mph · 849 Rd
-Nagasaki Carbon RS 130 mph · 844 Rd
-Max-upgraded bike caps ↗
-The Emerus Paradox
-9th on Runway, #1 on Track (-4.33s!)
-Progen Emerus holds the #1 Gellhorn track record (2:46.536), crushing Thrax (2:50.870) by 4.33s — yet finished 9th of 9 on upgraded runway top speed (174.18 mph)! Meanwhile, Sports cars Comet S2 (2:53.363) and Growler (2:54.910) beat Tempesta & Zorrusso around corners, and stock Gauntlet Hellfire (155.4 mph) outruns 4 stock supercars.
-Strength Bar Lies · KhrazeGaming Test
-Engine Placement + Willie’s Bash Bars
-Almost every stock car shows a fake 3.0 Strength. In head-on pole tests, Gunrunner Kamacho (6.2 Strength) survived 3–4 full-speed hits with 0 engine warning, while Truth & Justice Caracara (7.5 max Strength + snorkel) triggered an engine warning on Hit #1! Fit your Ultimate Edition One-Eyed Willie’s Bash Bars (+1.0 Strength, 0 speed loss) onto Jugular & Toros.
-50–70% Registration Arbitrage
-Same Max Cap, Half the Reg Cost & 0 Tracker
-Fully modded Standouts cap at the exact same Speed/Accel/Handling as stock models (except Truth & Justice Caracara’s 7.5 Strength & Emancipator Stallion). Hunt Standouts for tracker-free 50–70% cheaper registration: $29,900 Black Widow / Purple Drank / Royal Ruby Emerus (vs $59.9k), $8,500 Devil’s Rope Gauntlet (vs $28.4k), $8,950 Charred Toros (vs $29.9k), $3,150 KD’s SFB 1000 (vs $10.5k).
-Race & Physics Quirks (Build 1.0.2.1)
-Nitrous 0-Rating Cheese & Weight Strip
-Road Rating (0–1000) weights Accel & Handling ~2× Speed — and Nitrous Boost adds 0 Road Rating, letting you sneak nitrous builds under Gellhorn class caps! Knocking doors & front fenders off an Emerus cuts 0.21s (2%) off its ¼-mile (10.313s → 10.105s). Binary speed cap is 300 mph; GTA V curb/mid-drive boosts and air/roll steering are gone.
-All 9 Supercars — Stock Physics vs Upgraded Runway vs Gellhorn Lap
-Supercar (Drivetrain) | Stock Speed / 0–60 | Upgraded Runway | Gellhorn Lap / Max Road | Best Standout Reg / Flip
-Truffade Thrax (AWD) | 171.3 mph · 2.43s | 185.89 mph (#1) | 2:50.870 (#2) · 883 Rd | Andrew Node’s: $70,000 (0 tracker vs $100k) · Keep #1
-Progen Emerus (RWD) | 161.7 mph (#2) · 2.65s | 174.18 mph (#9) | 2:46.536 (#1!) · 906 Rd | Black Widow / Purple Drank / Ruby: $29,900 (0 tracker) · Ruby sells $33,000!
-Pegassi Vitello (AWD) | 159.3 mph · 2.75s | 177.06 mph (#6) | 2:51.441 (#3) · 914 Rd (#1!) | Dante’s / Lipgloss Vitello ($43,750 stock reg; sells $18,865)
-Piccia Furia (RWD) | 152.9 mph · 2.95s | 179.96 mph (#2) | 2:51.962 (#4) · 873 Rd | Dragon Gate Furia: $36,250 (Ch 4 Y Hotel vs $66,250; sells $23,045)
-Grotti Itali RSX (AWD) | 150.3 mph · 2.85s | 178.22 mph (#5) | 2:53.227 (#5) · 873 Rd | Dolce Vita / Status RSX ($40,650 stock reg; sells $18.2k–$20.6k)
-Pegassi Tempesta (AWD) | 149.4 mph · 3.0s | 179.01 mph (#3) | 2:57.291 (#8) | Raul’s Tempesta: FREE + free garage (Randy’s Wish List)
-GranForma Zorrusso (AWD) | 150.7 mph · 3.1s | 178.42 mph (#4) | 2:58.639 (#9) | Tsunami Zorrusso: SELL for $23,375 (skip steep $87,400 reg)
-’95 Grotti Cheetah (RWD) | ~148 mph · ~3.4s | 176.36 mph (#7) | Classic RWD | 1010 Cheetah: FREE + Southside Storage (Ch 3 missable 1010)
-’96 Pegassi Infernus (RWD) | ~147 mph · ~3.3s | 174.34 mph (#8) | Classic RWD · 835 Rd | Gold Rope Infernus ($34,750 reg; unlocks Vice Vinyl livery)
-Top 10 Free Standout Cars to Sell vs Keep (Repair First for +$600+!)
-Always tap Repair at Pay ’n’ Spray before selling — even minor scratches cut fence payouts by $600+ (verified on Pink Gin Tulip: $5,150 damaged → $5,750 pristine).
-Vehicle (Location) | Pristine Sell Cash | Register Cost | Best Play (Money vs Collector)
-Progen Royal Ruby Emerus (Vespucci Island, 0 tracker) | $33,000 (#1!) | $29,900 | #1 Cash Flip (or keep if you sell Purple Drank/Black Widow instead)
-Progen Purple Drank Emerus (Waxman Island, 0 tracker) | $32,635 | $29,900 | Keep 1 ($30k saved vs stock Emerus), sell any respawned copies
-Buckingham Bourbon Windsor (Sound4Sound Studio) | $24,000 | $9,500 | #1 Non-Supercar Cash Flip (huge 2.5× sell-to-reg ratio)
-GranForma Tsunami Zorrusso (Peacock Estates) | $23,375 | $87,400 | SELL — slowest supercar lap (2:58.639) with an $87.4k reg bill
-Truffade Andrew Node’s Thrax (Starfish Island, 0 tracker) | $21,250–$23,375 | $70,000 | KEEP #1 (saves $30k & skips Advanced Tracker; repeats sell ~$10k)
-Piccia Dragon Gate Furia (Y Hotel Ch 4 Valet) | $23,045 | $36,250 | Sell stock Furia spawns ($23,045); register Dragon Gate if saving $30k
-Pegassi Charred Toros (La Perle Trap House, 0 tracker) | $22,835–$23,045 | $8,950 | Must-Keep 6-Bag SUV (saves $21k vs stock) or fast Ch 2 $23k flip
-Bravado Devil’s Rope Gauntlet (Hog Stars, Ambrosia, 0 tracker) | $21,890 | $8,500 | Must-Keep #1 Muscle (155.4 mph stock, saves $19,900 vs stock Hellfire)
-Vanessa’s Pink Pfister Growler (Del Rio Blvd 92665) | $20,600 | $0 (Pre-owned!) | KEEP! Unique A55 GRL plate + comes with its own free garage slot
-Canis Gunrunner / Black Moth Kamacho (Vice City / Watson Bay) | $16,140–$16,315 | $6,700 | KEEP Gunrunner! #1 real crash-test tank + winch + 6 loot-bag slots
-All 21 Garages Reconciled · 13 Free Garages · BuckMe Gold -20% Strategy
-Free garages, extra vehicle slots & maximum collector storage
+Vlad’s garage companionPS5 Pro · Ultimate Edition · 13 Dec 2026 · Latest Rare Cars, 7 Hidden Stock Cars, Speeds & All 21 GaragesLatest rare & stock Free garages & slots Real speed & laps 13 vehicle classes Secret cars & tank Rare pickups Secret ThraxLatest Rare, Container & 7 Hidden Stock Cars (Dec 13) ↓Only Rare Cars Map ↗Jump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
+Latest Research · 13 Dec 2026 · 719 Standout Spawns · 7 Hidden Stock Cars · 5 Container Cars
+Latest rare car discoveries, stock vs one-off split & tracker caveat
+Newest verified car discoveries sorted by date — with exact tool/tracker tiers, earliest chapter gates, why registering a car you plan to flip loses 3×–7× its value, and direct map deep links. Spoilers are open by default for your post-story replay.
+Open “Only rare cars” map preset ↗
+Free / Stock vs One-Off & 7 Hidden Stock Cars ↓
+All 21 Garages & Free Slots ↓
+Latest Rare, Container & Hidden Stock Car Guides (Sorted Newest First)
+Every card shows publication date, source video length + start timestamp, chapter/tool prerequisites, reward, and verified ?place= map pins.
+2026-12-13
+1:12 · Start 0:05
+Ch 3+ (Meet the Heders)
+Cut-off Tool Required
+Spoiler: Ch 3 Tool
+5 Secret Cars Hidden Inside Yellow SCOOP Containers
+Unlock the Cut-off Tool in Chapter 3 (Meet the Heders), then slice the padlocks off five yellow SCOOP shipping containers: 0:15 #5 Blue Drake Penumbra w/ nitrous (Gellhorn Raceway), 0:26 #4 Caliente Picador (N. of Grassrivers), 0:36 #3 Muckspreader Bandito (Boone Speedway, Hamlet), 0:45 #2 Annis Pixel Elegy (Capri construction yard behind crate/porta-potty), and 0:54 #1 Albany Cuban Hermes (Port Gellhorn docks).
+Reward: 5 pre-modded container builds (nitrous Penumbra, off-road Bandito, Pixel Elegy, Caliente Picador, Cuban Hermes) — stealable with zero Key Cloner.
+Watch container guide (0:05) ↗
+Show Pixel Elegy on map ↗
+Cuban Hermes pin ↗
+Bandito pin ↗
+2026-12-13
+0:15 · Start 0:00
+Ch 1+ Free Roam
+Ch 3 Cloner for Exotics
+Spoiler-free
+Best High-Density Rare Car Spawn Strip (Vice Beach & Starfish Island)
+Fastest coastal loop for spotting high-end custom exotics and luxury sedans in one pass. Cycle between Starfish Island driveways and Ocean Beach boutique lots during daytime traffic; Standard-tracker sedans steal in Chapter 1, while Advanced-tracker hypercars require Randy’s Ch 3 Key Cloner.
+Reward: Repeatable spawn cluster for custom Emerus, Schafter, and Vice Beach standout builds.
+Watch spawn clip (0:00) ↗
+Show Black Widow Emerus on map ↗
+Lagoon Schafter pin ↗
+2026-12-12
+SubscribeForTacos · 9:10 · Start 0:07
+5 Std (Ch 1+) · 2 Adv (Ch 3 Cloner)
+Never Register to Flip!
+All 7 Hidden Stock Cars (Exact Locations + Cost to Register & Sell)
+Complete breakdown of Leonida’s 7 hidden stock builds: 0:13 Blue Drake Penumbra ($1,850 sell / $6,750 reg), 0:43 Murica Dominator ($3,050 / $11,250), 1:17 Grotti Status RSX ($8,455 / $40,650 · Cloner), 2:24 Battler Picador ($2,700 / $9,900), 3:44 Burning Cypher ($3,245 / $23,000), 5:10 Darkling Dominator ($3,230 / $11,250), and 6:21 Progen Seaspray Emerus ($19,900 / $59,900 · Cloner).
+Reward: Up to $42,380 raw chop-shop cash across all 7 cars (or 60%+ off MSRP by registering Seaspray Emerus & Status RSX as keepers).
+Watch all 7 stock cars (0:07) ↗
+Show Seaspray Emerus on map ↗
+Status RSX pin ↗
+2026-12-12
+0:47 · Start 0:05
+Ch 1+ Free Roam
+Illegal Ops: Kolt / M7 / Final Chapter
+How to Find 5 Secret Custom Muscle Cars (Motel, Weed Grow & Towing Ops)
+0:05 Red supercharged Firebug Dominator parked at Kolt’s La Cascara Motel in Port Gellhorn; 0:22 green custom Verdant Buccaneer at M7’s Weed Grow; 0:29 blower-equipped ’82 Imponte Ruiner in a Key Lento front yard; and 0:37 black-and-red Imponte Bloodbath Phoenix inside Final Chapter’s Slator Towing Inc garage in South Salton.
+Reward: 5 pre-tuned custom muscle builds (no Key Cloner required; clear or sneak the Illegal Operation bays).
+Watch muscle car route (0:05) ↗
+Show Bloodbath Phoenix on map ↗
+Firebug Dominator pin ↗
+2026-12-11
+Short · Start 0:00
+Ch 1+ Free Roam
+No Cloner Needed for Lot Access
+Spoiler-free
+4 Free Rare Cars Parked Together in 1 Secret Compound Lot
+Multi-bay luxury lot where up to four rare pre-specced builds spawn side-by-side. Ideal early test-drive and fence-flip stop when you want multiple standout options in a single visit without hunting single back-alley spawns.
+Reward: 4-car cluster spawn including Gloriana Key / coastal exotic rotation.
+Watch 4-car lot clip (0:00) ↗
+Show Gloriana Key Emerus lot on map ↗
+2026-12-07
+Hazard · 13:59 · Start 0:00
+Ch 1–Post-Story
+Spoiler: Tank Bunker Puzzle
+30 Most Rare Cars & Exact Locations (Storable Police Bison + Tank)
+Full 30-vehicle rarity tour highlighting the Bravado Bison 1800 Police (the only police vehicle in GTA VI that Pay-N-Spray lets you register and store permanently!), the lifted off-road Monster Futo, and the 4-bunker Hauners Ridgway Tank.
+Reward: Permanent storable Police Bison 1800 truck, Monster Futo, and endgame armored vehicles.
+Watch Hazard’s 30 cars (0:00) ↗
+Show Police Bison 1800 on map ↗
+Monster Futo pin ↗
+2026-12-04
+BRO YOU WACK · 10:04 · Start 0:33
+Ch 1+ (Most Need No Cloner)
+Spoiler: Ch 3 Mansion
+10 Rare Hidden Car Locations (Most Need Zero Key Cloner)
+0:33 Splattered Vitello, 1:13 Andrew Node’s Thrax (Ch 3 mansion garage), 2:55 Annis Pixel Elegy (Capri SCOOP container), 4:13 Seafoam Picador, 5:56 Cultivator Sandking, 7:06 Ghosts Exposed Parkland, 7:45 Pfister Hornet Growler, 8:34 Firebug Dominator, and 9:13 Invetero Enforcer Coquette.
+Reward: 10 unique liveried & body-kitted cars across sports, muscle, off-road, and hypercar classes.
+Watch 10 hidden cars (0:33) ↗
+Show Hornet Growler on map ↗
+Enforcer Coquette pin ↗
+2026-11-21
+LunarGaming · 9:33 · Start 0:10
+Ch 1–2 Early Roam
+Standard / 0 Tracker
+Spoiler-free
+21 Early-Game Rare Cars & Gun Pairings (Leonida Keys to Grassrivers)
+Chapter 1–2 starter sweep moving north from the Keys: 0:10 Riquezas Key, 0:40 Permit Keys, 1:46 Key Lento (Ruiner Turbo), 4:38 Gambit Bay, and 5:09 Grassrivers — pairing nearby free-roam standout cars with zero-cost weapon pickups along the same highway.
+Reward: Early Ruiner Turbo & Keys standout rotation before Chapter 3 tools unlock.
+Watch early Keys sweep (0:10) ↗
+Show Key Lento Ruiner Turbo on map ↗
+Tracker Tiers, Resale Caveat & Free/Stock vs One-Off Cars
+Resale & Tracker Caveat (Read Before Paying Pay-N-Spray Registration!):
 
 [Truncated for fast AI fetch — full HTML page available on the site.]
 
 ## Section: /weapons/
-Vlad’s weapons guide10 December 2026 · Datamined 1.0.2.1 & PS5 Frame-Tested RankingsReal stats & bars 4-slot loadout Stock rankings Unique rankings Replay & missables Pickup map
-Your 4-slot mission loadout
-GTA VI carries 2 longarms + 2 sidearms on foot (keep specialty spares in your car trunk or Paradise Garage weapon locker). Built from datamined 1.0.2.1 damage and PS5 frame counts rather than misleading shop bars.
-Longarm #1 · Everyday main
-Duke 556 (or Heathen)
-22 dmg @ 600 RPM = 220 DPS (40-rd mag + Deever Tech Suppressor; toggle loud/quiet via L1 + Square). Prefer bursts? Hillinger Heathen hits 30×3 = 90/burst.
-Longarm #2 · Close / Precision flex
-Comshot 12 / Black Eagle M306
-Goodwin Comshot 12 deals 27/pellet (free Ch 1 Unpacked Comshot 12; KVGA-12 loses 50% dmg at 3m!). Swap to Black Eagle M306 TMR (35 dmg, 9.5 Acc, 150m HS) outdoors.
-Sidearm #1 · Car-door punch
-Gil’s Kalinga .50
-60 base dmg with a hidden 1.75× point-blank bonus (105 dmg @ 3m!) and penetration 5 to punch straight through car doors.
-Sidearm #2 · Full-auto / Stealth
-Stoner K17 MCD / Quarter Mile ES9
-Klose K17 MCD fires 25 dmg full-auto (up to 40-rd mag — out-damages a Duke 556 per bullet!). For stealth robberies, run suppressed Klose K17 (25 dmg) or Quarter Mile ES9 (5.6 Acc).
-Golden Attachment Rule (TheXclusiveAce PS5 Frame Test): The Handling bar does NOTHING measurable (0 frames on ADS, sprint-to-fire, reload, swap, movement, or bloom), Extended Magazines add ZERO reload penalty, and Suppressors lose 0% damage while adding +0.2..+0.4 Accuracy. Stack max Accuracy barrels, handguards, stocks, and foregrips + largest magazine on every gun, and remember weapon mods & ammo are separate for Jason and Lucia.
-Datamined 1.0.2.1 + Controlled PS5 Frame Tests
-Why in-game gun bars lie
-Cross-checking Xbox Series 1.0.2.1 weapon files (six.mics.dev, vice.city) against TheXclusiveAce’s PS5 frame-by-frame tests proves Ammu-Nation and Big Shots bars invert several top weapons.
-Finding #1 · Inverted Damage Bars
-5.0-Bar Rifles Beat 5.4-Bar Rifles
-Kozlov KZ-59 shows 5.4 Damage vs Duke 556’s 5.0 — yet Duke deals 22 dmg @ 600 RPM (220 DPS, 720 m/s) while KZ-59 deals 20 dmg (200 DPS, 420 m/s). Hillinger Heathen also shows 5.0 but deals 30 dmg/shot (90/burst)! Every SMG displays a fake 4.2 bar across a 16 to 26 dmg real spread.
-Finding #2 · Handling = 0 Frames
-Ignore Red Handling Arrows
-Frame-counted across ADS, sprint-to-fire, reload, weapon swap, aim-walk speed, and reticle bloom: max vs min Handling produces 0 frame difference. Accuracy mods don’t shrink resting spread — they slow bloom expansion and speed reticle reset. Extended mags also carry 0 reload penalty.
-Finding #3 · Suppressors & Brand Flip
-0% Damage Loss + Brand Swap
-Suppressors deal 100% full base damage, cut gunshot report by 2 noise tiers, and add +0.2..+0.4 Accuracy (toggle anytime via L1 + Square). Check the Accuracy preview before buying: Deever Tech wins (+0.4 Acc) on Duke 556, M306, FRA, VF-G1 & Laird 350, while Aftermath wins on ES9 & Mediator.
-Finding #4 · Hidden Body & Car Weak Spots
-Throat, Outer Hips & Center Fuel Tank
-Hidden Red (lethal): Throat (instant drop) & Spine. Hidden Yellow (~1.4× non-lethal, keeps Professional profile): Shoulders & outer Hips (barely move on sprinting guards). Shoot straight through a car floor into the center undercarriage fuel tank (not the gas cap), or shoot cell phones out of witnesses’ hands to cancel 911 calls.
-Weapon (Class) | Real Base Damage | Menu Dmg Bar | Ballistics / Falloff / Pen | Real Verdict
-Hillinger Heathen (AR) | 30 (90 / 3-rd burst) | 5.0 (understated) | 720 m/s · 87.5 m HS · 1.35× recoil rec | #1 AR per pull (+36% harder per bullet than Duke/VF-G1)
-Duke 556 vs Kozlov KZ-59 (AR) | 22 (220 DPS) vs 20 (200 DPS) | 5.0 vs 5.4 (lie) | 720 m/s vs slow 420 m/s · both 600 RPM | Duke 556 #1 full-auto AR; skip KZ-59 & Hind
-Goodwin Comshot 12 vs Moreland 850 | 27/pellet vs 18/pellet | 7.7 vs 7.5 (lie) | KVGA-12 (21/pellet) drops ×0.5 @ 3m, ×0.25 @ 12m | Comshot 12 #1 overall; KVGA-12 strictly <5m indoors
-Fairview Kalinga .50 (Pistol) | 60 (105 @ 3m!) | 7.0 | Pen 5 · 40 m HS · 150 vehicle force | #1 Pistol — hidden 1.75× point-blank chest one-tap
-Schlamm DRX / Klose K17 MCD | 30 semi / 25 full-auto | 4.0 (lie) vs ES9 4.2 | K17 MCD 24/33/40-rd mag · 45 m HS | Both out-damage Girardi ES9 (23 dmg) despite lower bar
-AdB PD-90 vs DSG / W-10 (SMG) | 26 vs 16 | All 8 SMGs show 4.2! | PD-90 / VF5 / DW-9: 540 m/s, 50 m HS (longarm) | PD-90 #1 SMG (hits harder per shot than a Duke 556!)
-Hillinger M306 TMR / M306 vs W-14 | 35 vs 30 (Mediator 27) | 6.2 vs 5.8 (Mediator 4.8) | M306 & Mediator: 150 m HS · W-14: 40 m HS | M306 #1/2; $900 Mediator beats W-14 past 40 m
-Fairview FF-SR vs FF-50 (Sniper) | 120 vs 120 (identical!) | 8.0 vs 8.5 (fake gap) | Pen 8.5 · 860 m/s · 210 m HS · 10-rd vs 5-rd | FF-SR #1 (2× mag, -$1,025); Bolt-actions hit 4,000 m/s & 1,000 m HS!
-Goodwin LMG 6 vs AdB M350 | 65 vs 55 | 6.8 vs 6.4 | M350 has 7.5 pen (#1 non-sniper) + 200-rd mag | LMG 6 #1 raw kill power; M350 #1 vehicle/cover shredder
-Combat Knife / Machete vs Bat | 150 vs 70 (Switchblade 121) | Unlisted | Shovel/Sledge 90 · Brass Knuckles 15 | Blades deal 2.14× Baseball Bat damage
-Datamined 1.0.2.1 Stock RankingsTop picks by class
-Every class re-ordered using real game-file base damage, falloff curves, penetration, and Handling=0 attachment testing. All original illustrated models remain below at their true rank.
-Assault rifles4 picks30 DMG90 / 3-rd burst · 87.5m HS#1Hillinger Heathen
-NEW #1 · 90-damage burst kingShows a modest 5.0 Damage bar, yet game files reveal 30 base damage per bullet (90 per 3-round burst), 87.5 m headshot reach, and 1.35× recoil recovery ($2,450).
-Recommended setup40-round extended mag → longest Accuracy barrel/handguard → foregrip → low-zoom optic. Ignore red Handling arrows.
-#2Duke 556
-#1 Full-auto main (220 DPS)22 real damage at a frame-tested 600 RPM (220 body DPS, 720 m/s). Beats the 5.4-bar Kozlov KZ-59 (20 dmg, 200 DPS, 420 m/s) for $1,450.
-Recommended setup40-round Metal mag (0 reload penalty) → max-Accuracy handguard + foregrip → Deever Tech Suppressor (+0.4 Acc; toggle via L1+Square).
-#3ADB FRA
-7.62×51mm car-door penetrator26 real damage, 84 m headshot range, and 5.4 bullet penetration that punches cleanly through both doors of a vehicle ($2,900).
-Recommended setup30-round extended mag → max-Accuracy barrel/stock + foregrip → Deever Tech Suppressor (+0.4 Acc).
-#4Vom Feuer VF-G1
-
-[Truncated for fast AI fetch — full HTML page available on the site.]
-
+Vlad’s weapons guide13 December 2026 · Latest Uniques, Store-Only vs Illegal Ops & Datamined 1.0.2.1 RankingsLatest & store vs loot Real stats & bars 4-slot loadout Stock rankings Unique rankings Replay & missables Pickup map
+Latest Research · 13 December 2026 · 115 Pinned Uniques · 7 Store-Only · 28+ Illegal Operation Guns
+Latest legendary discoveries, store-only vs loot-only & Illegal Operation tags
+Newest verified weapon discoveries sorted by date — including the North Hamlet tractor/blue-door warehouse lockup breach, every store-only Ammu-Nation/Pawn & Gun counter unique (locked attachments, shared by both characters), and loot-only uniques tagged by Illegal Operation gang. Spoilers are open by default for your post-story replay.
+Open “Only unique weapons” map preset ↗
+Store-Only (7) vs Loot-Only & Illegal Ops ↓
+GTABase Unique Weapon Index (125) ↗
+Latest Legendary & Secret Weapon Guides (Sorted Newest First)
+Every card lists publication date, video length + start timestamp, chapter/tool prerequisites, reward, and verified ?place= map pins.
+2026-12-13
+1:06 · Start 0:12
+Ch 2+ (Partner Switch)
+Tractor Across Street
+Spoiler: Early Breach
+North Hamlet Tractor Container & Blue-Door Gun Warehouse Breach
+Head north of Hamlet (0:12): drive the tractor parked across the street into the blue shipping container blocking the shed door (0:18) to claim the Black Eagle M306 TMR, then continue down the road to the locked blue-door warehouse (0:33): call your partner, run against the blue door as Lucia, switch to Jason, and step back to clip inside early.
+Reward: Black Eagle M306 TMR + full warehouse table (ARs, SMGs, shotgun, pistols, grenades, free armor, 2 Zombix & 2 Adrenaline shots).
+Watch warehouse breach (0:12) ↗
+Show Black Eagle M306 on map ↗
+Blue-Door Warehouse pin ↗
+2026-12-12
+0:30 · Start 0:07
+Ch 2+ Partner Switch
+No Lockpick / Cut-off Needed
+Spoiler: Early Breach
+All-Legendary Lockup Angle (.50 Pistol, Explosives & Quad Getaway)
+30-second speed-route into the same 2-character blue-door warehouse (0:09), highlighting the Fairview Kalinga .50 and heavy explosives table (0:19) plus the parked quad bike outside (0:24) for an immediate off-road getaway.
+Reward: Free Kalinga .50 sidearm, full explosives restock, and getaway quad.
+Watch 30s lockup clip (0:07) ↗
+Show Lockup Warehouse on map ↗
+2026-11-30
+100% Guides · 2:37:03 · Start 0:00:10
+Ch 1–Post-Story
+Full Compendium Order (open)
+All 130 Legendary Weapons (Exact In-Game Progress → Weapons → Variants Order)
+Master checklist ordered slot-for-slot with your pause-menu Compendium: 0:01:02 Assassin Nipper .38, 0:03:38 Gil’s Kalinga .50, 0:04:24 Convict Kalinga .50, 0:07:45 Quarter Mile ES9, 0:15:11 Russo’s 1922, 0:19:46 Brainwasher 1922, 0:34:09 Brian’s 1922, 0:45:02 Furry DW-9, 0:50:07 Scrapper VF5C, and 1:14:59 Hellspawn Comshot 12.
+Reward: Audit and fill every blank slot across all 130 Compendium weapon variants.
+Watch 130-variant index (0:10) ↗
+Gil’s Kalinga .50 pin ↗
+Hellspawn Comshot pin ↗
+2026-11-29
+Legacy Gaming · 13:09 · Start 0:25
+Ch 1+ Free Roam
+6 Illegal Ops + 4 World Pickups
+10 Secret Weapons You Need to Find Early (Zero Story Gate)
+2:19 Gun Nut SMS-01, 3:35 Kingfishers Akulus (Illegal Op), 4:53 Gutterball Moreland 850 (Illegal Op), 6:19 Scrapper VF5C (Illegal Op), 7:43 Clunker 556 (Illegal Op), 9:07 Kolt & Associates 556 (Illegal Op), 10:21 Couch Potato Mustang .357, and 11:14 Kolt & Associates Vatra (Illegal Op).
+Reward: 10 free named rifles, shotguns, SMGs, and revolvers claimable right out of Chapter 1.
+Watch 10 secret guns (0:25) ↗
+Show Kolt 556 on map ↗
+Gutterball 850 pin ↗
+2026-11-22
+0:30 · Start 0:04
+Ch 1+ Cash Only · 24 Gun Shops
+Attachments Locked!
+Store-Only Ammu-Nation & Pawn Counter Uniques Explained
+Inspect the glass counters inside Leonida’s 24 gun stores (Phil’s Ammu-Nation in Vice City carries two at once). Buying a counter unique unlocks it permanently in the weapon locker for both Jason & Lucia, but counter-unique attachments are locked — buy the stock base weapon if you want custom Modify builds.
+Reward: Instant store-only named variants (Star Spangled 556, Basher Gorse 425, Vice City Heathen, and 4 more below).
+Watch counter-unique rule (0:04) ↗
+Show Star Spangled 556 on map ↗
+Basher Gorse 425 pin ↗
+2026-11-20
+Misleading · 16:34 · Start 0:21
+Ch 1+ Free Roam
+GTABase 125 Cross-Checked
+20 Unique Free-Roam Weapons (Full-Auto Switch Pistol, Rocket RV & Island Sniper)
+0:21 Stoner K17 MCD full-auto switch pistol, 2:34 Balsero RV Rocket Launcher + Conspiracist Type 9, 9:09 Black Eagle M306, 10:56 Explorer’s Knife, 12:14 Crabshack VF5, and 14:12 Island Poacher FF-50 (.50 anti-materiel sniper). Cross-referenced with GTABase’s 125-weapon index (115 pinned unique-weapon + 231 weapon-pickup markers on our map).
+Reward: Best free-roam sidearm (25 dmg full-auto K17 MCD) + free anti-armor FF-50 sniper.
+Watch 20 unique guns (0:21) ↗
+Show Stoner K17 MCD on map ↗
+Island Poacher FF-50 pin ↗
+Store-Only Counter Uniques (All 7) vs Loot-Only Uniques & Illegal Operation Tags
+3 Acquisition Rules (Store-Only vs Illegal Operation Loot vs Story Window):
+• [STORE-ONLY] Counter Uniques (7 verified pins below): Sit on physical display counters inside Ammu-Nation / Pawn & Gun shops. Never expire, unlock for both protagonists, and come pre-kitted with locked attachments.
+• [ILLEGAL OPERATION] Loot-Only Uniques (28+ across the 39 standard + 1 Ultimate hideouts): Spawn inside gang hideouts on weapon tables, safes, or bosses. Because gang guards repopulate after several in-game days (even after clearing Key Valuables for Pest Control), missed hideout guns remain recoverable in post-story free roam.
+• [PUZZLE / SECRET] vs [STORY WINDOW] Loot-Only Uniques: Puzzle rewards (Brainwasher 1922, Russo’s 1922, Hellspawn Comshot 12, Tallaloko Knife) stay open forever, whereas mission-only drops (Gil’s Kalinga .50 in Ch 3 Paradise Lost, Convict Kalinga .50 in Ch 2) must be picked up during their window.
+Store-Only Variant (All 7) | Class & Locked-Mod Rule | Exact Counter Location | Chapter Gate | Map
+Star Spangled 556 STORE-ONLY | Duke 556 AR · Patriotic skin, locked factory attachments | Phil’s Ammu-Nation counter, Vice City | Ch 1+ (Cash only) | Map ↗
+Honky Tonk Mustang .357 STORE-ONLY | Mustang .357 Revolver · Second counter display at Phil’s | Phil’s Ammu-Nation counter, Vice City | Ch 1+ (Cash only) | Map ↗
 
 ## All 21 Garages & Free Vehicle Slots Summary (/vehicles/#free-garages)
 - Global Cap: 16 base (4 story = 8 slots + 8 bought = 8 slots) + 5-6 free secret/reward + 1 Ultimate Paradise + 1 Pre-Order Shore Court + 2 active outside = 25-26 cars (26-27 w/ GTA+ Caledonia Blvd). Unregistered garage storage glitch = DEBUNKED; Scooter Bros retrieves impounded cars remotely.

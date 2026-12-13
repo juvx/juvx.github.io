@@ -51,7 +51,7 @@ Sticky Bomb shortcut: Any coded camp/bank safe pops instantly with a Sticky Bomb
 Update 1.003 (Nov 30) changes: You can intimidate store clerks immediately with zero prompt delay — and police impound lots now trigger alarms on break-in.
 Winch on your Caracara 4×4: Fit a Mod Shop winch to yank outdoor ATMs straight out of walls across Leonida!
 Start with Stat-Boost Secrets →
-Browse All 40 Enemy Camps →
+Browse All 39 + 1 Ultimate Camps →
 First Playthrough Session Checklist & Notes (Archived · saved checkmarks preserved)
 This session
 Keep a Chapter 4 manual save in a separate slot.Check the map and messages for a time-sensitive invitation.Keep $75,000 available in Checking for the story fee.Check the Personal map filter for the Squalo at Washington Beach.0 of 4 complete
@@ -12595,7 +12595,178 @@ Open a field guide to browse its photographs, maps and pickup instructions here.
 STARFISH ISLAND / COLLECTOR PICKUPAndrew Node’s ThraxOpen the car, marked map and two entry routes →In-game capture from AlcastHQ. Full image credits and walkthrough inside the vehicle atlas.Vehicle atlas · races, builds & rare pickups
 Grand Theft Auto VI   /   Story modeLeonida Motor Guide
 All 13 vehicle classes re-ranked with datamined physics, upgraded runway top speeds, Gellhorn lap records, crash-survival testing, 50–70% Standout registration arbitrage, and every free garage & extra vehicle slot in Leonida.
-Honeycomb Emerus · Crosstown · AlcastHQVlad’s garage companionPS5 Pro · Ultimate Edition · 10 Dec 2026 · Real Speeds, Laps & All 21 GaragesFree garages & slotsReal speed & laps13 vehicle classesSecret cars & tankRare pickupsSecret ThraxJump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
+Honeycomb Emerus · Crosstown · AlcastHQVlad’s garage companionPS5 Pro · Ultimate Edition · 13 Dec 2026 · Latest Rare Cars, 7 Hidden Stock Cars, Speeds & All 21 GaragesLatest rare & stockFree garages & slotsReal speed & laps13 vehicle classesSecret cars & tankRare pickupsSecret ThraxLatest Rare, Container & 7 Hidden Stock Cars (Dec 13) ↓Only Rare Cars Map ↗Jump to Free Garages & Extra Slots (All 21 Garages) ↓Real Supercar Speeds, Lap Times & Sell/Keep Table ↓Rare Vehicles & Quest Rewards ↓
+Latest Research · 13 Dec 2026 · 719 Standout Spawns · 7 Hidden Stock Cars · 5 Container Cars
+Latest rare car discoveries, stock vs one-off split & tracker caveat
+Newest verified car discoveries sorted by date — with exact tool/tracker tiers, earliest chapter gates, why registering a car you plan to flip loses 3×–7× its value, and direct map deep links. Spoilers are open by default for your post-story replay.
+Open “Only rare cars” map preset ↗
+Free / Stock vs One-Off & 7 Hidden Stock Cars ↓
+All 21 Garages & Free Slots ↓
+Latest Rare, Container & Hidden Stock Car Guides (Sorted Newest First)
+Every card shows publication date, source video length + start timestamp, chapter/tool prerequisites, reward, and verified ?place= map pins.
+2026-12-13
+1:12 · Start 0:05
+Ch 3+ (Meet the Heders)
+Cut-off Tool Required
+Spoiler: Ch 3 Tool
+5 Secret Cars Hidden Inside Yellow SCOOP Containers
+Unlock the Cut-off Tool in Chapter 3 (Meet the Heders), then slice the padlocks off five yellow SCOOP shipping containers: 0:15 #5 Blue Drake Penumbra w/ nitrous (Gellhorn Raceway), 0:26 #4 Caliente Picador (N. of Grassrivers), 0:36 #3 Muckspreader Bandito (Boone Speedway, Hamlet), 0:45 #2 Annis Pixel Elegy (Capri construction yard behind crate/porta-potty), and 0:54 #1 Albany Cuban Hermes (Port Gellhorn docks).
+Reward: 5 pre-modded container builds (nitrous Penumbra, off-road Bandito, Pixel Elegy, Caliente Picador, Cuban Hermes) — stealable with zero Key Cloner.
+Watch container guide (0:05) ↗
+Show Pixel Elegy on map ↗
+Cuban Hermes pin ↗
+Bandito pin ↗
+Copy source link
+Watch container guide (0:05) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-13
+0:15 · Start 0:00
+Ch 1+ Free Roam
+Ch 3 Cloner for Exotics
+Spoiler-free
+Best High-Density Rare Car Spawn Strip (Vice Beach & Starfish Island)
+Fastest coastal loop for spotting high-end custom exotics and luxury sedans in one pass. Cycle between Starfish Island driveways and Ocean Beach boutique lots during daytime traffic; Standard-tracker sedans steal in Chapter 1, while Advanced-tracker hypercars require Randy’s Ch 3 Key Cloner.
+Reward: Repeatable spawn cluster for custom Emerus, Schafter, and Vice Beach standout builds.
+Watch spawn clip (0:00) ↗
+Show Black Widow Emerus on map ↗
+Lagoon Schafter pin ↗
+Copy source link
+Watch spawn clip (0:00) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-12
+SubscribeForTacos · 9:10 · Start 0:07
+5 Std (Ch 1+) · 2 Adv (Ch 3 Cloner)
+Never Register to Flip!
+All 7 Hidden Stock Cars (Exact Locations + Cost to Register & Sell)
+Complete breakdown of Leonida’s 7 hidden stock builds: 0:13 Blue Drake Penumbra ($1,850 sell / $6,750 reg), 0:43 Murica Dominator ($3,050 / $11,250), 1:17 Grotti Status RSX ($8,455 / $40,650 · Cloner), 2:24 Battler Picador ($2,700 / $9,900), 3:44 Burning Cypher ($3,245 / $23,000), 5:10 Darkling Dominator ($3,230 / $11,250), and 6:21 Progen Seaspray Emerus ($19,900 / $59,900 · Cloner).
+Reward: Up to $42,380 raw chop-shop cash across all 7 cars (or 60%+ off MSRP by registering Seaspray Emerus & Status RSX as keepers).
+Watch all 7 stock cars (0:07) ↗
+Show Seaspray Emerus on map ↗
+Status RSX pin ↗
+Copy source link
+Watch all 7 stock cars (0:07) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-12
+0:47 · Start 0:05
+Ch 1+ Free Roam
+Illegal Ops: Kolt / M7 / Final Chapter
+How to Find 5 Secret Custom Muscle Cars (Motel, Weed Grow & Towing Ops)
+0:05 Red supercharged Firebug Dominator parked at Kolt’s La Cascara Motel in Port Gellhorn; 0:22 green custom Verdant Buccaneer at M7’s Weed Grow; 0:29 blower-equipped ’82 Imponte Ruiner in a Key Lento front yard; and 0:37 black-and-red Imponte Bloodbath Phoenix inside Final Chapter’s Slator Towing Inc garage in South Salton.
+Reward: 5 pre-tuned custom muscle builds (no Key Cloner required; clear or sneak the Illegal Operation bays).
+Watch muscle car route (0:05) ↗
+Show Bloodbath Phoenix on map ↗
+Firebug Dominator pin ↗
+Copy source link
+Watch muscle car route (0:05) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-11
+Short · Start 0:00
+Ch 1+ Free Roam
+No Cloner Needed for Lot Access
+Spoiler-free
+4 Free Rare Cars Parked Together in 1 Secret Compound Lot
+Multi-bay luxury lot where up to four rare pre-specced builds spawn side-by-side. Ideal early test-drive and fence-flip stop when you want multiple standout options in a single visit without hunting single back-alley spawns.
+Reward: 4-car cluster spawn including Gloriana Key / coastal exotic rotation.
+Watch 4-car lot clip (0:00) ↗
+Show Gloriana Key Emerus lot on map ↗
+Copy source link
+Watch 4-car lot clip (0:00) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-07
+Hazard · 13:59 · Start 0:00
+Ch 1–Post-Story
+Spoiler: Tank Bunker Puzzle
+30 Most Rare Cars & Exact Locations (Storable Police Bison + Tank)
+Full 30-vehicle rarity tour highlighting the Bravado Bison 1800 Police (the only police vehicle in GTA VI that Pay-N-Spray lets you register and store permanently!), the lifted off-road Monster Futo, and the 4-bunker Hauners Ridgway Tank.
+Reward: Permanent storable Police Bison 1800 truck, Monster Futo, and endgame armored vehicles.
+Watch Hazard’s 30 cars (0:00) ↗
+Show Police Bison 1800 on map ↗
+Monster Futo pin ↗
+Copy source link
+Watch Hazard’s 30 cars (0:00) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-04
+BRO YOU WACK · 10:04 · Start 0:33
+Ch 1+ (Most Need No Cloner)
+Spoiler: Ch 3 Mansion
+10 Rare Hidden Car Locations (Most Need Zero Key Cloner)
+0:33 Splattered Vitello, 1:13 Andrew Node’s Thrax (Ch 3 mansion garage), 2:55 Annis Pixel Elegy (Capri SCOOP container), 4:13 Seafoam Picador, 5:56 Cultivator Sandking, 7:06 Ghosts Exposed Parkland, 7:45 Pfister Hornet Growler, 8:34 Firebug Dominator, and 9:13 Invetero Enforcer Coquette.
+Reward: 10 unique liveried & body-kitted cars across sports, muscle, off-road, and hypercar classes.
+Watch 10 hidden cars (0:33) ↗
+Show Hornet Growler on map ↗
+Enforcer Coquette pin ↗
+Copy source link
+Watch 10 hidden cars (0:33) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-21
+LunarGaming · 9:33 · Start 0:10
+Ch 1–2 Early Roam
+Standard / 0 Tracker
+Spoiler-free
+21 Early-Game Rare Cars & Gun Pairings (Leonida Keys to Grassrivers)
+Chapter 1–2 starter sweep moving north from the Keys: 0:10 Riquezas Key, 0:40 Permit Keys, 1:46 Key Lento (Ruiner Turbo), 4:38 Gambit Bay, and 5:09 Grassrivers — pairing nearby free-roam standout cars with zero-cost weapon pickups along the same highway.
+Reward: Early Ruiner Turbo & Keys standout rotation before Chapter 3 tools unlock.
+Watch early Keys sweep (0:10) ↗
+Show Key Lento Ruiner Turbo on map ↗
+Copy source link
+Watch early Keys sweep (0:10) ↗CopyYou can also press and hold an address to copy it into Safari.
+Tracker Tiers, Resale Caveat & Free/Stock vs One-Off Cars
+Resale & Tracker Caveat (Read Before Paying Pay-N-Spray Registration!):
+• Never register a car you intend to sell: Registering a stolen standout or hidden stock car costs 3× to 7× more than a fence/chop shop pays for it (e.g. $40,650 to register Grotti Status RSX vs $8,455 fence payout). Drive unregistered straight to a fence to pocket 100% of the sale price; only register cars you plan to keep permanently (which still saves 50–70% off dealership MSRP).
+• Tier 0 — Auto-Registered Quest / Free Garage Cars (Ch 1–Post-Story): Cost $0 and include their own free garage slot (Brian’s Landstalker, Ghosts Exposed Parkland, Wyman’s Enus Jubilee).
+• Tier 1 — Standard Tracker Cars & SCOOP Containers (Ch 1+ / Ch 3 Cut-off Tool): Stealable in Ch 1 with lockpicks or window smash; SCOOP containers need the Ch 3 Cut-off Tool (Meet the Heders).
+• Tier 2 — Advanced Tracker Exotics (Ch 3 Key Cloner · Ch 4 Mamba GT Strip): Locked against basic hotwiring until Randy’s Ch 3 Key Cloner (Clonin’ Keys, Makin’ Gs); full tracker-strip registration unlocks at the Ch 4 Mamba GT wish-list milestone.
+Category A · Respawning World Stock & Free Garage Cars
+Free / Hidden Stock & SCOOP Container Cars (Safe to Flip or Re-Farm)
+All 7 hidden stock cars below, the 5 yellow SCOOP container builds, and Leonida’s 719 standout street/driveway spawns respawn in the world after several in-game days if you sell them unregistered or wreck them before saving. Likewise, the 6 secret free-garage reward cars auto-register for $0 alongside a permanent bonus slot.
+Browse all 730+ rare & standout pins ↗
+Category B · One-Off Story, Puzzle & Special Keeper Builds
+One-Off & Puzzle-Gated Trophy Vehicles (Register & Keep — Don’t Fence!)
+Keep permanent garage slots open for builds tied to one-time story windows, puzzles, or unique flags: Andrew Node’s Thrax (Ch 3 mansion garage), Hauners Ridgway Tank (4-bunker code puzzle), Bravado Bison 1800 Police (only storable law-enforcement vehicle), Imponte Bloodbath Phoenix (Slator Towing Illegal Op), and Ghosts Exposed Parkland (10 ghost photos).
+Node’s Thrax pin ↗
+Ridgway Tank pin ↗
+Police Bison pin ↗
+Hidden Stock Car (7)
+Location & Video Timestamp
+Tracker & Earliest Gate
+Fence Sell (Raw)
+Register Cost & Verdict
+Map
+Progen Seaspray Emerus
+Capri driveway (6:21 in 2KPEy6LA8Qc)
+Advanced · Ch 3 Key Cloner (Ch 4 strip)
+$19,900
+$59,900 — Best keeper bargain (saves ~$180k+ vs retail Emerus; never pay reg just to sell!)
+Map ↗
+Grotti Status RSX
+Port Gellhorn lockup (1:17)
+Advanced · Ch 3 Key Cloner (Ch 4 strip)
+$8,455
+$40,650 — Register only as a keeper super/sports; fence raw for fast $8.4k
+Map ↗
+Übermacht Burning Cypher
+Custom tuner spot (3:44)
+Standard · Ch 1+ (No Cloner)
+$3,245
+$23,000 — 7.1× reg-to-sell ratio; fence raw unless you love the livery
+Map ↗
+Vapid Darkling Dominator
+Port Gellhorn residential garage (5:10)
+Standard · Ch 1+ (No Cloner)
+$3,230
+$11,250 — Easy Chapter 1 muscle grab; sell raw or keep
+Map ↗
+Vapid Murica Dominator
+Ambrosia / above Gellhorn Raceway (0:43)
+Standard · Ch 1+ (No Cloner)
+$3,050
+$11,250 — Parked right beside Blue Drake Penumbra for a 2-car fence run
+Map ↗
+Declasse Battler Picador
+Ambrosia industrial yard (2:24)
+Standard · Ch 1+ (No Cloner)
+$2,700
+$9,900 — Clean AWD utility coupe; fence raw for early Ch 1 cash
+Map ↗
+Maibatsu Blue Drake Penumbra
+Ambrosia / Gellhorn Raceway (0:13; also SCOOP #5)
+Standard · Ch 1+ open spawn (Ch 3 Cut-off for container)
+$1,850
+$6,750 — Nitrous street tuner; grab free in Ch 1
+Map ↗
 Datamined 1.0.2.1 Physics · Runway Telemetry · Gellhorn Time Attack
 Real tested speed, track laps & why car bars lie
 In-game 0–10 Speed, Handling, and Strength bars hide massive differences between straight-line terminal velocity, cornering lap pace, and actual engine crash survival.
@@ -12865,7 +13036,7 @@ Leonida-wide (Little Boxes Trophy)
 $200,000 (+8 slots)
 $160,000 ($40,000 saved!)
 Jump to a class
-Free garages (21)Real speeds & lapsCollector routes · 7 findsSecret cars & garages (Dec 6) · NEWSupercarsStreet racingCompact carsSedansSUVsPickup trucksMuscle carsLuxurySport coupesOff-roadersStrongest custom buildsMotorcyclesHeavy trucks & deliverySecret Thrax pickupVideo guidesUsing the maps. The pin marks a reported parking spot, garage or reward site. Tap the map for the surrounding roads. For an empty world spawn, leave the area and return. Scan the car with WAiNK to check its identity and tracker. To keep an eligible vehicle, register it at a service location with an open ownership slot. Registration guide
+Latest rare & stockFree garages (21)Real speeds & lapsCollector routes · 7 findsSecret cars & garages (Dec 6) · NEWSupercarsStreet racingCompact carsSedansSUVsPickup trucksMuscle carsLuxurySport coupesOff-roadersStrongest custom buildsMotorcyclesHeavy trucks & deliverySecret Thrax pickupVideo guidesUsing the maps. The pin marks a reported parking spot, garage or reward site. Tap the map for the surrounding roads. For an empty world spawn, leave the area and return. Scan the car with WAiNK to check its identity and tracker. To keep an eligible vehicle, register it at a service location with an open ownership slot. Registration guide
 Class picks
 Supercars
 Re-ranked by combining EenGamer’s upgraded runway test (185.89 mph Thrax), Leonida Racing’s Gellhorn Full Loop lap records (2:46.536 Emerus), and 50% Standout registration arbitrage.
@@ -13438,7 +13609,225 @@ Registration guideCopyGTA Town mapCopyGTADBCopyCC BY 4.0CopyStandout locationsCo
 Grand Theft Auto VI   /   PS5 Pro
 The Leonida Arsenal
 Full-game weapon rankings, custom builds and a field guide to named pickups.
-Vlad’s weapons guide10 December 2026 · Datamined 1.0.2.1 & PS5 Frame-Tested RankingsReal stats & bars4-slot loadoutStock rankingsUnique rankingsReplay & missablesPickup map
+Vlad’s weapons guide13 December 2026 · Latest Uniques, Store-Only vs Illegal Ops & Datamined 1.0.2.1 RankingsLatest & store vs lootReal stats & bars4-slot loadoutStock rankingsUnique rankingsReplay & missablesPickup map
+Latest Research · 13 December 2026 · 115 Pinned Uniques · 7 Store-Only · 28+ Illegal Operation Guns
+Latest legendary discoveries, store-only vs loot-only & Illegal Operation tags
+Newest verified weapon discoveries sorted by date — including the North Hamlet tractor/blue-door warehouse lockup breach, every store-only Ammu-Nation/Pawn & Gun counter unique (locked attachments, shared by both characters), and loot-only uniques tagged by Illegal Operation gang. Spoilers are open by default for your post-story replay.
+Open “Only unique weapons” map preset ↗
+Store-Only (7) vs Loot-Only & Illegal Ops ↓
+GTABase Unique Weapon Index (125) ↗
+Latest Legendary & Secret Weapon Guides (Sorted Newest First)
+Every card lists publication date, video length + start timestamp, chapter/tool prerequisites, reward, and verified ?place= map pins.
+2026-12-13
+1:06 · Start 0:12
+Ch 2+ (Partner Switch)
+Tractor Across Street
+Spoiler: Early Breach
+North Hamlet Tractor Container & Blue-Door Gun Warehouse Breach
+Head north of Hamlet (0:12): drive the tractor parked across the street into the blue shipping container blocking the shed door (0:18) to claim the Black Eagle M306 TMR, then continue down the road to the locked blue-door warehouse (0:33): call your partner, run against the blue door as Lucia, switch to Jason, and step back to clip inside early.
+Reward: Black Eagle M306 TMR + full warehouse table (ARs, SMGs, shotgun, pistols, grenades, free armor, 2 Zombix & 2 Adrenaline shots).
+Watch warehouse breach (0:12) ↗
+Show Black Eagle M306 on map ↗
+Blue-Door Warehouse pin ↗
+Copy source link
+Watch warehouse breach (0:12) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-12
+0:30 · Start 0:07
+Ch 2+ Partner Switch
+No Lockpick / Cut-off Needed
+Spoiler: Early Breach
+All-Legendary Lockup Angle (.50 Pistol, Explosives & Quad Getaway)
+30-second speed-route into the same 2-character blue-door warehouse (0:09), highlighting the Fairview Kalinga .50 and heavy explosives table (0:19) plus the parked quad bike outside (0:24) for an immediate off-road getaway.
+Reward: Free Kalinga .50 sidearm, full explosives restock, and getaway quad.
+Watch 30s lockup clip (0:07) ↗
+Show Lockup Warehouse on map ↗
+Copy source link
+Watch 30s lockup clip (0:07) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-30
+100% Guides · 2:37:03 · Start 0:00:10
+Ch 1–Post-Story
+Full Compendium Order (open)
+All 130 Legendary Weapons (Exact In-Game Progress → Weapons → Variants Order)
+Master checklist ordered slot-for-slot with your pause-menu Compendium: 0:01:02 Assassin Nipper .38, 0:03:38 Gil’s Kalinga .50, 0:04:24 Convict Kalinga .50, 0:07:45 Quarter Mile ES9, 0:15:11 Russo’s 1922, 0:19:46 Brainwasher 1922, 0:34:09 Brian’s 1922, 0:45:02 Furry DW-9, 0:50:07 Scrapper VF5C, and 1:14:59 Hellspawn Comshot 12.
+Reward: Audit and fill every blank slot across all 130 Compendium weapon variants.
+Watch 130-variant index (0:10) ↗
+Gil’s Kalinga .50 pin ↗
+Hellspawn Comshot pin ↗
+Copy source link
+Watch 130-variant index (0:10) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-29
+Legacy Gaming · 13:09 · Start 0:25
+Ch 1+ Free Roam
+6 Illegal Ops + 4 World Pickups
+10 Secret Weapons You Need to Find Early (Zero Story Gate)
+2:19 Gun Nut SMS-01, 3:35 Kingfishers Akulus (Illegal Op), 4:53 Gutterball Moreland 850 (Illegal Op), 6:19 Scrapper VF5C (Illegal Op), 7:43 Clunker 556 (Illegal Op), 9:07 Kolt & Associates 556 (Illegal Op), 10:21 Couch Potato Mustang .357, and 11:14 Kolt & Associates Vatra (Illegal Op).
+Reward: 10 free named rifles, shotguns, SMGs, and revolvers claimable right out of Chapter 1.
+Watch 10 secret guns (0:25) ↗
+Show Kolt 556 on map ↗
+Gutterball 850 pin ↗
+Copy source link
+Watch 10 secret guns (0:25) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-22
+0:30 · Start 0:04
+Ch 1+ Cash Only · 24 Gun Shops
+Attachments Locked!
+Store-Only Ammu-Nation & Pawn Counter Uniques Explained
+Inspect the glass counters inside Leonida’s 24 gun stores (Phil’s Ammu-Nation in Vice City carries two at once). Buying a counter unique unlocks it permanently in the weapon locker for both Jason & Lucia, but counter-unique attachments are locked — buy the stock base weapon if you want custom Modify builds.
+Reward: Instant store-only named variants (Star Spangled 556, Basher Gorse 425, Vice City Heathen, and 4 more below).
+Watch counter-unique rule (0:04) ↗
+Show Star Spangled 556 on map ↗
+Basher Gorse 425 pin ↗
+Copy source link
+Watch counter-unique rule (0:04) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-20
+Misleading · 16:34 · Start 0:21
+Ch 1+ Free Roam
+GTABase 125 Cross-Checked
+20 Unique Free-Roam Weapons (Full-Auto Switch Pistol, Rocket RV & Island Sniper)
+0:21 Stoner K17 MCD full-auto switch pistol, 2:34 Balsero RV Rocket Launcher + Conspiracist Type 9, 9:09 Black Eagle M306, 10:56 Explorer’s Knife, 12:14 Crabshack VF5, and 14:12 Island Poacher FF-50 (.50 anti-materiel sniper). Cross-referenced with GTABase’s 125-weapon index (115 pinned unique-weapon + 231 weapon-pickup markers on our map).
+Reward: Best free-roam sidearm (25 dmg full-auto K17 MCD) + free anti-armor FF-50 sniper.
+Watch 20 unique guns (0:21) ↗
+Show Stoner K17 MCD on map ↗
+Island Poacher FF-50 pin ↗
+Copy source link
+Watch 20 unique guns (0:21) ↗CopyYou can also press and hold an address to copy it into Safari.
+Store-Only Counter Uniques (All 7) vs Loot-Only Uniques & Illegal Operation Tags
+3 Acquisition Rules (Store-Only vs Illegal Operation Loot vs Story Window):
+• [STORE-ONLY] Counter Uniques (7 verified pins below): Sit on physical display counters inside Ammu-Nation / Pawn & Gun shops. Never expire, unlock for both protagonists, and come pre-kitted with locked attachments.
+• [ILLEGAL OPERATION] Loot-Only Uniques (28+ across the 39 standard + 1 Ultimate hideouts): Spawn inside gang hideouts on weapon tables, safes, or bosses. Because gang guards repopulate after several in-game days (even after clearing Key Valuables for Pest Control), missed hideout guns remain recoverable in post-story free roam.
+• [PUZZLE / SECRET] vs [STORY WINDOW] Loot-Only Uniques: Puzzle rewards (Brainwasher 1922, Russo’s 1922, Hellspawn Comshot 12, Tallaloko Knife) stay open forever, whereas mission-only drops (Gil’s Kalinga .50 in Ch 3 Paradise Lost, Convict Kalinga .50 in Ch 2) must be picked up during their window.
+Store-Only Variant (All 7)
+Class & Locked-Mod Rule
+Exact Counter Location
+Chapter Gate
+Map
+Star Spangled 556 STORE-ONLY
+Duke 556 AR · Patriotic skin, locked factory attachments
+Phil’s Ammu-Nation counter, Vice City
+Ch 1+ (Cash only)
+Map ↗
+Honky Tonk Mustang .357 STORE-ONLY
+Mustang .357 Revolver · Second counter display at Phil’s
+Phil’s Ammu-Nation counter, Vice City
+Ch 1+ (Cash only)
+Map ↗
+Vice City Heathen STORE-ONLY
+Hillinger Heathen 3-rd Burst AR (30×3 = 90/burst) · Locked optic/finish
+Vice Beach Ammu-Nation counter
+Ch 1+ (Cash only)
+Map ↗
+Spangled Vatra STORE-ONLY
+Vatra SMG · Custom patriotic counter build, shared by Jason & Lucia
+Vice City Ammu-Nation counter
+Ch 1+ (Cash only)
+Map ↗
+Basher Gorse 425 STORE-ONLY
+Gorse 425 · Heavy counter variant in Port Gellhorn
+Pawn & Gun counter, Port Gellhorn
+Ch 1+ (Cash only)
+Map ↗
+Jack Sheepe H&L .38 STORE-ONLY
+H&L .38 Revolver · Engraved counter edition
+Ambrosia Ammu-Nation counter
+Ch 1+ (Cash only)
+Map ↗
+Woodhatch Longshot STORE-ONLY
+Longshot Rifle · Wood-grain counter marksman finish
+Capri Ammu-Nation counter
+Ch 1+ (Cash only)
+Map ↗
+Loot-Only Unique Variant
+Source Type & Illegal Operation Tag
+Exact Hideout / World Location
+Gate & Respawn / Missable
+Map
+Kolt & Associates 556
+ILLEGAL OPERATION · Kolt & Associates
+Kolt hideout weapon table (Port Gellhorn / Ambrosia corridor)
+Ch 1+ · Camp guards respawn
+Map ↗
+Kolt & Associates Vatra
+ILLEGAL OPERATION · Kolt & Associates
+Kolt hideout stash room
+Ch 1+ · Camp guards respawn
+Map ↗
+Kingfishers Akulus
+ILLEGAL OPERATION · Kingfishers
+Wetman Bay / Cottonmouth Kingfishers hideout
+Ch 1+ (Boat helps for Shacks) · Respawns
+Map ↗
+Kingfishers W-22 & Laird 350
+ILLEGAL OPERATION · Kingfishers
+Fishing Shacks (W-22) & Wetlands camp (Laird 350)
+Ch 1+ · Camp guards respawn
+W-22 ↗ · Laird ↗
+La Polilla Negra VF-G1 & KZ-59
+ILLEGAL OPERATION · La Polilla Negra
+La Polilla Negra hideout lockups
+Ch 1+ · Camp guards respawn
+VF-G1 ↗ · KZ-59 ↗
+Marabunta Grande KZ-59 & Type 9
+ILLEGAL OPERATION · M7 (Marabunta)
+M7 Weed Grow / compound stashes
+Ch 1+ · Camp guards respawn
+KZ-59 ↗ · Type 9 ↗
+Final Chapter KVGA-12 & Shortstraw
+ILLEGAL OPERATION · Final Chapter MC
+Biker clubhouse / Slator Towing corridor
+Ch 1+ · Camp guards respawn
+KVGA-12 ↗ · Shortstraw ↗
+Throttler Verro & Ride Free H&L .38
+ILLEGAL OPERATION · Final Chapter MC
+Final Chapter MC biker operations
+Ch 1+ · Camp guards respawn
+Verro ↗ · H&L .38 ↗
+San4San K17, KZ-59, Gorse 425 & Chromium W-10
+ILLEGAL OPERATION · San4San
+San4San urban gang operations
+Ch 1+ · Camp guards respawn
+K17 ↗ · KZ-59 ↗ · W-10 ↗
+PTT Youngin$ K17
+ILLEGAL OPERATION · PTT Youngin$
+Southside Vice City PTT Youngin$ operation
+Ch 1+ · Camp guards respawn
+Map ↗
+Eris Fresh DSG
+ILLEGAL OPERATION · PTT Youngin$ (Ultimate Bonus)
+Illegal Goods Store (the +1 Ultimate Edition bonus operation beyond the 39 base ops)
+Ultimate Edition · Ch 1+
+Map ↗
+Guardia Brothers FRA, VF5 & The Guardian ES18
+ILLEGAL OPERATION · Guardia Brothers
+Guardia Brothers cartel operations
+Ch 1+ · Camp guards respawn
+FRA ↗ · VF5 ↗ · ES18 ↗
+Quarter Mile ES9, Gutterball 850, Scrapper VF5C & Clunker 556
+ILLEGAL OPERATION · Independent Crews (13)
+Independent criminal operations (alleyway, bowling/scrap & chop yards)
+Ch 1+ · Camp guards respawn
+ES9 ↗ · 850 ↗ · VF5C ↗ · 556 ↗
+Kingpin Heathen, GRX 556, Hostile Super400, Chronic Vatra & Zodiac .38
+ILLEGAL OPERATION · Independent Crews
+Remaining independent hideout weapon stashes
+Ch 1+ · Camp guards respawn
+Kingpin ↗ · GRX ↗ · Super400 ↗
+Stoner K17 MCD & Black Eagle M306 TMR
+FREE-ROAM LOOT · Not in Illegal Op
+Stoner alley stash & North Hamlet tractor-container shed
+Ch 1+ Free Roam · Always open
+K17 MCD ↗ · Black Eagle ↗
+Brainwasher 1922, Russo’s 1922, Hellspawn Comshot 12 & Tallaloko Knife
+PUZZLE / SECRET MISSION · Not in Illegal Op
+Project Rumba Bunker, Russo Bunker, Satan/Capri quest & Four Horsemen monument
+Ch 2–Post-Story · Open in post-story
+Brainwasher ↗ · Russo ↗ · Hellspawn ↗
+Gil’s Kalinga .50 & Convict Kalinga .50
+STORY / EVENT WINDOW · Not in Illegal Op
+Ch 3 Paradise Lost floor drop (Gil’s) & Ch 2 chain-gang encounter (Convict)
+MISSABLE during mission/encounter window
+Gil’s .50 ↗ · Convict .50 ↗
+Copy source link
+GTABase Unique Weapon Index (125) ↗CopyYou can also press and hold an address to copy it into Safari.
 Your 4-slot mission loadout
 GTA VI carries 2 longarms + 2 sidearms on foot (keep specialty spares in your car trunk or Paradise Garage weapon locker). Built from datamined 1.0.2.1 damage and PS5 frame counts rather than misleading shop bars.
 Longarm #1 · Everyday main
@@ -13967,11 +14356,137 @@ Open Vlad’s complete field guide
 SECRET MISSIONS · PERMANENT STAT BOOSTS · MYSTERIES
 Every hidden quest & secret mission in Leonida.
 Zero spoiler gates. Start with the permanent stat-boost missions early on your slow replay — every health, stamina, and focus upgrade carries through every raid and robbery afterward. Note: stat upgrades go to the character who completes each mission.
-Permanent Stat Boosts (6)
-Unmarked Secret Quests (12)
-Bunkers & Mysteries
-All Strangers by Chapter
-Open Secrets Map ✦
+Latest Discoveries (Dec 13)Puzzle Rules (Tenebrae Lux)Permanent Stat Boosts (6)Unmarked Secret Quests (12)Bunkers & MysteriesAll Strangers by ChapterOnly Secret Missions Map ✦Only Puzzles Map 🧩
+LATEST DISCOVERIES · SORTED BY DATE (DEC 13, 2026)Newest verified secret missions, puzzle solutions & rare encounters
+Every card lists publication date, video length + start timestamp, chapter/tool prerequisites, reward, and a direct Show on map pin link. All spoilers open by default for your slow replay.
+2026-12-13Dan Allen Gaming · 14:33 · Start 0:00Ch 2+ DaytimeCodes + Protocol 2Spoiler: Ch 2–5 OpenPresident Russo Bunkers, Project Rumba & Lampedusa Hotel
+Talk to Jose at the Downtown Russo Memorial (0:00) → Little Cuba flat (0:31) → Sharktooth Island bunker (1:08, hatch 010317, safe 2975) → Big Pine/Grassrivers IAA bunker (3:09, hatch 085355) → Project Rumba time-loop (5:18) → Lampedusa Hotel secret assassination scene (11:20).
+Reward: Free respawning Hauners Ridgway Tank + Russo’s 1922 + Cold War 556 + Brainwasher 1922 + Permanent Max Focus.Show on map (Jose) →Sharktooth Bunker →Dan Allen Full Guide (0:00) ↗Copy source link
+Dan Allen Full Guide (0:00) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-12YouTube Short · 0:59 · Start 0:11Ch 2+Protocol 2 RuleSpoiler: UnlockedTank Puzzle Solved Step-by-Step (Protocol 2 Radio Rule)
+At Sharktooth bunker (010317 at 0:11), grab the desk phone, press the beeping radio twice (0:20) to hear 5-2-9-7, and apply desk folder Protocol 2 = 2-3-4-1 to derive safe 2975 (0:30). At the second bunker (085355 at 0:41), pass 5 doors, flip power, take the right door by the red fire hose, duck under the shutter, and hit the red button (0:54).
+Reward: Unlocks the fast Hauners Ridgway mini-tank + Obsess photo clue.Show on map (Tank Bunker) →Tank Puzzle Short (0:11) ↗Copy source link
+Tank Puzzle Short (0:11) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-122 Shorts · 0:34 & 0:20 · Start 0:00Free Roam881 Mapped SightingsAny Chapter1,000+ Dynamic World Encounters & Ambrosia Field Fire
+Leonida runs 1,000+ dynamic roadside vignettes (881 pinned in our catalog) ranging from 30-second world beats like the burning crop field behind a slow truck near Ambrosia (0:10) to 15-minute multi-stage rescue chains with permanent weapon/cash payouts.
+Reward: Unique weapons, cash stashes & world-event checklists.Show on map →1,000+ Encounters (0:00) ↗Ambrosia Fire (0:10) ↗Copy source links
+1,000+ Encounters (0:00) ↗CopyAmbrosia Fire (0:10) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-11YouTube Short · 0:24 · Start 0:03Random Arrest EventListen Before LeavingFree RoamArrested Suspect Tip-Off (“Apartment Room 304” Loot)
+Don’t drive past police arrest events! Listening to the cuffed suspect’s dialogue (0:03) reveals an unguarded apartment (Room 304) left wide open with cash, drug bags, a suppressed AR on the bed (0:13), and a garage sports car.
+Reward: Free suppressed AR + drug bags + cash stash from spoken NPC tip.Show on map →Arrest Tip Clip (0:03) ↗Copy source link
+Arrest Tip Clip (0:03) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-10GTA Series Videos · 1:26:49 · Start 0:54Ch 1+ (After Feng Shui)JoySystem Under TVCodes Vary Per Player!Tenebrae Lux Full Console Walkthrough & 4th-Wall Lighthouse
+Complete all 12 in-game console puzzles (6:16–1:07:22), 20 shadow sightings, 11 notebook pages, both Dark (1:11:54) & Secret Light timed-run endings (51:43 / 1:09:26), and climb the real Leonida Bay lighthouse (1:21:13) for Break the Fourth Wall. Codes & board layouts randomize every save!
+Reward: Both Tenebrae Lux endings + Narrator’s Meltdown + Break the Fourth Wall objective.Show on map (Lighthouse) →GTA Series Videos (0:54) ↗Copy source link
+GTA Series Videos (0:54) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-09BlockBuddies4Life · 8:07 · Start 0:49Free RoamBoat / 7-Min Climbg6map BackfillBluegrass Mast Egg, Cool Dog Island ($1,218) & Dexter’s Boat
+Climb the Bluegrass radio mast for a literal nest of painted Easter eggs & splat cutscene (0:49), spot 2023 trailer cameos (2:27), swim offshore until Cool Dog on a jet ski rescues you to Dog Island (4:01), and inspect Dexter Morgan’s Washington Island apartment & Slice of Life boat (5:35). Backed by g6map’s 16-secret index.
+Reward: $1,218 Dog Island wallet + Curiosity logs + trailer cameos.Show on map (Dog Island) →Dexter’s Apt →Easter Eggs Guide (0:49) ↗g6map 16 Secrets ↗Copy source links
+Easter Eggs Guide (0:49) ↗Copyg6map 16 Secrets ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-08IGN · 14:34 · Start 0:05Ch 2+Solo ~2:00 AMKeypad Code Varies Per Player!UFO Abduction & Secret Facility All Puzzle Solutions
+Trigger the blinking car east of Port Gellhorn (0:05), navigate the Egg Chamber (3:48), sleep to dream your player-specific 4-digit code (6:13), solve the green-light lift panel (6:29 & 10:41) and 3-door milk puzzle (7:32 & 11:21), and escort the alien out (12:22).
+Reward: The Truth Is Out There trophy + Permanent Max Health, Stamina & Focus.Show on map (UFO Car) →Alien Facility →IGN Puzzle Guide (0:05) ↗Copy source link
+IGN Puzzle Guide (0:05) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-06YouTube · 8:05 · Start 0:31Ch 1–4 WindowsMissable CutoffsGamerpillar + VGC BackfillAll Easily Missed Secret Missions & Killer Karen HOA Case
+Walks chapter-gated secret starts from Shirley’s Ch 1 daytime odd jobs (0:31), Kirk & Wyman (1:18), Billy (1:48), and Yago’s Vice City street races (5:20). Paired with Gamerpillar & VGC’s paranormal dossier adding Killer Karen (4 HOA murder scenes in Lake Bonner, Waning Sands) & the San Andreas 2021 Mystery House.
+Reward: Shirley’s Penumbra, Wyman classics, Killer Karen clear & SA conspiracy card.Show on map (Killer Karen) →2021 SA House →Missed Missions (0:31) ↗Gamerpillar Index ↗Copy source links
+Missed Missions (0:31) ↗CopyGamerpillar Index ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-03Marvelous Gamers · 6:05 · Start 0:48Ch 3+ (After Ch 2)Scuba Gear + Phone Camera2 Emails Required!Four Horsemen Monument & Evergreen Cabin Rule (Why 7304 Fails)
+Inspect the 4 horse statues at Manifest Canyon’s Monument of Leonidan Supremacy (0:48). Code 7304 stays locked unless you first photograph TWO emails: Zanda Burg’s underwater BURG lab laptop (2:04) and Marcus Fielding’s back-office PC at Poppers Convenience, Watson Bay (2:37). Pair symbols to numbers (3:09–4:14) and climb Evergreen Cabin’s stairs (4:24).
+Reward: $67,200 lockbox + Unique Tallaloko Knife.Show on map (Cabin) →BURG Lab 1 →Four Horsemen Guide (0:48) ↗Copy source link
+Four Horsemen Guide (0:48) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-02BDZ · 27:22 · Start 0:12Free Roam + Night3:15:10 Stream Cross-CheckSpoiler: Unlocked25 Rare Events Most Players Never See
+Timestamped tour of Woman in the Fog (0:12), Haunted Marbelle Hotel (3:32), Fox Police Chase / Furverts (5:27), Lighthouse Ghost Ship (10:21), Ghost Bombay Cat → Pet Cemetery (15:32), BURG Underwater Lab (18:29), Firewatch Logbook (20:03), Haymarket Killer Clown (21:40), Couch Trap (23:43), and Satan Boss Fight (25:55).
+Reward: Furry DW-9, Cursed Knife, Couch Potato .357 & Hellspawn Comshot 12.Show on map (Marbelle) →25 Rare Events (0:12) ↗3h15m Locations Stream (1:20:26) ↗Copy source links
+25 Rare Events (0:12) ↗Copy3h15m Locations Stream (1:20:26) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-24Brakewake · 7:02 (0:43) & Gamer Guides · 5:10 (0:11)Ch 2 Port GellhornFinish Before Ch 3!Both EndingsGellhorn Serial Killer (Both Endings) & 6 Uncracked Mysteries
+Missing Tourists walkthrough: poster start (0:11), warehouse clue (0:28), Susanne Keeble (1:17), Patrick Murray (1:38), Donald Miller (2:03), plus Solo Abandoned Mine Rescue (2:44) vs Couples Ending (4:06). Brakewake (7:02) contrasts 6 solved chains against Stone Hills shed (69185 at 4:17) & Gliding Man logbooks (4:43).
+Reward: Serial killer case clear + Couples Ending bonus (do in Ch 2!).Show on map (Poster) →Firewatch Tower →Serial Killer Endings (0:11) ↗6 Solved / 6 Unsolved (0:43) ↗Copy source links
+Serial Killer Endings (0:11) ↗Copy6 Solved / 6 Unsolved (0:43) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-11-22dkdynamite · 34:40 · Start 0:41Master Reference28 ChaptersVGC Paranormal HubMaster Launch Easter Egg Compendium & Paranormal Cross-Check
+34-minute baseline covering Skunk Ape (0:41), Cool Dog (2:41), Red Hulk / Kyle (6:25), Giant Mutant Crab Lab (12:28), 2021 San Andreas House (14:33), 2002 Portal (23:45), Capri SAW Kidnapping (24:28), Final Flush (26:21), Russo Tank (27:36), and Satan Fight (30:24), cross-checked with VGC’s paranormal hub.
+Reward: Complete cross-check for 241 mapped Easter eggs.Show on map (Crab Lab) →dkdynamite 34m Guide (0:41) ↗VGC Paranormal Hub ↗Copy source links
+dkdynamite 34m Guide (0:41) ↗CopyVGC Paranormal Hub ↗CopyYou can also press and hold an address to copy it into Safari.
+Puzzle Rules & Per-Player Code Mechanics (Read Before Punching Codes!)
+Crucial rule: Several GTA 6 puzzles (Tenebrae Lux, the UFO Alien Facility keypad, and store/vault combinations) generate different layouts or codes per player save, while others (Four Horsemen 7304, Russo Tank 2975) reject valid codes until you inspect their prerequisite clues. Learn the rule below so you never soft-stall on a keypad.
+2026-12-10
+GTA Series Videos · 1:26:49 · Start 0:54
+Ch 1+ (After Cal’s Feng Shui)
+Codes Vary Per Player!
+1. Tenebrae Lux Console Game (All 12 Puzzles & 4th-Wall Lighthouse)
+How to start: Boot the JoySystem console under Jason’s safehouse TV (unlocks in Chapter 1 after Cal’s Feng Shui / fishing intro).
+Per-Player Randomization Rule: Board layouts (Puzzles 1–5 at 6:16–12:58), Bunker Phone Code (15:38 / 18:08), Ruins Bridge (31:07), Fire Pit (36:48), Moon Code (40:08), Watcher Call (42:43), Tree of Life Call (46:34), and Lighthouse Doors (1:07:22) change in every player’s save (notebook pages 2, 5, 6, 8 & 11 also pick from 2–4 spawn spots). Match your on-screen symbols against the reference layout chart in the guide video rather than copying someone else’s digits. Bug note: “Complete Without Failing a Puzzle” is currently glitched and will not pop even on a zero-fail run.
+Reward: Normal Dark Ending (1:11:54), Secret Light Timed-Run Ending (51:43 → 1:09:26), Narrator’s Meltdown (1:14:28) & real-world Break the Fourth Wall objective atop Leonida Bay lighthouse (1:21:13).
+Show on map (Lighthouse) →
+Only Puzzles Map →
+Full 12-Puzzle Reference (0:54) ↗
+Copy source link
+Full 12-Puzzle Reference (0:54) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-08
+IGN · 14:34 · Start 3:48
+Ch 2+ · Solo ~2:00 AM
+Keypad Differs Per Player!
+2. UFO Abduction & South Point Alien Bunker Rules
+How to start: Inspect the blinking abandoned car on the dirt road east of Port Gellhorn / Starlet Motel alone around 2:00 AM (0:05), then sleep at a safehouse.
+Per-Player Code & 2-Stage Facility Rule: Sleeping triggers a dream that writes your save’s unique 4-digit permutation of 1-2-3-4 (e.g. 1243) into your phone Notes (6:13) — another player’s code will fail! Inside the facility south of Hamlet (8:54): (1) Control Panel (6:29 / 10:41): toggle switches until every indicator flips green, then pull the lever; (2) 3-Door Puzzle (7:32 / 11:21): take the milk bottle from the left room, never enter the toxic middle room, and feed the right room terminal before carrying the alien out (12:22).
+Reward: The Truth Is Out There trophy + Permanent Max Health, Stamina & Focus.
+Show on map (Alien Bunker) →
+UFO Car Pin →
+IGN Puzzle Steps (3:48) ↗
+Copy source link
+IGN Puzzle Steps (3:48) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-13
+14:33 (1:08) & 0:59 (0:18)
+Ch 2+ · Jose Start
+Protocol 2 Cipher
+3. Russo Bunkers, Tank Protocol-2 Rule & Project Rumba Loop
+How to start: Speak to Jose Bermudez at the Russo Memorial in Downtown Vice City (daytime), then search his Little Cuba apartment.
+Protocol 2 Safe Rule & Time-Loop Rule: At Sharktooth Island (010317), press the beeping radio twice to hear 5-2-9-7 after your own voice; desk folder Protocol 2 = 2-3-4-1 reorders digits into positions 2nd, 3rd, 4th, 1st → 2975. At the Big Pine/Grassrivers tree hatch (085355), take the right door past the red fire hose and hit the control-room red button for the tank. For Project Rumba (5:18), use the reception clock to toggle past/future, answer all 4 red phones, enter 090607, log in (President Russo / 0612), and pick Break the Cycle.
+Reward: Free Hauners Ridgway Tank + Russo’s 1922 + Cold War 556 + Brainwasher 1922 + Permanent Max Focus.
+Show on map (Sharktooth) →
+IAA Bunker Pin →
+Russo Guide (1:08) ↗
+Tank Rule (0:18) ↗
+Copy source links
+Russo Guide (1:08) ↗CopyTank Rule (0:18) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-03
+Marvelous Gamers · 6:05 · Start 2:04
+Ch 3+ · Scuba + Camera
+2 Photos Gate Keypad!
+4. Four Horsemen Monument & Evergreen Cabin Prereq Gate
+How to start: After Chapter 2, buy scuba gear from Kenton (Key Lento) and inspect the 4 horse statues at Manifest Canyon’s Monument of Leonidan Supremacy (not the smaller Port Gellhorn sculpture).
+Why 7304 Won’t Open Early: The Evergreen Cabin keypad on west Lake Tallaloko stays dead even if you enter 7304 until your phone holds both trigger photographs: (1) Zanda Burg’s laptop email inside an offshore BURG underwater lab (2:04, safe codes 80085 / 880585), and (2) Marcus Fielding’s back-room PC email at Poppers Convenience in Watson Bay (2:37). Those emails pair each horse’s named Greek symbol to its digit slot → 7304.
+Reward: $67,200 lockbox + Unique Tallaloko Knife.
+Show on map (Cabin) →
+BURG Lab Pin →
+Symbol Rule (2:04) ↗
+Copy source link
+Symbol Rule (2:04) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-05
+Gamer Guides · 5:10 · Start 1:17
+Ch 2 Cutoff + Waning Sands
+2 Separate Cases
+5. Both Serial Killer Investigations (Missing Tourists & Killer Karen)
+Case A — Gellhorn’s Missing Tourists (Ch 2): Read the Starlet Motel poster (0:11) → warehouse north of Moses (0:28) → 3 bodies at 1:17, 1:38, 2:03. Go alone for the Abandoned Mine rescue ending (2:44) or bring your partner for the Couples Ending reward (4:06). Finish before Ch 3 locks switching!
+Case B — Killer Karen HOA Murders (Waning Sands): Inspect 4 HOA-rule murder scenes around Lake Bonner, enter Karen’s side garage door to read her counter notepad, and survive her confrontation.
+Reward: Missing Tourists Couples Ending bonus + Killer Karen HOA mystery completion.
+Show on map (Gellhorn) →
+Show on map (Karen’s House) →
+Both Endings (1:17) ↗
+Copy source link
+Both Endings (1:17) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-09
+g6map + VGC Backfill
+WAiNK App + All 17 Meditations
+6. Peewees Cipher, Vault Radio, Sniper Posters & 18th Meditation
+4 quick environmental puzzles from the Dec 9–13 backfill: (1) Peewees Billboards (1 per county): covered letters spell VLBELEIL → unscramble to BELVILLE for the Mr Enigma × Peewees cap & tee; (2) The Vault Radio Station: WAiNK-scan the flower gas-mask poster inside The Vault nightclub (Downtown, Ch 3+); (3) Sniper of La Perle: WAiNK-scan 3 La Perle posters + 1 at Jack of Hearts; (4) Mt. Kalaga Stone Circle: finish all 17 meditations to spawn the hidden 18th (Ascent) + meteorite.
+Reward: Permanent Vault Radio station + Sniper playlist + Mr Enigma outfit + Positive Mental Attitude trophy.
+Show on map (Peewees) →
+Sniper Poster 4 →
+Mt. Kalaga →
+g6map Dossier ↗
+Copy source link
+g6map Dossier ↗CopyYou can also press and hold an address to copy it into Safari.
 1. Permanent Stat-Boost Secret Missions (Do These First!)
 Max Health + Stamina + Focus + Trophy Done
 UFO Abduction & Alien Rescue
@@ -14133,15 +14648,84 @@ Papa AudaCityCh 3 → Ch 4The Unknown Stuntman / The Audacity → sell DCTY in e
 ShaynaCh 4 (Lucia, Lawyer Up)This Is a Free Call From… (near Hamlet) → $1.2k peaceful / $6.5k fight.YES — Hourglass timer
 FelipeCh 4 (Party Hard)Bad Driver! (Millport bar) → $20,000 cash OR spare for ’80 Impaler at Lost Heaven Cemetery.YES — before Power Play
 Pilot Pete & Eddie AcostaCh 4The Last Mile (Pete’s KZ-59 + safe 3718 + $12k/$20k flying jobs) & Attend Eddie Acosta’s Party.No
-ENEMY CAMPS · ALL 40 ILLEGAL OPERATIONS · 20 KITTY LITTER LABS
+ENEMY CAMPS · 39 ILLEGAL OPERATIONS (+1 ULTIMATE) · 20 KITTY LITTER LABS
 Every gang hideout, key valuable & fixed safe code.
 There are 39 standard Illegal Operations across 9 groups (+ 1 Ultimate Edition bonus site = 40), 3 Gang Compounds, and 20 Kitty Litter Labs. Unlike stores and banks, gang hideout safe codes are fixed — copy any code below or blow any safe open loudly with a Sticky Bomb.
-Raid Tactics
-Top 8 Payouts
-All 40 Camps Checklist
-Gang Compounds (3)
-20 Kitty Litter Labs
-Open Camps Map ⚔
+Latest Guides (Dec 13)By Gang & Pest Control (9)Raid TacticsTop 8 Payouts39 + 1 Ultimate ChecklistGang Compounds (3)20 Kitty Litter LabsOnly Gang Hideouts Map (64) ⚔
+LATEST HIDEOUT GUIDES & MECHANICS · DEC 13, 202639 standard Illegal Operations (+ 1 Ultimate) — Pest Control, Cops Trick & respawn rules
+Honest dynamic counts: 39 standard operations across 9 groups count toward 100% completion (26 across 8 named gangs + 13 independent crews), plus 1 Ultimate Edition bonus (Illegal Goods Store), 3 Gang Compounds, and 20 Kitty Litter Labs = 64 map pins.
+2026-12-13
+ByteSizeNetwork · 12:15 · Start 0:28
+Ch 1–2+ Open
+All 9 Groups · 39 Ops
+All 39 Gang Hideouts Walked in In-Game Progress Order
+Walks every standard Illegal Operation in the exact Progress → Gangs order from Kingfishers’ Fishing Shacks (1:08) to Carter Mining Boathouse (11:30), confirming Port Gellhorn’s twin jackpots: La Cascara Motel (2:24, $21,600–$47,200) and Brooks Boatworks (3:02, $30,100–$42,600).
+Reward: Pest Control trophy (1 hideout per group across all 9 groups) + 100% completion credit for all 39 standard sites.
+Show on map (La Cascara) →
+Only Gang Hideouts (64) →
+ByteSizeNetwork (0:28) ↗
+Copy source link
+ByteSizeNetwork (0:28) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-13
+YouTube Guide · Start 0:00
+Ch 1+ Early Starts
+39 Standard + 1 Ultimate
+All 39 Gang Operations Fast Route & 4 Free Silenced Guns
+Cross-check route starting with the 4 Low-security shop fronts (Illegal Sneaker Trade, Cigar Import Front, Gas Station Meth Front, Backroom Weed Front) and the 4 hideouts awarding pre-suppressed guns (Chatfield Storage Quarter Mile ES9, La Perle Trap House Chromium W-10, Saber Facility Guardia VF5, La Cascara Scrapper VF5C).
+Reward: 4 free silenced guns + 15+ unique gang vehicles (register at Mod Shop / Key Cloner to keep permanently).
+Show on map (Chatfield) →
+All 39 Gang Operations ↗
+Copy source link
+All 39 Gang Operations ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-11
+ConquestCapped · ~18 min Dossier
+Suppressed Gun / Sticky Bomb
+Door-Lockout Caveat
+The “Cops Trick” vs Stealth & Multi-Day Respawn Scaling
+Cops Trick: Toss a Sticky Bomb or fire into open-air hideouts like La Cascara Motel from cover and hide — police scatter the gang and leave so you loot at 0 stars. Warning: At lockable shop fronts (Kingpin Bowling, Gas Station Meth Front) or if you wander away, police tape the doors (“Gang temporarily disbanded”) until reset. After several in-game days, guards, safes, drugs, and any unregistered/unsold unique guns or cars respawn (take starts smaller and grows back over time).
+Reward: Zero-star clears + repeatable safe/narcotics farming (fence drugs to Tyrone in Ch 3, watches/bills to Yasmani).
+Show on map (Brooks) →
+ConquestCapped Hideout Rules ↗
+Copy source link
+ConquestCapped Hideout Rules ↗CopyYou can also press and hold an address to copy it into Safari.
+All 9 Gang Groups — Pest Control Framing, Safe Codes & Respawn Rules
+Pest Control Trophy Path: Clear at least 1 Illegal Operation from each of the 9 groups below (9 raids total). For 100% completion, clear all 39 standard operations (the 40th PTT Youngin$ Ultimate site is optional bonus loot). Every cleared hideout respawns guards, safes, drugs, and unregistered valuables after several in-game days.
+2026-12-1312:15 · 1:08–1:37Ch 1+ · Boat for ShacksPest Control: 1 ReqKingfishers (3)
+Area: Wetman Bay & Cottonmouth Lake (Mariana)Security & Codes: All 3 High security. Open as early as Chapter 1! Safe code: Sunrise RV Park 6769 ($23.8k–$42.2k, #2 richest).
+Key Valuables: Kingfishers W-22 (suppressed AR), Kingfishers Akulus revolver, Kingfishers Laird 350 sniper (watch for loose tiger at Manatee Motel!).Show Sunrise RV →Walkthrough (1:08) ↗Copy source link
+Walkthrough (1:08) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 1:51–3:35Ch 2+ · Visit Brooks 1stPest Control: 1 ReqKolt & Associates (5)
+Area: Port Gellhorn (North Docks to South Bowl)Security & Codes: 4 High, 1 Medium (Stash House). Wall map in Brooks Boatworks reveals 6823, 6969 & 0300! Richest gang territory in Leonida.
+Key Valuables: La Cascara ($21.6k–$47.2k, Scrapper VF5C + Firebug Dominator), Brooks ($30.1k–$42.6k, Clunker 556 + Smuggler Caracara), Kingpin Bowling (Gutterball 850 + Orca watch + Let’s Go Bowling trophy).Show Brooks Boatworks →Walkthrough (1:51) ↗Copy source link
+Walkthrough (1:51) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 3:49–4:06Ch 2+ · High SecurityPest Control: 1 ReqM7 · Marabunta Grande (2)
+Area: Central Hamlet & East Lake Tallaloko (Lummox)Security & Codes: Both High security. Nova Auto Junkyard safe code 7777 matches the Teniente Manana lowrider plate!
+Key Valuables: Marabunta Grande KZ-59 + Teniente Manana (Hamlet); Marabunta Grande Type 9 SMG + Verdant Buccaneer + 2 safes ($17.6k–$36.2k at Weed Grow).Show Nova Junkyard →Walkthrough (3:49) ↗Copy source link
+Walkthrough (3:49) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 4:19–4:34Ch 2+ · Cartel CoastPest Control: 1 ReqLa Polilla Negra (2)
+Area: Bobcat Key & North Watson Bay CoastSecurity & Codes: Both High security cartel bases with fixed codes: Palmer Fishing Warehouse 1886 & Watson Bay Safehouse 1819.
+Key Valuables: La Polilla Negra KZ-59 (Gold AK) + Crowex Elite watch; La Polilla Negra VF-G1 (suppressed AR) + B&G Quantum watch + Black Moth Kamacho.Show Palmer Warehouse →Walkthrough (4:19) ↗Copy source link
+Walkthrough (4:19) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 4:53–5:38Ch 2+ · Biker ShotgunsPest Control: 1 ReqThe Final Chapter MC (4)
+Area: Ambrosia & North Belville (Leonard County)Security & Codes: All 4 High security. Fixed codes: Farm Fix Meth Lab 2121 (up to $37.6k) & Thirsty Wolf Biker Hideout 1982 (on black flag).
+Key Valuables: Throttler Verro + Searing Zombie Bobber; Ride Free H&L .38 + Monarch Avarus; Final Chapter Shortstraw + Devil’s Rope Gauntlet; Final Chapter KVGA-12 auto shotgun.Show Farm Fix Lab →Walkthrough (4:53) ↗Copy source link
+Walkthrough (4:53) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 5:51–6:46Ch 3+ · 1 Low / 1 Med / 3 HighPest Control: 1 ReqSan4San (5)
+Area: Stockyard, La Perle & Rockridge (Vice City)Security & Codes: Includes easiest Low-security starter (Illegal Sneaker Trade, code 4124 across alley in Apt 12) + JanJak’s Garage 4444 (matches Pink Gin Tulip plate).
+Key Valuables: San4San K17 + Bourbon Windsor; Chromium W-10 (silenced 50-rd SMG) + Charred Toros (#1 4-seat tracker-free SUV!); San4San KZ-59 + Pink Gin Tulip; San4San Gorse 425.Show La Perle Trap →Walkthrough (5:51) ↗Copy source link
+Walkthrough (5:51) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 6:58–7:11Ch 3+ · Honest 39+1 CountPest Control: 1 ReqPTT Youngin$ (2 + 1 Ultimate)
+Area: Southside Vice City (Near VCIA & Xero)Security & Codes: 2 standard sites (Southside Trap House Medium, Kamar Devon High) count toward the 39; Illegal Goods Store is the 40th Ultimate Edition bonus.
+Key Valuables: B&G Ark Royal Ashore watch; PTT Youngin$ K17 + Novak Argonaut watch; Ultimate bonus adds Eris Fresh DSG SMG + Tropical Manchez bike.Show Kamar Devon →Walkthrough (6:58) ↗Copy source link
+Walkthrough (6:58) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 7:34–8:05Ch 3+ · Visit Facility 1stPest Control: 1 ReqGuardia Brothers (3)
+Area: Little Cuba & SE Balsero RiverfrontSecurity & Codes: Hardest elite gang (all 3 High). Visit Saber Shipping Facility first — its wall board lists all 3 codes: 1122, 1965 (Casa Guardia) & 8046 (Shipping Yard)!
+Key Valuables: Guardia Brothers VF5 (highest-accuracy SMG) + Ashore watch; Guardia Brothers FRA + Ambassador watch + Nightlight Schafter; The Guardian ES18 + Cherry Bomb Chino.Show Casa Guardia →Walkthrough (7:34) ↗Copy source link
+Walkthrough (7:34) ↗CopyYou can also press and hold an address to copy it into Safari.
+2026-12-1312:15 · 8:21–11:30Ch 1–4 · 3 Low / 3 Med / 7 HighPest Control: 1 ReqOther Criminals (13)
+Area: Statewide (Key Lento to Waxman, Vespucci & Lummox)Security & Codes: Independent crews — clear ANY 1 of the 13 for Pest Control (all 13 required for 100%). Codes: Cigar Front door 1426, Chatfield 5800, Leonida Carrier 9256.
+Key Valuables: Permanent Max Health drug + Hostile Super400 (Mill Station); Purple Drank Emerus + Quarter Mile ES9 (Chatfield); Royal Ruby Emerus + Kingpin Heathen (Vespucci); GRX 556 + Midas watch + Gunrunner Kamacho (Carrier); Bloodbath Phoenix (Slator Towing).Show Mill Station →Walkthrough (8:21) ↗Copy source link
+Walkthrough (8:21) ↗CopyYou can also press and hold an address to copy it into Safari.
 Stealth vs. Loud
 You don’t have to kill everyone
 An Illegal Operation clears the moment you collect every Key Valuable (unique weapon, luxury watch, safe, or standout vehicle). Scout guards with binoculars & Focus (L3+R3), look for missing barbed wire, roof hatches, dumpsters, or boat entries, and bring a suppressed gun (Assassin Nipper .38, Scrapper VF5C, or Black Eagle M306 TMR).
@@ -14162,20 +14746,20 @@ Rank & CampGangTake ValueSafe CodeBonus Standout / Weapon
 #7 Casa GuardiaGuardia Brothers$19,400–$27,000+1965Guardia Brothers FRA + Nightlight Schafter (6.2 handling!)
 #8 Kingpin BowlingKolt & Associates$15,100–$25,6000300Gutterball Moreland 850 + Crowex watch (Let’s Go Bowling trophy)
 Top Car-Flip Camps: Chatfield Storage & Logistics (Purple Drank Emerus with nitrous, ~$30k–$33k), Vespucci Mansion (tracker-free Royal Ruby Emerus, ~$30k), and La Perle Trap House (Charred Toros, ~$21k or keep as the #1 4-seat getaway SUV).
-All 40 Illegal Operations — Interactive Raid Checklist
-All (40)
+All 39 Standard Illegal Operations (+ 1 Ultimate Bonus) — Interactive Raid Checklist
+All (39 + 1 Ult)
 Kingfishers (3)
 Polilla Negra (2)
 Kolt (5)
 M7 (2)
 Final Chapter (4)
 San4San (5)
-PTT Youngin$ (3)
+PTT Youngin$ (2+1 Ult)
 Guardia (3)
 Other Criminals (13)
 Search camps, guns, cars or safe codes
 Hide cleared
-Showing all 40 camps · Tick boxes save automatically on this device.
+Showing 39 standard operations (+ 1 Ultimate bonus) · Tick boxes save automatically on this device.
 Camp & GangSecurityKey Valuables & LootSafe CodeMap
 Fishing ShacksKingfishers · Wetman Bay (boat needed)HighKingfishers W-22 (suppressed rifle), floor cash stash, cocaine, MolotovsNo safeMap →
 Sunrise RV ParkKingfishers · North of Cottonmouth LakeHighKingfishers Akulus revolver · Take $23,800–$42,200 (#2 richest!)6769 CopyMap →
@@ -14209,10 +14793,10 @@ Mill Station Radar BaseOther Criminals (13) · North road out of Watson BayHighH
 Industrial Weed GrowOther Criminals (13) · North Mariana CountyHighChronic Vatra SMG, Vapid Cultivator Sandking, 20+ weed bags (hardest camp · $17.6k–$36.2k)No codeMap →
 Chatfield Storage & LogisticsOther Criminals (13) · Waxman Island (N. of Pay ’n’ Spray)HighQuarter Mile ES9 pistol, ~$9k safe, Progen Purple Drank Emerus with nitrous (sells ~$30k–$33k!)5800 CopyMap →
 Vespucci MansionOther Criminals (13) · West Vespucci IslandHighKingpin Heathen bullpup rifle, two safes (~$9k), tracker-free Progen Royal Ruby Emerus ($30k value!)No codeMap →
-Leonida Carrier WarehouseOther Criminals (13) · Balsero (east of Randy’s)HighGRX 556 rifle, back-office safe, Gunrunner Kamacho nearby, heavily armed ex-military ($12k+)9256 CopyMap →
+Leonida Carrier WarehouseOther Criminals (13) · Balsero (east of Randy’s)HighGRX 556 rifle, Crowex Octane “Midas” watch, Canis Gunrunner Kamacho, back-office safe ($12k–$13.6k)9256 CopyMap →
 Cigar Import FrontOther Criminals (13) · Back of Palmis Liquor, La PerleLowBack-room stash & safe ($9,500–$10,500)1426 (door) CopyMap →
 Ocean Beach LabOther Criminals (13) · Garage N. of Fleeca Ocean BeachMediumZodiac Nipper .38 pistol + lab lootNo codeMap →
-Slator Towing IncOther Criminals (13) · South Salton (N. of Pay ’n’ Spray)HighIllegal chop shop · cash & guards ($5.5k–$7.5k)No codeMap →
+Slator Towing IncOther Criminals (13) · South Salton (N. of Pay ’n’ Spray)HighImponte Bloodbath Phoenix muscle car (Key Valuable!), safe & chop-shop cash ($5.5k–$7.5k)No codeMap →
 Gas Station Meth FrontOther Criminals (13) · Emerald Springs (SW of Ambrosia)LowBack-room meth lab (3–4 guards in garage, $8k+)No codeMap →
 Walker FarmOther Criminals (13) · Frogswater (near Dino Golf)HighShroom grow op · heavy guardsNo codeMap →
 Backroom Weed FrontOther Criminals (13) · Pearl House Hair Salon, Port GellhornLowEasy early weed front ($7,000–$13,500)No codeMap →
@@ -15572,6 +16156,8 @@ Copy source link
 Fan GTA 6 · Every Way to Make Money, RankedCopyYou can also press and hold an address to copy it into Safari.
 11 / RESEARCH LOGKeep the evidence visible.
 Official statements establish platform facts. Hands-on guides support routes and menus. Video transcripts and social posts surface exploits, with uncertainty retained.
+Latest secrets, puzzle rules, 39+1 gang hideouts, rare/stock cars & unique weapons · Dec 13, 2026
+Added dated newest-first discovery rails and timestamped YouTube + article backfill cards across /secrets/, /camps/, /vehicles/, and /weapons/. Documented per-player randomized puzzle rules (Tenebrae Lux 12-puzzle layouts & Leonida lighthouse 4th-wall pin, UFO Alien Facility dreamed 4-digit keypad & 3-door milk puzzle, Russo Protocol-2 radio permutation & Project Rumba loop, Four Horsemen 2-email photo gate, Killer Karen + Missing Tourists serial killer endings), 9-gang Pest Control breakdown (39 standard operations + 1 Ultimate bonus, Cops Trick lockout caveat & multi-day respawns), 7 hidden stock car register-vs-sell costs + 5 SCOOP container cars, 7 store-only Ammu-Nation counter uniques vs Illegal Operation loot uniques, and four new deep-linking map presets (secret-missions, puzzles, rare-cars, unique-weapons).
 Real weapon/vehicle stats & all 21 garages / free slots · Dec 10, 2026
 Re-ranked all 11 stock & 9 unique weapon classes using Xbox 1.0.2.1 datamined damage/ballistics (six.mics.dev, vice.city) and TheXclusiveAce PS5 frame tests (Handling = 0 frames, Extended Mags = 0 reload penalty, Suppressors = 0% dmg loss, hidden Throat/Spine/Hip & center fuel-tank zones). Re-ranked all 13 vehicle classes using EenGamer runway telemetry, Leonida Racing Gellhorn lap times, KhrazeGaming crash tests, GTABoss max caps, and 50–70% Standout registration arbitrage. Added a dedicated 21-Garage & Free Slots guide covering all 13 free garages (including Diablo Roofing, Scuttlebutt Drive & post-game McClane Garage), global 25–27 vehicle cap math, and the $100k BuckMe Family Savings Gold -20% ($40,000) discount.
 Atlas, weapons & mobile polish · Dec 09, 2026

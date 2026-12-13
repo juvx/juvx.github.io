@@ -152,12 +152,27 @@
   const PRESETS = Object.assign(Object.create(null), {
     gangs: [],
     bankjewel: [],
+    'secret-missions': [],
+    puzzles: [],
+    'rare-cars': [],
+    'unique-weapons': [],
     secrets: ['guide-missions', 'easter-egg', 'random-event'],
     camps: ['gang-operation', 'gang-compound', 'kitty-litter-lab'],
     robberies: ['guide-money', 'bank', 'payday-loan', 'smash-n-grab', 'towable-atm', 'fence', 'safe', 'treasure', 'luxury-watch', 'hidden-package'],
     vehicles: ['guide-vehicles', 'standout-vehicle', 'vehicle-request', 'wyman-car', 'garage', 'pay-n-spray'],
     weapons: ['guide-weapons', 'unique-weapon', 'weapon-pickup', 'ammu-nation'],
   });
+  const SECRET_MISSION_PINS = new Set(["community-L2490", "community-L996", "community-easter-egg-005", "community-easter-egg-006", "community-easter-egg-010", "community-easter-egg-011", "community-easter-egg-019", "community-easter-egg-022", "community-easter-egg-026", "community-easter-egg-036", "community-easter-egg-096", "community-easter-egg-127", "community-easter-egg-151", "community-easter-egg-171", "community-easter-egg-185", "community-gang-operation-041", "community-hidden-package-091", "community-hidden-package-123", "community-hidden-package-129", "community-landmark-008", "community-landmark-019", "community-landmark-040", "community-playlist-001", "community-random-event-004", "community-random-event-012", "community-random-event-016", "community-random-event-065", "community-random-event-093", "community-random-event-319", "community-random-event-345", "community-side-mission-042", "community-standout-vehicle-165", "community-strangers-012", "community-unique-weapon-006", "community-unique-weapon-012", "community-unique-weapon-014", "community-unique-weapon-018", "community-unique-weapon-040", "community-unique-weapon-071", "community-unique-weapon-072", "community-unique-weapon-073", "community-weapon-spawn-028", "community-weapon-spawn-051"]);
+  const PUZZLE_PINS = new Set(["community-easter-egg-010", "community-easter-egg-011", "community-easter-egg-019", "community-easter-egg-022", "community-easter-egg-036", "community-easter-egg-127", "community-easter-egg-151", "community-easter-egg-171", "community-easter-egg-185", "community-landmark-008", "community-playlist-001", "community-random-event-016", "community-side-mission-042", "community-strangers-012", "community-unique-weapon-012", "community-unique-weapon-018", "community-unique-weapon-040", "community-unique-weapon-071"]);
+  const RARE_CAR_PINS = new Set(["community-garage-001", "community-garage-002", "community-garage-003", "community-garage-004", "community-garage-005", "community-garage-006", "community-garage-007", "community-garage-008", "community-garage-009", "community-garage-010", "community-garage-011", "community-garage-012", "community-garage-013", "community-garage-014", "community-garage-015", "community-garage-016", "community-garage-017", "community-garage-018", "community-garage-019", "community-garage-020", "community-garage-021", "community-standout-vehicle-001", "community-standout-vehicle-006", "community-standout-vehicle-011", "community-standout-vehicle-019", "community-standout-vehicle-027", "community-standout-vehicle-029", "community-standout-vehicle-031", "community-standout-vehicle-036", "community-standout-vehicle-040", "community-standout-vehicle-041", "community-standout-vehicle-044", "community-standout-vehicle-048", "community-standout-vehicle-050", "community-standout-vehicle-051", "community-standout-vehicle-053", "community-standout-vehicle-062", "community-standout-vehicle-071", "community-standout-vehicle-084", "community-standout-vehicle-086", "community-standout-vehicle-088", "community-standout-vehicle-098", "community-standout-vehicle-107", "community-standout-vehicle-110", "community-standout-vehicle-130", "community-standout-vehicle-140", "community-standout-vehicle-141", "community-standout-vehicle-160", "community-standout-vehicle-170", "community-standout-vehicle-172", "community-standout-vehicle-173", "community-standout-vehicle-196", "community-standout-vehicle-204", "community-standout-vehicle-210", "community-standout-vehicle-229", "community-standout-vehicle-236", "community-standout-vehicle-241", "community-standout-vehicle-242", "community-standout-vehicle-248", "community-standout-vehicle-263", "community-standout-vehicle-272", "community-standout-vehicle-282", "community-standout-vehicle-290", "community-standout-vehicle-292", "community-standout-vehicle-294", "community-standout-vehicle-296", "community-standout-vehicle-298", "community-standout-vehicle-305", "community-standout-vehicle-309", "community-unique-weapon-012", "community-vehicle-spawn-040", "community-vehicle-spawn-100", "community-vehicle-spawn-143", "community-vehicle-spawn-237", "community-vehicle-spawn-326", "community-vehicle-spawn-334", "thrax"]);
+  const UNIQUE_WEAPON_PINS = new Set(["apollo", "community-gang-operation-001", "community-gang-operation-002", "community-gang-operation-003", "community-gang-operation-004", "community-gang-operation-005", "community-gang-operation-006", "community-gang-operation-007", "community-gang-operation-008", "community-gang-operation-009", "community-gang-operation-010", "community-gang-operation-011", "community-gang-operation-012", "community-gang-operation-013", "community-gang-operation-014", "community-gang-operation-015", "community-gang-operation-016", "community-gang-operation-018", "community-gang-operation-019", "community-gang-operation-020", "community-gang-operation-022", "community-gang-operation-023", "community-gang-operation-024", "community-gang-operation-027", "community-gang-operation-028", "community-gang-operation-034", "community-gang-operation-036", "community-gang-operation-037", "community-gang-operation-038", "community-gang-operation-039", "community-gang-operation-041", "community-gang-operation-042", "community-random-event-065", "community-random-event-319", "community-unique-weapon-001", "community-unique-weapon-002", "community-unique-weapon-003", "community-unique-weapon-004", "community-unique-weapon-005", "community-unique-weapon-006", "community-unique-weapon-007", "community-unique-weapon-012", "community-unique-weapon-014", "community-unique-weapon-018", "community-unique-weapon-022", "community-unique-weapon-023", "community-unique-weapon-024", "community-unique-weapon-027", "community-unique-weapon-028", "community-unique-weapon-029", "community-unique-weapon-030", "community-unique-weapon-031", "community-unique-weapon-032", "community-unique-weapon-033", "community-unique-weapon-034", "community-unique-weapon-035", "community-unique-weapon-037", "community-unique-weapon-040", "community-unique-weapon-043", "community-unique-weapon-044", "community-unique-weapon-045", "community-unique-weapon-046", "community-unique-weapon-055", "community-unique-weapon-062", "community-unique-weapon-068", "community-unique-weapon-071", "community-unique-weapon-072", "community-unique-weapon-073", "community-unique-weapon-079", "community-unique-weapon-083", "community-unique-weapon-096", "community-weapon-spawn-020", "community-weapon-spawn-024", "community-weapon-spawn-028", "community-weapon-spawn-039", "community-weapon-spawn-051", "community-weapon-spawn-057", "community-weapon-spawn-059", "community-weapon-spawn-060", "community-weapon-spawn-062", "community-weapon-spawn-063", "community-weapon-spawn-067", "community-weapon-spawn-069", "community-weapon-spawn-070", "community-weapon-spawn-073", "community-weapon-spawn-075", "community-weapon-spawn-076", "community-weapon-spawn-105"]);
+  const ONLY_PRESET_MATCH = Object.assign(Object.create(null), {
+    'secret-missions': m => m.c === 'side-mission' || m.c === 'guide-missions' || SECRET_MISSION_PINS.has(m.id),
+    puzzles: m => m.c === 'vice-city-portal' || m.c === '1010-mural' || PUZZLE_PINS.has(m.id) || /puzzle|bunker|tenebrae|cipher|horsemen|rumba|mural|ufo|serial killer/i.test(m.n || ''),
+    'rare-cars': m => m.c === 'standout-vehicle' || m.c === 'wyman-car' || m.c === 'guide-vehicles' || RARE_CAR_PINS.has(m.id),
+    'unique-weapons': m => m.c === 'unique-weapon' || UNIQUE_WEAPON_PINS.has(m.id),
+  });
+  const isOnlyPreset = k => k === 'gangs' || k === 'bankjewel' || Boolean(ONLY_PRESET_MATCH[k]);
   const hasPreset = k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(PRESETS, k);
 
   // Left floating dock groups (each maps directly onto 1+ supercategory IDs so URL ?cat= stays 100% unified)
@@ -847,6 +862,19 @@
       activePreset = name;
       return true;
     }
+    if (ONLY_PRESET_MATCH[name]) {
+      const pred = ONLY_PRESET_MATCH[name];
+      for (let i = 0; i < markerFeatures.length; i++) {
+        const m = markerFeatures[i];
+        if (pred(m)) {
+          const sup = supBy?.get(m.c);
+          if (sup) cats.add(sup);
+        }
+      }
+      if (!cats.size) data.filters.forEach(f => cats.add(f.id));
+      activePreset = name;
+      return true;
+    }
     PRESETS[name].forEach(id => { if (catBy.has(id)) cats.add(supBy?.get(id) || id); });
     activePreset = name;
     return true;
@@ -860,7 +888,7 @@
   function currentFilterQuery() {
     const p = new URLSearchParams();
     if (subs.size) p.set('sub', [...subs].join(','));
-    if (cats.size === data.filters.length && !subs.size) p.set('all', '1');
+    if (cats.size === data.filters.length && !subs.size && !ONLY_PRESET_MATCH[activePreset]) p.set('all', '1');
     else if (hasPreset(activePreset)) p.set('preset', activePreset);
     else if (!isDefaultCats()) p.set('cat', [...cats].join(','));
     if (famMode !== 'all') p.set('fam', famMode);
@@ -927,6 +955,7 @@
 
   function isVisible(f) {
     if (savedOnly && !favorites.has(f.id)) return false;
+    if (ONLY_PRESET_MATCH[activePreset] && !ONLY_PRESET_MATCH[activePreset](f)) return false;
     const sup = supBy?.get(f.c);
     if (!cats.has(sup)) return false;
     if (subs.size && !subs.has(f.c)) return false;
@@ -1522,7 +1551,19 @@
       const extra = subs.size > 2 ? ` +${subs.size - 2}` : '';
       chips.push({k: 'subs', lbl: `Showing: ${names.join(', ')}${extra}`});
     } else if (hasPreset(activePreset)) {
-      const pNames = {secrets: 'Secrets', camps: 'Enemy camps', robberies: 'Robberies & safes', vehicles: 'Cars', weapons: 'Weapons'};
+      const pNames = {
+        secrets: 'Secrets',
+        camps: 'Enemy camps',
+        robberies: 'Robberies & safes',
+        vehicles: 'Cars',
+        weapons: 'Weapons',
+        gangs: 'Only gang hideouts',
+        bankjewel: 'Only banks & jewelry',
+        'secret-missions': 'Only secret missions',
+        puzzles: 'Only puzzles',
+        'rare-cars': 'Only rare cars',
+        'unique-weapons': 'Only unique weapons',
+      };
       chips.push({k: 'preset', lbl: `Preset: ${pNames[activePreset] || activePreset}`});
     } else if (!isDefaultCats()) {
       if (cats.size === 0) chips.push({k: 'cats', lbl: 'No layers shown'});
@@ -2044,6 +2085,7 @@
     const hitPin = markerFeatures.find(m => m.id === id);
     if (hitPin) {
       let changed = false;
+      if (ONLY_PRESET_MATCH[activePreset] && !ONLY_PRESET_MATCH[activePreset](hitPin)) { activePreset = ''; changed = true; }
       const sup = supBy?.get(hitPin.c);
       if (sup && !cats.has(sup)) { cats.add(sup); activePreset = ''; changed = true; }
       if (subs.size && !subs.has(hitPin.c)) { subs.add(hitPin.c); activePreset = ''; changed = true; }
@@ -2112,6 +2154,10 @@
     const intTotal = markerFeatures.reduce((acc, m) => acc + (m.int ? 1 : 0), 0);
     const gangOnlyCnt = markerFeatures.reduce((acc, m) => acc + (['gang-operation', 'gang-compound', 'kitty-litter-lab'].includes(m.c) ? 1 : 0), 0);
     const bankJewelCnt = markerFeatures.reduce((acc, m) => acc + (['bank', 'smash-n-grab'].includes(m.c) ? 1 : 0), 0);
+    const secretMissionCnt = markerFeatures.reduce((acc, m) => acc + (ONLY_PRESET_MATCH['secret-missions'](m) ? 1 : 0), 0);
+    const puzzleOnlyCnt = markerFeatures.reduce((acc, m) => acc + (ONLY_PRESET_MATCH.puzzles(m) ? 1 : 0), 0);
+    const rareCarCnt = markerFeatures.reduce((acc, m) => acc + (ONLY_PRESET_MATCH['rare-cars'](m) ? 1 : 0), 0);
+    const uniqueWepCnt = markerFeatures.reduce((acc, m) => acc + (ONLY_PRESET_MATCH['unique-weapons'](m) ? 1 : 0), 0);
     const svHtml = savedViews.length
       ? `<div class="saved-views">${savedViews.map(sv =>
           `<button type="button" class="sv-chip" data-sv-load="${esc(sv.id)}">★ ${esc(sv.n)}</button>`
@@ -2152,14 +2198,14 @@
       </div>
       <div class="presets" aria-label="Quick category presets">${presetDefs.map(([k, lbl]) =>
         `<button type="button" data-preset="${k}" aria-pressed="${activePreset === k}">${lbl}</button>`).join('')}</div>
-      <details class="more-box" ${(confirmedOnly || interiorsOnly || mediaOnly || activePreset === 'gangs' || activePreset === 'bankjewel') ? 'open' : ''}>
+      <details class="more-box" ${(confirmedOnly || interiorsOnly || mediaOnly || isOnlyPreset(activePreset)) ? 'open' : ''}>
         <summary>More filters &amp; vector layers</summary>
         <div class="tools" style="margin-top:6px">
           <button type="button" id="flt-int" aria-pressed="${interiorsOnly}">🚪 Interiors (${intTotal.toLocaleString()})</button>
           <button type="button" id="flt-conf" aria-pressed="${confirmedOnly}">Confirmed only</button>
           <button type="button" id="flt-media" aria-pressed="${mediaOnly}">Has photo/video</button>
         </div>
-        <div class="presets" aria-label="Only presets"><button type="button" data-preset="gangs" aria-pressed="${activePreset === 'gangs'}">Only gang hideouts (${gangOnlyCnt})</button><button type="button" data-preset="bankjewel" aria-pressed="${activePreset === 'bankjewel'}">Only banks &amp; jewelry (${bankJewelCnt})</button></div>
+        <div class="presets" aria-label="Only presets"><button type="button" data-preset="gangs" aria-pressed="${activePreset === 'gangs'}">Only gang hideouts (${gangOnlyCnt})</button><button type="button" data-preset="bankjewel" aria-pressed="${activePreset === 'bankjewel'}">Only banks &amp; jewelry (${bankJewelCnt})</button><button type="button" data-preset="secret-missions" aria-pressed="${activePreset === 'secret-missions'}">Only secret missions (${secretMissionCnt})</button><button type="button" data-preset="puzzles" aria-pressed="${activePreset === 'puzzles'}">Only puzzles (${puzzleOnlyCnt})</button><button type="button" data-preset="rare-cars" aria-pressed="${activePreset === 'rare-cars'}">Only rare cars (${rareCarCnt})</button><button type="button" data-preset="unique-weapons" aria-pressed="${activePreset === 'unique-weapons'}">Only unique weapons (${uniqueWepCnt})</button></div>
         <div class="layers-row" aria-label="Vector map overlays">
           <button type="button" data-vlayer="camps" aria-pressed="${vecLayers.camps}">Camps</button>
           <button type="button" data-vlayer="counties" aria-pressed="${vecLayers.counties}">County borders</button>

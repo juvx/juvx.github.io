@@ -114,3 +114,26 @@ tr[hidden]{display:none!important}
 .edge-sources-list li{line-height:1.45;color:#2b2228;font-size:.9rem}
 .edge-sources-list small{color:#62535c}
 @media(max-width:860px){.edge-grid{grid-template-columns:1fr}}
+
+
+/* latest-rail-brief-2026-12-13 */
+.latest-rail-box{margin:18px 0 26px;padding:18px;border-radius:16px;background:linear-gradient(180deg,#fffdf9,#f7efe4);border:1px solid #d4c0a8;border-top:3px solid #d6336c;box-shadow:0 8px 22px rgba(58,36,24,.06)}
+.latest-rail-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.latest-rail-head h3{margin:0;font-size:clamp(1.2rem,2.2vw,1.45rem);color:#1e171b;letter-spacing:-.02em}
+.latest-rail-head p{margin:0;font-size:.9rem;color:#62535c;flex:1 1 100%}
+.meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.mchip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:750;letter-spacing:.03em;line-height:1.25;border:1px solid #d4c0a8;background:#f6eee4;color:#2b2228;max-width:100%}
+.mchip.date{background:#1e171b;border-color:#1e171b;color:#fffdf9}
+.mchip.vid{background:#fde8ef;border-color:#e699b3;color:#9e1946}
+.mchip.prereq{background:#e7f5f2;border-color:#96cfc7;color:#0b5e55}
+.mchip.spoiler{background:#fef3d6;border-color:#e2b86b;color:#754000}
+.mchip.gang{background:#f3e8fd;border-color:#cbb2ea;color:#522377}
+.mchip.warn{background:#fee7e0;border-color:#e8a793;color:#9e3016}
+.reward-line{margin:8px 0;padding:8px 10px;border-radius:9px;background:#f6eee4;border-left:3px solid #0b5e55;font-size:.9rem;color:#1e171b;line-height:1.42}
+.reward-line strong{color:#0b5e55}
+.rule-box{margin:8px 0;padding:9px 11px;border-radius:9px;background:#fff8eb;border:1px solid #e2b86b;font-size:.89rem;color:#2b2228;line-height:1.45}
+.rule-box strong{color:#754000}
+@media(max-width:760px){
+  .latest-rail-box{padding:14px 12px;margin:14px 0 20px}
+  .mchip{font-size:11px;padding:3px 8px}
+}
