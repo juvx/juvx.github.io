@@ -445,6 +445,9 @@ tr[hidden]{display:none!important}
   .mchip{font-size:11px;padding:3px 8px}
 }
 
+/* inline-code-pill-polish-2026-12-13 */
+.card p code.code,.latest-rail-box p code.code,.rule-box code.code{font-size:.92em;line-height:1.25;letter-spacing:.06em;padding:1px 7px;border-radius:6px;background:#fde8ef;border:1px solid #e699b3;color:#9e1946;vertical-align:baseline}
+
 
 /* Apple WebKit polish: iPhone, iPad (portrait, landscape, Split View), Home Screen web app and macOS Safari. Keep after the other guide styles. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
@@ -1050,6 +1053,9 @@ tr[hidden]{display:none!important}
   .latest-rail-box{padding:14px 12px;margin:14px 0 20px}
   .mchip{font-size:11px;padding:3px 8px}
 }
+
+/* inline-code-pill-polish-2026-12-13 */
+.card p code.code,.latest-rail-box p code.code,.rule-box code.code{font-size:.92em;line-height:1.25;letter-spacing:.06em;padding:1px 7px;border-radius:6px;background:#fde8ef;border:1px solid #e699b3;color:#9e1946;vertical-align:baseline}
 
 .map-page .site-nav .wrap{display:flex;gap:6px;padding-block:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .map-page .site-nav .wrap::-webkit-scrollbar{display:none}

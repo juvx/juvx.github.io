@@ -1,5 +1,6 @@
 
 html:has(body.atlas-layout){scroll-padding-top:var(--fieldbar-height,calc(8rem + env(safe-area-inset-top,0px)))}
+body.atlas-layout :is(section[id],details[id],h2[id],h3[id],article[id]){scroll-margin-top:calc(var(--fieldbar-height,84px) + 14px)}
 body.atlas-layout{padding-bottom:calc(88px + env(safe-area-inset-bottom));background:#faf4ec;color:#1e171b}
 .fieldbar{background:rgba(250,244,236,.92);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);color:#1e171b;border-bottom:1px solid #e2d4c2;position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
 .fieldbar>div,.fieldback{max-width:1200px;margin:auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}

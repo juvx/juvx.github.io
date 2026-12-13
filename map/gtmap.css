@@ -2145,3 +2145,113 @@ body[data-theme="night"] .code-copy-btn {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Dec 13 codebase & map UX polish: 2-column Only presets, active preset banner, In view spot list */
+#filters .presets[aria-label="Only presets"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#filters .presets[aria-label="Only presets"] button {
+  font-size: 10.8px;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  padding: 5px 5px;
+  min-height: 34px;
+  white-space: normal;
+  overflow: visible;
+  text-align: center;
+  justify-content: center;
+}
+.rail-preset-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(214, 51, 108, 0.12);
+  border: 1px solid var(--pink);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+.rail-preset-banner button {
+  padding: 2px 8px;
+  min-height: 24px;
+  border-radius: 999px;
+  background: var(--pink);
+  border: 1px solid var(--pink);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inview-box {
+  margin: 6px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.inview-box > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink2);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.inview-box > summary::-webkit-details-marker { display: none; }
+.inview-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  max-height: 236px;
+  overflow-y: auto;
+}
+.inview-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.inview-item:last-child { border-bottom: 0; }
+.inview-item:hover { background: var(--panel-solid); }
+.inview-item .iv-txt {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.inview-item .iv-name {
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inview-item .iv-sub {
+  font-size: 10.5px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inview-empty {
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: var(--mut);
+}

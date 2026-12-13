@@ -1410,6 +1410,7 @@
       const pinnedTotal = markerFeatures.filter(m => !m.unpinned).length;
       statEl.textContent = `${visTotal.toLocaleString()} of ${pinnedTotal.toLocaleString()} pins · ${found.size.toLocaleString()} found${favorites.size ? ` · ${favorites.size} saved` : ''}`;
     }
+    if (filters.classList.contains('open')) updateInViewPanel();
   }
 
   function renderDockAndMobileStrip() {
@@ -2147,6 +2148,65 @@
     setVis('labels', vecLayers.labels);
   }
 
+  let inViewOpen = false;
+  const PRESET_LABELS = {
+    secrets: 'Secrets',
+    camps: 'Enemy camps',
+    robberies: 'Robberies & safes',
+    vehicles: 'Cars',
+    weapons: 'Weapons',
+    gangs: 'Only gang hideouts',
+    bankjewel: 'Only banks & jewelry',
+    'secret-missions': 'Only secret missions',
+    puzzles: 'Only puzzles',
+    'rare-cars': 'Only rare cars',
+    'unique-weapons': 'Only unique weapons',
+  };
+
+  function updateInViewPanel() {
+    try {
+      if (!data || !filters) return;
+      const cntEl = filters.querySelector('#inview-cnt');
+      const listEl = filters.querySelector('#inview-list');
+      if (!cntEl || !listEl) return;
+      let west = -180, east = 180, south = -90, north = 90, cLng = -75.6, cLat = 0.4;
+      if (map && !legacyMode) {
+        const b = map.getBounds();
+        const c = map.getCenter();
+        west = b.getWest(); east = b.getEast(); south = b.getSouth(); north = b.getNorth();
+        cLng = c.lng; cLat = c.lat;
+      }
+      const hits = [];
+      let total = 0;
+      for (let i = 0; i < markerFeatures.length; i++) {
+        const m = markerFeatures[i];
+        if (m.unpinned || (hideFound && found.has(m.id)) || !isVisible(m)) continue;
+        if (!m._ll) m._ll = toLL(m.x, m.y);
+        const [lng, lat] = m._ll;
+        if (lng < west || lng > east || lat < south || lat > north) continue;
+        total++;
+        const dx = lng - cLng, dy = lat - cLat;
+        hits.push({m, d2: dx * dx + dy * dy});
+      }
+      cntEl.textContent = total.toLocaleString();
+      if (!inViewOpen && !filters.querySelector('#inview-box[open]')) return;
+      hits.sort((a, b) => a.d2 - b.d2);
+      const top = hits.slice(0, 10);
+      if (!top.length) {
+        listEl.innerHTML = '<div class="inview-empty">No visible pins in the current map frame.</div>';
+        return;
+      }
+      listEl.innerHTML = top.map(({m}) => {
+        const cat = catBy.get(m.c) || {ic: 'building', hue: 'slate', name: m.c};
+        const sub = [m.a, cat.name].filter(Boolean).join(' · ');
+        return `<button type="button" class="inview-item" data-iv-id="${esc(m.id)}">${pinSvgHtml(cat.ic, cat.hue, found.has(m.id))}<span class="iv-txt"><span class="iv-name">${esc(displayName(m))}</span><span class="iv-sub">${esc(sub)}</span></span></button>`;
+      }).join('');
+      listEl.querySelectorAll('button[data-iv-id]').forEach(btn => {
+        btn.onclick = () => focusById(btn.dataset.ivId, true);
+      });
+    } catch {}
+  }
+
   // Slide-out Map layers drawer (#filters) — keeps all 14 .fgroup + 126 input[data-sub] + presets + vlayers intact!
   function drawFilters() {
     if (!data) return;
@@ -2162,6 +2222,9 @@
       ? `<div class="saved-views">${savedViews.map(sv =>
           `<button type="button" class="sv-chip" data-sv-load="${esc(sv.id)}">★ ${esc(sv.n)}</button>`
         ).join('')}</div>`
+      : '';
+    const presetBannerHtml = hasPreset(activePreset)
+      ? `<div class="rail-preset-banner" id="rail-preset-banner"><span>Preset: ${esc(PRESET_LABELS[activePreset] || activePreset)}</span><button type="button" id="rail-preset-reset">Reset ✕</button></div>`
       : '';
 
     filters.innerHTML = `
@@ -2212,7 +2275,12 @@
           <button type="button" data-vlayer="labels" aria-pressed="${vecLayers.labels}">Place labels</button>
         </div>
       </details>
+      <details class="inview-box" id="inview-box"${inViewOpen ? ' open' : ''}>
+        <summary><span>In view on map</span><span class="cnt" id="inview-cnt">0</span></summary>
+        <div class="inview-list" id="inview-list"></div>
+      </details>
       <div class="sec-hdr"><span>Categories</span><button type="button" class="only-btn" id="clear-cats-link">Clear</button></div>
+      ${presetBannerHtml}
       <div class="stat"></div>
       <div id="fgroups-host"></div>
       <div class="mine-box">
@@ -2380,8 +2448,18 @@
         applyVectorLayers();
       };
     });
+    const pReset = filters.querySelector('#rail-preset-reset');
+    if (pReset) pReset.onclick = () => { resetDefaultCats(); drawFilters(); layoutMarkers(true); syncURL(); };
+    const ivBox = filters.querySelector('#inview-box');
+    if (ivBox) {
+      ivBox.ontoggle = () => {
+        inViewOpen = ivBox.open;
+        if (inViewOpen) updateInViewPanel();
+      };
+    }
     syncSpoilerButtons();
     updateProgressUI();
+    updateInViewPanel();
   }
 
   async function toggleSpoilerGate() {
@@ -2722,9 +2800,10 @@
 
   function highlightMatch(str, term) {
     const s = String(str || '');
-    const idx = s.toLowerCase().indexOf(term.toLowerCase());
-    if (idx < 0 || !term) return esc(s);
-    return esc(s.slice(0, idx)) + '<mark>' + esc(s.slice(idx, idx + term.length)) + '</mark>' + esc(s.slice(idx + term.length));
+    const needle = foldAccents(term).split(/\s+/)[0] || '';
+    const idx = needle ? foldAccents(s).indexOf(needle) : -1;
+    if (idx < 0 || !needle) return esc(s);
+    return esc(s.slice(0, idx)) + '<mark>' + esc(s.slice(idx, idx + needle.length)) + '</mark>' + esc(s.slice(idx + needle.length));
   }
 
   function closeResults() {
@@ -2777,14 +2856,15 @@
   // spoiler gate or the revealed set changes.
   let searchLines = null, searchSig = '', searchInWasm = false;
   const flat = v => (v ? String(v).replace(/[\t\n\r]+/g, ' ') : '');
+  const foldAccents = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function ensureSearchIndex() {
     const sig = (spoilerGate ? 1 : 0) + '|' + revealed.size + '|' + markerFeatures.length;
     if (searchLines && sig === searchSig) return;
     searchSig = sig;
-    searchLines = markerFeatures.map(m => (isMasked(m)
-      ? '\t' + flat(m.a) + '\t' + flat(m.c)
-      : flat(m.n) + '\t' + flat(m.cd) + '\t' + flat(m.a) + '\t' + flat(m.d) + '\t' + flat(m.tip)
-    ).toLowerCase());
+    searchLines = markerFeatures.map(m => foldAccents(isMasked(m)
+      ? '\t' + flat(m.a) + '\t' + flat(catBy.get(m.c)?.name || m.c)
+      : flat(m.n) + '\t' + flat(m.cd) + '\t' + flat(m.a) + '\t' + flat(catBy.get(m.c)?.name || m.c) + '\t' + flat(m.d) + '\t' + flat(m.tip)
+    ));
     searchInWasm = false;
     if (wasmCore) {
       try { searchInWasm = wasmCore.loadSearch(searchLines); } catch { searchInWasm = false; }
@@ -2829,32 +2909,32 @@
   }
 
   function search(term) {
-    const t = term.trim().toLowerCase();
+    const t = foldAccents(term.trim());
     if (t.length < 2 || !data) { closeResults(); return; }
+    const tWords = t.split(/\s+/).filter(Boolean);
+    const matchAll = hay => { const fh = foldAccents(hay); return tWords.every(w => fh.includes(w)); };
 
     const layerHits = data.categories
-      .filter(c => c.name.toLowerCase().includes(t) || c.id.toLowerCase().includes(t))
+      .filter(c => matchAll(c.name + ' ' + c.id))
       .sort((a, b) => b.count - a.count)
       .slice(0, 3)
       .map(c => ({kind: 'layer', cat: c}));
 
     const codeHits = (data.safeCodes || [])
       .filter(sc => !(spoilerGate && sc.sp) && (
-        sc.n.toLowerCase().includes(t) ||
-        sc.cd.toLowerCase().includes(t) ||
-        (sc.nt && sc.nt.toLowerCase().includes(t)) ||
+        matchAll(sc.n + ' ' + sc.cd + ' ' + (sc.nt || '')) ||
         (t === 'safe' || t === 'code' || t === 'codes')
       ))
       .slice(0, 3)
       .map(sc => ({kind: 'code', sc}));
 
     const campHits = campsList
-      .filter(c => c.n.toLowerCase().includes(t) || (c.cd && c.cd.toLowerCase().includes(t)))
+      .filter(c => matchAll(c.n + ' ' + (c.cd || '')))
       .slice(0, 2)
       .map(c => ({kind: 'camp', camp: c}));
 
     const guideHits = (data.guidePages || [])
-      .filter(gp => !(spoilerGate && gp.sp) && (gp.t.toLowerCase().includes(t) || (gp.s && gp.s.toLowerCase().includes(t))))
+      .filter(gp => !(spoilerGate && gp.sp) && matchAll(gp.t + ' ' + (gp.s || '')))
       .slice(0, 2)
       .map(gp => ({kind: 'guide', gp}));
 
@@ -4221,8 +4301,8 @@
       };
       const scheduleViewWork = () => { clearTimeout(viewTimer); viewTimer = setTimeout(onViewSettled, 80); };
       map.on('move', () => { if (consoleMode) updateReticleSnap(); });
-      map.on('zoomend', () => { scheduleViewWork(); syncURL(); });
-      map.on('moveend', () => { if (consoleMode) scheduleViewWork(); syncURL(); });
+      map.on('zoomend', () => { scheduleViewWork(); syncURL(); if (filters.classList.contains('open')) setTimeout(updateInViewPanel, 0); });
+      map.on('moveend', () => { if (consoleMode) scheduleViewWork(); syncURL(); if (filters.classList.contains('open')) setTimeout(updateInViewPanel, 0); });
     });
   }
 
